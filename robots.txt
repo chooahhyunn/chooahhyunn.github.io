@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://chooahhyunn.github.io/sitemap.xml
+Sitemap: https://www.kiosper.com/sitemap.xml
