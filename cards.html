@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>효도카드 전체 카드</title>
+<meta name="description" content="키오스크, 무인 기계, 휴대폰 사용법을 큰 글씨 카드와 연습 화면으로 알려 드려요. 부모님께 보내 드리세요.">
+<meta name="theme-color" content="#0F172A">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="효도카드">
+<meta property="og:title" content="효도카드 전체 카드">
+<meta property="og:description" content="키오스크, 무인 기계, 휴대폰 사용법을 큰 글씨 카드와 연습 화면으로 알려 드려요. 부모님께 보내 드리세요.">
+<link rel="canonical" href="https://chooahhyunn.github.io/cards.html">
+<meta property="og:url" content="https://chooahhyunn.github.io/cards.html">
+<meta property="og:image" content="https://chooahhyunn.github.io/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#1D4ED8}a:hover{color:#1E3A8A}
+button,a[href]{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,box-shadow .12s ease,filter .12s ease}
+@media (hover:hover){button:hover,a[href]:hover{box-shadow:0 0 0 3px #FFFFFF,0 0 0 6px #1D4ED8!important;filter:brightness(.96)}}
+button:active,a[href]:active{transform:scale(.96);filter:brightness(.88);box-shadow:0 0 0 3px #FFFFFF,0 0 0 6px #F59E0B!important}
+button:focus-visible,a[href]:focus-visible{outline:3px solid #1D4ED8;outline-offset:3px}
+@keyframes hd-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hd-rise{animation:hd-rise .7s cubic-bezier(.2,.7,.2,1) both}
+.hd-tile,a.hd-lift{transition:transform .25s cubic-bezier(.2,.7,.2,1),border-color .2s ease}
+@media (hover:hover){.hd-tile:hover,a.hd-lift:hover:not(:active){transform:translateY(-6px)}}
+.hd-arrow,.hd-ico{transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover){a:hover .hd-arrow{transform:translateX(5px)}.hd-tile:hover .hd-ico,a.hd-lift:hover .hd-ico{transform:scale(1.12) rotate(-4deg)}}
+label.hd-search:focus-within{border-color:#1D4ED8!important;box-shadow:0 0 0 3px #DBEAFE}
+@media (prefers-reduced-motion:reduce){.hd-rise{animation:none!important}.hd-tile,a.hd-lift,.hd-arrow,.hd-ico{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+
+<div style="font-family: 'Noto Sans KR', sans-serif; color: #0F172A; background: #FFFFFF; min-height: 100vh">
+
+  <header style="position: sticky; top: 0; z-index: 15; background: rgba(255,255,255,0.86); backdrop-filter: saturate(180%) blur(14px); -webkit-backdrop-filter: saturate(180%) blur(14px); border-bottom: 1px solid #EEF0F3">
+    <div style="max-width: 1160px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between">
+      <a href="./" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #0F172A; border-radius: 12px">
+        <span style="width: 36px; height: 36px; border-radius: 10px; background: #0F172A; display: flex; align-items: center; justify-content: center">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"></rect><path d="M9 8h6M9 12h6M9 16h3"></path></svg>
+        </span>
+        <span style="font-size: 20px; font-weight: 900; letter-spacing: -0.6px">효도카드</span>
+      </a>
+      <nav style="display: flex; flex-wrap: wrap; gap: 4px; align-items: center">
+        <a href="./" style="padding: 10px 14px; font-size: 16px; font-weight: 500; color: #334155; text-decoration: none; border-radius: 10px">홈</a>
+        <a href="cards.html" style="padding: 10px 14px; font-size: 16px; font-weight: 700; color: #1D4ED8; text-decoration: none; border-radius: 10px">카드</a>
+        <a href="practices.html" style="padding: 10px 14px; font-size: 16px; font-weight: 500; color: #334155; text-decoration: none; border-radius: 10px">체험</a>
+        <a href="./#support" style="margin-left: 6px; padding: 10px 18px; font-size: 15px; font-weight: 700; color: #FFFFFF; text-decoration: none; background: #0F172A; border-radius: 999px">후원하기</a>
+      </nav>
+    </div>
+  </header>
+
+  <main style="max-width: 1160px; margin: 0 auto; padding: 56px 24px 72px">
+    <h1 class="hd-rise" style="margin: 0 0 24px; font-size: 44px; line-height: 1.2; font-weight: 900; letter-spacing: -1.4px">사용법 카드</h1>
+    <label class="hd-rise hd-search" style="display: flex; align-items: center; gap: 10px; max-width: 560px; min-height: 58px; padding: 0 18px; border-radius: 16px; border: 1.5px solid #CBD5E1; background: #FFFFFF; margin-bottom: 16px; animation-delay: .04s; transition: border-color .2s ease, box-shadow .2s ease">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14a7 7 0 0 0 0-14M21 21l-5-5"></path></svg>
+      <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">카드 찾기</span>
+      <input type="search" value="{{q}}" onChange="{{onSearch}}" placeholder="예: 은행, 기차, 사진, 택배" style="flex: 1 1 auto; min-width: 0; min-height: 52px; border: 0; outline: none; font-family: inherit; font-size: 18px; color: #0F172A; background: transparent">
+      <sc-if value="{{hasQuery}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{clearSearch}}" style="flex: none; min-height: 40px; padding: 0 12px; border-radius: 999px; border: 0; background: #F1F5F9; font-family: inherit; font-size: 14px; font-weight: 800; color: #0F172A; cursor: pointer">지우기</button></sc-if>
+    </label>
+    <div role="group" aria-label="카테고리" class="hd-rise" style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; animation-delay: .06s">
+      <sc-for list="{{cats}}" as="cat" hint-placeholder-count="7">
+        <button type="button" onClick="{{cat.pick}}" aria-pressed="{{cat.pressed}}" style="min-height: 46px; padding: 0 18px; border-radius: 999px; border: 1px solid {{cat.border}}; background: {{cat.bg}}; color: {{cat.fg}}; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 8px">{{cat.label}} <span style="font-weight: 500; opacity: 0.7">{{cat.count}}</span></button>
+      </sc-for>
+    </div>
+
+    <div class="hd-rise" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; animation-delay: .12s">
+      <sc-for list="{{shown}}" as="c" hint-placeholder-count="8">
+        <div class="hd-tile" style="position: relative; display: flex">
+          <a href="{{c.href}}" style="flex: 1 1 auto; min-width: 0; box-sizing: border-box; border-radius: 22px; background: #FFFFFF; border: 1px solid #E5E7EB; padding: 12px 12px 20px; display: flex; flex-direction: column; gap: 14px; color: #0F172A; text-decoration: none">
+            <span style="height: 120px; border-radius: 14px; background: {{c.tint}}; display: flex; align-items: center; justify-content: center">
+              <svg class="hd-ico" width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.icon}}"></path></svg>
+            </span>
+            <span style="padding: 0 8px; display: flex; flex-direction: column; gap: 4px">
+              <span style="font-size: 19px; font-weight: 700; line-height: 1.35; letter-spacing: -0.3px">{{c.title}}</span>
+              <span style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 15px; color: #64748B">{{c.cat}}<sc-if value="{{c.hasPractice}}" hint-placeholder-val="{{ false }}"><span style="padding: 2px 8px; border-radius: 999px; background: #0F172A; color: #FFFFFF; font-size: 12px; font-weight: 800">체험 있음</span></sc-if></span>
+            </span>
+          </a>
+          <button type="button" onClick="{{c.share}}" aria-label="{{c.shareLabel}}" style="position: absolute; top: 20px; right: 20px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #E5E7EB; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 3v12M7 8l5-5 5 5"></path></svg></button>
+        </div>
+      </sc-for>
+    </div>
+    <sc-if value="{{noResults}}" hint-placeholder-val="{{ false }}">
+      <div style="padding: 40px 20px; border-radius: 22px; background: #F8FAFC; text-align: center; display: flex; flex-direction: column; gap: 8px; align-items: center">
+        <p style="margin: 0; font-size: 20px; font-weight: 900">찾는 결과가 없어요</p>
+        <p style="margin: 0; font-size: 16px; color: #64748B">다른 말로 찾아보거나, 위에서 ‘전체’를 눌러 보세요.</p>
+        <a href="./#support" style="margin-top: 6px; display: inline-flex; align-items: center; min-height: 48px; padding: 0 18px; border-radius: 999px; background: #0F172A; color: #FFFFFF; font-size: 16px; font-weight: 700; text-decoration: none">필요한 것 요청하기</a>
+      </div>
+    </sc-if>
+  </main>
+
+  <footer style="border-top: 1px solid #EEF0F3">
+    <div style="max-width: 1160px; margin: 0 auto; padding: 28px 24px 40px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center">
+      <p style="margin: 0; font-size: 15px; font-weight: 900; color: #0F172A">효도카드</p>
+      <nav style="display: flex; flex-wrap: wrap; gap: 18px; font-size: 14px"><a href="./#support" style="color: #64748B; text-decoration: none; font-weight: 500">카드 요청하기</a><a href="practices.html" style="color: #64748B; text-decoration: none; font-weight: 500">체험</a><a href="./#support" style="color: #64748B; text-decoration: none; font-weight: 500">후원하기</a></nav>
+    </div>
+  </footer>
+  <sc-if value="{{sheetOpen}}" hint-placeholder-val="{{ false }}">
+    <div style="position: fixed; inset: 0; z-index: 20; background: rgba(15,23,42,0.45); display: flex; align-items: center; justify-content: center; padding: 16px">
+      <div role="dialog" aria-label="공유하기" class="hd-rise" style="width: 100%; max-width: 440px; max-height: 100%; overflow: auto; box-sizing: border-box; border-radius: 20px; background: #FFFFFF; padding: 22px; display: flex; flex-direction: column; gap: 10px">
+        <p style="margin: 0; font-size: 22px; font-weight: 900">공유하기</p>
+        <p style="margin: 0 0 4px; font-size: 16px; color: #64748B">{{shareTitle}}</p>
+        <div role="group" aria-label="공유 방식" style="display: flex; gap: 4px; padding: 4px; border-radius: 14px; background: #F1F5F9">
+          <button type="button" onClick="{{pickLink}}" aria-pressed="{{linkPressed}}" style="flex: 1 1 0; min-height: 48px; border-radius: 10px; border: 0; background: {{linkTabBg}}; font-family: inherit; font-size: 17px; font-weight: 900; color: #0F172A; cursor: pointer">웹사이트 링크로</button>
+          <button type="button" onClick="{{pickImage}}" aria-pressed="{{imagePressed}}" style="flex: 1 1 0; min-height: 48px; border-radius: 10px; border: 0; background: {{imageTabBg}}; font-family: inherit; font-size: 17px; font-weight: 900; color: #0F172A; cursor: pointer">이미지로</button>
+        </div>
+        <sc-if value="{{isLinkMode}}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; flex-direction: column; gap: 10px">
+            <button type="button" onClick="{{shareKakao}}" style="min-height: 56px; border-radius: 14px; border: 0; background: #FFE27A; font-family: inherit; font-size: 18px; font-weight: 700; color: #0F172A; cursor: pointer">카카오톡으로 보내기</button>
+            <button type="button" onClick="{{shareSms}}" style="min-height: 56px; border-radius: 14px; border: 1.5px solid #CBD5E1; background: #FFFFFF; font-family: inherit; font-size: 18px; font-weight: 700; color: #0F172A; cursor: pointer">문자로 보내기</button>
+            <button type="button" onClick="{{shareCopy}}" style="min-height: 56px; border-radius: 14px; border: 1.5px solid #CBD5E1; background: #FFFFFF; font-family: inherit; font-size: 18px; font-weight: 700; color: #0F172A; cursor: pointer">링크 복사하기</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{isImageMode}}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-direction: column; gap: 10px">
+            <div aria-label="공유될 이미지 미리보기" style="align-self: center; width: 100%; max-width: 300px; box-sizing: border-box; border-radius: 14px; border: 1px solid #E5E7EB; background: #FFFFFF; padding: 14px; display: flex; flex-direction: column; gap: 8px">
+              <p style="margin: 0; font-size: 12px; font-weight: 900; color: #1D4ED8">효도카드</p>
+              <p style="margin: 0; font-size: 18px; font-weight: 900; line-height: 1.35">{{previewTitle}}</p>
+              <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px">
+                <sc-for list="{{previewSteps}}" as="ps" hint-placeholder-count="6">
+                  <div style="border-radius: 10px; background: #FFFFFF; border: 1px solid #E5E7EB; padding: 8px; display: flex; gap: 6px; align-items: center">
+                    <span style="flex: none; width: 22px; height: 22px; border-radius: 50%; background: #1D4ED8; color: #FFFFFF; font-size: 12px; font-weight: 900; display: flex; align-items: center; justify-content: center">{{ps.no}}</span>
+                    <span style="font-size: 13px; font-weight: 700; line-height: 1.3">{{ps.text}}</span>
+                  </div>
+                </sc-for>
+              </div>
+              <p style="margin: 0; font-size: 12px; color: #64748B">어려우면 직원분께 "주문 좀 도와주세요" · [사이트 주소]</p>
+            </div>
+            <button type="button" onClick="{{saveImage}}" style="min-height: 56px; border-radius: 14px; border: 0; background: #FFE27A; font-family: inherit; font-size: 18px; font-weight: 700; color: #0F172A; cursor: pointer">이미지 저장하기</button>
+            <button type="button" onClick="{{sendImage}}" style="min-height: 56px; border-radius: 14px; border: 1.5px solid #CBD5E1; background: #FFFFFF; font-family: inherit; font-size: 18px; font-weight: 700; color: #0F172A; cursor: pointer">이미지를 카카오톡으로 보내기</button>
+          </div>
+        </sc-if>
+        <p role="status" style="margin: 2px 0; min-height: 24px; font-size: 16px; font-weight: 700; color: #1F7A3A">{{shareStatus}}</p>
+        <button type="button" onClick="{{closeShare}}" style="min-height: 48px; border: 0; background: transparent; font-family: inherit; font-size: 17px; font-weight: 700; color: #64748B; cursor: pointer">닫기</button>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</template>
+<noscript><p style="font-family:sans-serif;padding:24px;font-size:18px">이 페이지는 자바스크립트가 켜져 있어야 보여요.</p></noscript>
+<script src="hd-runtime.js"></script>
+<script>
+class Component extends DCLogic {
+  componentDidMount() {
+    try { document.addEventListener('touchstart', function () {}, { passive: true }); } catch (e) {}
+  }
+  constructor(props) {
+    super(props);
+    this.state = { cat: '전체', share: null, shareStatus: '', shareMode: 'link' };
+  }
+  renderVals() {
+    const T = { '식당·카페': '#FEF3C7', '교통': '#DCFCE7', '은행': '#DBEAFE', '병원·관공서': '#FFE4E6', '휴대폰·카톡': '#E0E7FF', '생활': '#CFFAFE' };
+    const raw = [
+      ["식당 QR코드 주문", "식당·카페", "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2", "card-qr.html", "식당에서 QR코드로 주문하기", ["카메라 켜기", "QR에 비추기", "뜨는 글자 누르기", "메뉴 담기", "주문하기 누르기", "주문 완료 확인"], ""],
+      ["패스트푸드 키오스크", "식당·카페", "M6 3h12v18H6zM9 7h6M9 11h6M10 17h4", "card-burger.html", "패스트푸드점 키오스크로 주문하기", ["먹는 곳 고르기", "메뉴 종류 고르기", "메뉴 누르기", "단품·세트 고르기", "결제하기", "번호표 챙기기"], "kiosk-burger.html"],
+      ["카페 키오스크 주문", "식당·카페", "M5 8h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10h2a2 2 0 0 1 0 4h-2M8 3v2M11 3v2", "card-cafe.html", "카페 키오스크로 음료 주문하기", ["먹고 갈지 고르기", "음료 누르기", "HOT·ICE 고르기", "'담기' 누르기", "결제하기", "주문 번호 기억하기"], "kiosk-cafe.html"],
+      ["테이블 태블릿 주문", "식당·카페", "M5 4h14v16H5zM10 17h4", "card-tablet.html", "식당 자리에서 태블릿으로 주문하기", ["화면 누르기", "메뉴 누르기", "개수 정하기", "'담기' 누르기", "'주문하기' 누르기", "계산은 나갈 때"], "kiosk-tablet.html"],
+      ["휴게소 식권 발매기", "식당·카페", "M7 3v8M5 3v4a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 2-3 5-3 8h3v10", "card-meal.html", "휴게소 식권 발매기로 식권 사기", ["식권 발매기 찾기", "메뉴 종류 고르기", "메뉴 누르기", "'결제하기' 누르기", "카드·현금 내기", "번호 기다리기"], "kiosk-meal.html"],
+      ["기차표 앱으로 예매", "교통", "M6 4h12v11H6zM6 10h12M9 19l-2 2M15 19l2 2M9 15v4M15 15v4", "card-trainapp.html", "휴대폰 앱으로 기차표 예매하기", ["기차표 앱 열기", "출발역·도착역", "날짜·인원", "열차 시간 고르기", "결제하기", "승차권 확인"], ""],
+      ["기차역 발매기로 표 사기", "교통", "M4 6h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4zM9 10h6M9 14h4", "card-trainkiosk.html", "기차역 발매기로 기차표 사기", ["발매기 찾기", "'승차권 구입'", "도착역·시간", "인원 고르기", "좌석 고르기", "결제·표 챙기기"], "kiosk-train.html"],
+      ["고속버스 표 뽑기", "교통", "M5 5h14v11H5zM5 11h14M8 16v3M16 16v3", "card-bus.html", "터미널 발매기로 고속버스 표 사기", ["발매기 찾기", "'승차권 구매'", "도착지 고르기", "시간·좌석 고르기", "카드 결제", "표 챙기기"], "kiosk-bus.html"],
+      ["택시 앱으로 부르기", "교통", "M4 15l2-6h12l2 6v4H4zM8 9l1-3h6l1 3M7 19v2M17 19v2", "card-taxi.html", "휴대폰 앱으로 택시 부르기", ["택시 앱 열기", "도착지 입력", "출발 위치 확인", "택시 종류 고르기", "부르기 누르기", "차 번호 확인"], ""],
+      ["교통카드 충전", "교통", "M3 7h18v10H3zM3 11h18M7 15h4", "card-tcard.html", "지하철역 충전기로 교통카드 충전하기", ["충전기 찾기", "카드 올려놓기", "'충전' 누르기", "금액 고르기", "현금 넣기", "카드 가져가기"], "kiosk-tcard.html"],
+      ["셀프 주유하기", "교통", "M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M4 11h10M14 8l4 3v6a2 2 0 0 1-4 0v-3", "card-fuel.html", "주유소에서 셀프 주유하기", ["시동 끄고 주유구 열기", "결제 방법 고르기", "금액·기름 고르기", "정전기 패드 만지기", "주유하기", "뚜껑 닫기"], "kiosk-fuel.html"],
+      ["공항 셀프 체크인", "교통", "M2 16l20-6-2-3-7 2-6-6H5l3 7-5 1-1 2M9 21h8", "card-airport.html", "공항에서 셀프 체크인 하기", ["체크인 기계 찾기", "예약 찾기", "탑승객 확인", "좌석 고르기", "짐표 붙이기", "탑승권 챙기기"], "kiosk-airport.html"],
+      ["은행 번호표 뽑기", "은행", "M4 6h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4zM9 10h6M9 14h4", "card-bank.html", "은행 번호표 뽑고 창구 가기", ["발급기 찾기", "업무 고르기", "번호표 챙기기", "앉아서 기다리기", "번호 뜨면 창구로", "신분증 준비"], "kiosk-bank.html"],
+      ["ATM 현금 찾기", "은행", "M4 3h16v12H4zM8 19h8M7 7h10M7 11h6", "card-atm.html", "ATM에서 현금 찾기", ["'출금' 누르기", "카드 넣기", "비밀번호 누르기", "금액 고르기", "카드 먼저 받기", "현금·명세표 챙기기"], "kiosk-atm.html"],
+      ["병원 무인 접수기", "병원·관공서", "M12 5v14M5 12h14", "card-hospital.html", "병원 무인 접수기로 접수하기", ["'접수' 누르기", "본인 확인", "진료과 고르기", "내용 확인", "접수증 챙기기", "이름 불리면 진료실로"], "kiosk-hospital.html"],
+      ["무인민원발급기 서류 떼기", "병원·관공서", "M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6", "card-civil.html", "무인민원발급기로 서류 떼기", ["발급기 찾기", "서류 고르기", "주민번호 누르기", "지문 대기", "수수료 내기", "서류 챙기기"], "kiosk-civil.html"],
+      ["우체국 택배 무인 접수", "병원·관공서", "M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8", "card-post.html", "우체국 무인 접수기로 택배 보내기", ["저울에 올리기", "우편번호 누르기", "받는 분 확인", "보내는 방법", "결제하기", "운송장 붙이기"], "kiosk-post.html"],
+      ["카톡으로 사진 보내기", "휴대폰·카톡", "M4 5h16v11H9l-5 4zM9 10h6", "card-photo.html", "카카오톡으로 사진 보내기", ["카카오톡 열기", "채팅방 열기", "'+' 누르기", "'앨범' 누르기", "사진 고르기", "'전송' 누르기"], ""],
+      ["카톡 영상통화 걸기", "휴대폰·카톡", "M3 7h12v10H3zM15 11l6-3v8l-6-3", "card-videocall.html", "카카오톡으로 영상통화 걸기", ["카카오톡 열기", "친구 이름 누르기", "'페이스톡' 누르기", "받을 때까지 기다리기", "얼굴 보며 이야기", "빨간 버튼으로 끝"], ""],
+      ["휴대폰 글씨 크게 하기", "휴대폰·카톡", "M4 19l5-14 5 14M6 14h6M15 19l3-8 3 8M16 16h4", "card-fontsize.html", "휴대폰 글씨 크게 하기", ["'설정' 열기", "'디스플레이' 누르기", "글자 크기 메뉴", "막대 오른쪽으로", "미리보기 확인", "뒤로 나가기"], ""],
+      ["와이파이 연결하기", "휴대폰·카톡", "M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01", "card-wifi.html", "휴대폰 와이파이 연결하기", ["'설정' 열기", "'연결'·'Wi-Fi' 누르기", "와이파이 켜기", "이름 고르기", "비밀번호 넣기", "부채꼴 표시 확인"], ""],
+      ["수상한 문자 구별하기", "휴대폰·카톡", "M12 3l10 18H2zM12 10v5M12 18h.01", "card-scam.html", "수상한 문자와 전화 구별하기", ["모르는 링크 안 누르기", "돈 요구는 의심", "직접 전화로 확인", "앱 설치 거절", "비밀번호 알려 주지 않기", "속았으면 112"], ""],
+      ["영화관 표 뽑기", "생활", "M4 7h16v10H4zM8 7v10M16 7v10", "card-movie.html", "영화관에서 예매한 표 뽑기", ["발권기 찾기", "'예매 티켓 출력'", "예매번호 누르기", "영화·시간 확인", "'출력' 누르기", "표 챙기기"], "kiosk-movie.html"],
+      ["마트 셀프 계산대", "생활", "M3 4h3l2 11h11l2-8H7M10 20h.01M17 20h.01", "card-mart.html", "마트 셀프 계산대로 계산하기", ["'계산 시작' 누르기", "바코드 찍기", "목록 확인", "봉투 고르기", "결제하기", "영수증 챙기기"], "kiosk-mart.html"],
+      ["편의점 무인 계산대", "생활", "M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2", "card-cvs.html", "편의점 무인 계산대로 계산하기", ["'계산 시작' 누르기", "바코드 찍기", "목록 확인", "적립 고르기", "결제하기", "영수증·물건 챙기기"], "kiosk-cvs.html"],
+      ["주차장 무인 정산기", "생활", "M6 3h12v18H6zM10 17V7h3a3 3 0 0 1 0 6h-3", "card-parking.html", "주차장 무인 정산기로 주차비 내기", ["정산기 찾기", "차 번호 4자리", "내 차 고르기", "할인 영수증 대기", "카드 결제", "시간 안에 나가기"], "kiosk-parking.html"],
+      ["도서관 무인 대출", "생활", "M4 4h6a3 3 0 0 1 2 1 3 3 0 0 1 2-1h6v15h-6a3 3 0 0 0-2 1 3 3 0 0 0-2-1H4zM12 5v15", "card-library.html", "도서관 무인 대출기로 책 빌리기", ["'대출' 누르기", "회원증 대기", "책 올리기", "목록 확인", "'대출하기' 누르기", "영수증 챙기기"], "kiosk-library.html"],
+      ["아파트 무인 택배함", "생활", "M3 3h18v18H3zM12 3v18M3 12h18M8 7h.01M16 7h.01M8 16h.01", "card-locker.html", "아파트 무인 택배함에서 택배 찾기", ["도착 문자 확인", "'택배 찾기'", "동·호수 누르기", "비밀번호 누르기", "칸에서 꺼내기", "문 닫기"], "kiosk-locker.html"],
+      ["셀프 빨래방 쓰기", "생활", "M5 3h14v18H5zM5 7h14M12 10a4.5 4.5 0 1 0 0 9a4.5 4.5 0 0 0 0-9M8 5h.01M11 5h.01", "card-laundry.html", "셀프 빨래방에서 세탁기 쓰기", ["빨래 넣고 문 닫기", "기계 번호 고르기", "코스 고르기", "결제하기", "시작 누르기", "빨래 꺼내기"], "kiosk-laundry.html"]
+    ];
+    const items = raw.map(([title, cat, icon, file, full, prev, prac]) => ({
+      title, cat, icon, tint: T[cat], href: file, hasPractice: !!prac, find: (title + full + cat).replace(/\s+/g, ''),
+      share: () => this.setState({ share: '카드: ' + full, shareHref: file, shareKey: title, shareStatus: '' }), shareLabel: title + ' 카드 공유하기'
+    }));
+    const P = {};
+    raw.forEach(([title, cat, icon, file, full, prev]) => { P[title] = [file, full, prev]; });
+    const pv = P[this.state.shareKey] || P[raw[0][0]];
+    const cur = this.state.cat;
+    const names = ['전체', '식당·카페', '교통', '은행', '병원·관공서', '휴대폰·카톡', '생활'];
+    const cats = names.map((label) => {
+      const on = label === cur;
+      return {
+        label,
+        count: label === '전체' ? items.length : items.filter((i) => i.cat === label).length,
+        pressed: on ? 'true' : 'false',
+        bg: on ? '#0F172A' : '#FFFFFF',
+        fg: on ? '#FFFFFF' : '#0F172A',
+        border: on ? '#0F172A' : '#E5E7EB',
+        pick: () => this.setState({ cat: label })
+      };
+    });
+    const s = this.state;
+    const qq = (s.q || '').replace(/\s+/g, '');
+    const shown = items.filter((i) => (cur === '전체' || i.cat === cur) && (!qq || i.find.indexOf(qq) >= 0));
+    return {
+      q: s.q || '', hasQuery: !!(s.q || '').trim(),
+      onSearch: (e) => this.setState({ q: e && e.target ? e.target.value : '' }),
+      clearSearch: () => this.setState({ q: '' }),
+      noResults: shown.length === 0,
+      cats, shown, shownLabel: cur + ' · 카드 ' + shown.length + '개',
+      sheetOpen: !!this.state.share,
+      shareTitle: this.state.share || '',
+      shareStatus: this.state.shareStatus || '',
+      isLinkMode: this.state.shareMode !== 'image',
+      isImageMode: this.state.shareMode === 'image',
+      linkPressed: this.state.shareMode !== 'image' ? 'true' : 'false',
+      imagePressed: this.state.shareMode === 'image' ? 'true' : 'false',
+      linkTabBg: this.state.shareMode !== 'image' ? '#FFFFFF' : 'transparent',
+      imageTabBg: this.state.shareMode === 'image' ? '#FFFFFF' : 'transparent',
+      pickLink: () => this.setState({ shareMode: 'link', shareStatus: '' }),
+      pickImage: () => this.setState({ shareMode: 'image', shareStatus: '' }),
+      previewTitle: pv[1],
+      previewSteps: pv[2].map((text, n) => ({ no: String(n + 1), text })),
+      shareKakao: () => HD.share(this.state.shareHref, this.state.share, (t) => this.setState({ shareStatus: t })),
+      shareSms: () => HD.sms(this.state.shareHref, this.state.share, (t) => this.setState({ shareStatus: t })),
+      shareCopy: () => HD.copy(this.state.shareHref, (t) => this.setState({ shareStatus: t })),
+      saveImage: () => HD.saveImage((t) => this.setState({ shareStatus: t })),
+      sendImage: () => this.setState({ shareStatus: '카카오톡이 열리면 사진을 보낼 분을 고르세요.' }),
+      closeShare: () => this.setState({ share: null, shareStatus: '', shareMode: 'link' })
+    };
+  }
+}
+
+HD.mount(Component);
+</script>
+</body>
+</html>

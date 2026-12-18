@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>수상한 문자 구별 카드 · 효도카드</title>
+<meta name="description" content="수상한 문자 구별 방법을 큰 글씨로 한 단계씩 알려 드려요. 부모님께 카카오톡으로 보내 드리기 좋은 사용법 카드예요.">
+<meta name="theme-color" content="#0F172A">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="효도카드">
+<meta property="og:title" content="수상한 문자 구별 카드 · 효도카드">
+<meta property="og:description" content="수상한 문자 구별 방법을 큰 글씨로 한 단계씩 알려 드려요. 부모님께 카카오톡으로 보내 드리기 좋은 사용법 카드예요.">
+<link rel="canonical" href="https://chooahhyunn.github.io/card-scam.html">
+<meta property="og:url" content="https://chooahhyunn.github.io/card-scam.html">
+<meta property="og:image" content="https://chooahhyunn.github.io/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#1D4ED8}a:hover{color:#1E3A8A}
+button,a[href]{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,box-shadow .12s ease,filter .12s ease}
+@media (hover:hover){button:hover,a[href]:hover{box-shadow:0 0 0 3px #FFFFFF,0 0 0 6px #1D4ED8!important;filter:brightness(.96)}}
+button:active,a[href]:active{transform:scale(.96);filter:brightness(.88);box-shadow:0 0 0 3px #FFFFFF,0 0 0 6px #F59E0B!important}
+button:focus-visible,a[href]:focus-visible{outline:3px solid #1D4ED8;outline-offset:3px}
+@keyframes hd-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hd-rise{animation:hd-rise .7s cubic-bezier(.2,.7,.2,1) both}
+.hd-tile,a.hd-lift{transition:transform .25s cubic-bezier(.2,.7,.2,1),border-color .2s ease}
+@media (hover:hover){.hd-tile:hover,a.hd-lift:hover:not(:active){transform:translateY(-6px)}}
+.hd-arrow,.hd-ico{transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover){a:hover .hd-arrow{transform:translateX(5px)}.hd-tile:hover .hd-ico,a.hd-lift:hover .hd-ico{transform:scale(1.12) rotate(-4deg)}}
+@media (prefers-reduced-motion:reduce){.hd-rise{animation:none!important}.hd-tile,a.hd-lift,.hd-arrow,.hd-ico{transition:none!important}}
+</style>
+<style>body{background:#F1F5F9!important}#app>div{box-shadow:0 0 0 1px #E5E7EB}</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+
+<div style="width: 100%; max-width: 480px; margin: 0 auto; min-height: 100vh; box-sizing: border-box; font-family: 'Noto Sans KR', sans-serif; color: #0F172A; background: #FFFFFF; display: flex; flex-direction: column">
+
+  <div style="position: sticky; top: 0; z-index: 15; padding: 10px 16px; background: rgba(255,255,255,0.9); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid #EEF0F3; display: flex; align-items: center; justify-content: space-between; gap: 8px">
+    <a href="./" style="display: flex; align-items: center; gap: 8px; text-decoration: none; color: #0F172A; border-radius: 10px">
+      <span style="width: 32px; height: 32px; border-radius: 9px; background: #0F172A; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"></rect><path d="M9 8h6M9 12h6M9 16h3"></path></svg></span>
+      <span style="font-size: 17px; font-weight: 900; letter-spacing: -0.5px">효도카드</span>
+    </a>
+    <div style="display: flex; gap: 6px; align-items: center">
+      <button type="button" onClick="{{toggleSize}}" style="min-height: 44px; padding: 0 14px; border-radius: 999px; border: 0; background: #F1F5F9; font-family: inherit; font-size: 15px; font-weight: 700; color: #0F172A; cursor: pointer">{{sizeLabel}}</button>
+      <button type="button" onClick="{{openShare}}" aria-label="이 카드 공유하기" style="width: 44px; height: 44px; border-radius: 50%; border: 0; background: #F1F5F9; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 3v12M7 8l5-5 5 5"></path></svg></button>
+      <a href="./" aria-label="홈으로" style="width: 44px; height: 44px; border-radius: 50%; background: #0F172A; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10"></path></svg></a>
+    </div>
+  </div>
+
+  <div class="hd-rise" style="padding: 24px 16px 4px; display: flex; flex-direction: column; gap: 12px">
+    <div>
+      <p style="margin: 0 0 4px; font-size: 16px; font-weight: 700; color: #1D4ED8">휴대폰 문자</p>
+      <h1 style="margin: 0; font-size: 30px; line-height: 1.3; font-weight: 900; letter-spacing: -0.6px">수상한 문자 구별하기</h1>
+    </div>
+    <div style="display: flex; align-items: center; gap: 10px">
+      <button type="button" onClick="{{speak}}" style="flex: none; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 0; background: #EEF2FF; font-family: inherit; font-size: 15px; font-weight: 800; color: #0F172A; cursor: pointer; display: inline-flex; align-items: center; gap: 6px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"></path></svg>{{speakLabel}}</button>
+      <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+        <span style="font-size: 14px; font-weight: 700; color: #334155">{{progressLabel}}</span>
+        <span style="height: 8px; border-radius: 999px; background: #EEF0F3; overflow: hidden"><span style="display: block; height: 100%; width: {{progressPct}}; border-radius: 999px; background: #1F7A3A; transition: width .3s ease"></span></span>
+      </div>
+    </div>
+  </div>
+
+  <div style="padding: 16px; display: flex; flex-direction: column; gap: 10px">
+
+    <button type="button" onClick="{{s0.toggle}}" aria-pressed="{{s0.pressed}}" class="hd-rise" style="width: 100%; box-sizing: border-box; border-radius: 20px; background: {{s0.bg}}; border: 1px solid {{s0.border}}; padding: 12px; display: flex; gap: 14px; align-items: center; text-align: left; font-family: inherit; color: #0F172A; cursor: pointer; transition: background .25s ease, border-color .25s ease; animation-delay: 0.08s">
+      <span style="flex: none; position: relative; width: 96px; height: 96px; border-radius: 14px; background: #F1F5F9">
+        <svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true"><rect x="28" y="8" width="40" height="80" rx="8" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"></rect><rect x="31" y="18" width="34" height="24" rx="5" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.8"></rect><path d="M37 42l-3 6 8-6" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path><path d="M36 26h18M36 32h12" fill="none" stroke="#1D4ED8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M62 51l11 18.7h-22z" fill="#F59E0B" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M62 58.15v6.050000000000001M62 66.95v.5" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        <span style="position: absolute; left: -6px; top: -6px; width: 32px; height: 32px; border-radius: 50%; background: {{s0.badge}}; color: #FFFFFF; font-size: 17px; font-weight: 900; display: flex; align-items: center; justify-content: center">{{s0.mark}}</span>
+      </span>
+      <span style="min-width: 0; display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: {{titleSize}}px; line-height: 1.35; font-weight: 900">모르는 번호의 링크는 누르지 마세요</span>
+        <span style="font-size: {{bodySize}}px; line-height: 1.5; color: #334155">택배·청첩장·부고처럼 꾸민 문자가 많아요.</span>
+      </span>
+    </button>
+
+    <button type="button" onClick="{{s1.toggle}}" aria-pressed="{{s1.pressed}}" class="hd-rise" style="width: 100%; box-sizing: border-box; border-radius: 20px; background: {{s1.bg}}; border: 1px solid {{s1.border}}; padding: 12px; display: flex; gap: 14px; align-items: center; text-align: left; font-family: inherit; color: #0F172A; cursor: pointer; transition: background .25s ease, border-color .25s ease; animation-delay: 0.14s">
+      <span style="flex: none; position: relative; width: 96px; height: 96px; border-radius: 14px; background: #F1F5F9">
+        <svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true"><rect x="28" y="8" width="40" height="80" rx="8" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"></rect><rect x="31" y="18" width="34" height="26" rx="5" fill="#FFF6D1" stroke="#0F172A" stroke-width="1.8"></rect><path d="M37 44l-3 6 8-6" fill="#FFF6D1" stroke="#0F172A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path><path d="M36 26h22M36 32h18M36 38h14" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><rect x="54" y="58" width="26" height="14" rx="2" fill="#7FB37F"></rect><circle cx="67.0" cy="65.0" r="4" fill="#E6F4EA"></circle><circle cx="76" cy="52" r="8" fill="#BE123C"></circle><path d="M72.8 48.8l6.4 6.4M79.2 48.8l-6.4 6.4" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        <span style="position: absolute; left: -6px; top: -6px; width: 32px; height: 32px; border-radius: 50%; background: {{s1.badge}}; color: #FFFFFF; font-size: 17px; font-weight: 900; display: flex; align-items: center; justify-content: center">{{s1.mark}}</span>
+      </span>
+      <span style="min-width: 0; display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: {{titleSize}}px; line-height: 1.35; font-weight: 900">가족이라며 돈을 달라고 하면 의심하세요</span>
+        <span style="font-size: {{bodySize}}px; line-height: 1.5; color: #334155">'휴대폰이 고장 났다'며 새 번호로 연락하는 경우가 많아요.</span>
+      </span>
+    </button>
+
+    <button type="button" onClick="{{s2.toggle}}" aria-pressed="{{s2.pressed}}" class="hd-rise" style="width: 100%; box-sizing: border-box; border-radius: 20px; background: {{s2.bg}}; border: 1px solid {{s2.border}}; padding: 12px; display: flex; gap: 14px; align-items: center; text-align: left; font-family: inherit; color: #0F172A; cursor: pointer; transition: background .25s ease, border-color .25s ease; animation-delay: 0.20s">
+      <span style="flex: none; position: relative; width: 96px; height: 96px; border-radius: 14px; background: #F1F5F9">
+        <svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true"><rect x="28" y="8" width="40" height="80" rx="8" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"></rect><circle cx="48" cy="32" r="9" fill="#CBD5E1"></circle><path d="M40 48h16" fill="none" stroke="#CBD5E1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="48" cy="66" r="7" fill="#1F7A3A"></circle><path d="M45 66h6" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        <span style="position: absolute; left: -6px; top: -6px; width: 32px; height: 32px; border-radius: 50%; background: {{s2.badge}}; color: #FFFFFF; font-size: 17px; font-weight: 900; display: flex; align-items: center; justify-content: center">{{s2.mark}}</span>
+      </span>
+      <span style="min-width: 0; display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: {{titleSize}}px; line-height: 1.35; font-weight: 900">원래 알던 번호로 직접 전화하세요</span>
+        <span style="font-size: {{bodySize}}px; line-height: 1.5; color: #334155">문자 속 번호가 아닌, 저장해 둔 번호로 걸어서 확인해요.</span>
+      </span>
+    </button>
+
+    <button type="button" onClick="{{s3.toggle}}" aria-pressed="{{s3.pressed}}" class="hd-rise" style="width: 100%; box-sizing: border-box; border-radius: 20px; background: {{s3.bg}}; border: 1px solid {{s3.border}}; padding: 12px; display: flex; gap: 14px; align-items: center; text-align: left; font-family: inherit; color: #0F172A; cursor: pointer; transition: background .25s ease, border-color .25s ease; animation-delay: 0.26s">
+      <span style="flex: none; position: relative; width: 96px; height: 96px; border-radius: 14px; background: #F1F5F9">
+        <svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true"><rect x="28" y="8" width="40" height="80" rx="8" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"></rect><rect x="34" y="18" width="7" height="7" rx="2" fill="#CBD5E1"></rect><rect x="44" y="18" width="7" height="7" rx="2" fill="#CBD5E1"></rect><rect x="54" y="18" width="7" height="7" rx="2" fill="#CBD5E1"></rect><rect x="34" y="30" width="7" height="7" rx="2" fill="#CBD5E1"></rect><rect x="44" y="30" width="7" height="7" rx="2" fill="#BE123C"></rect><rect x="54" y="30" width="7" height="7" rx="2" fill="#CBD5E1"></rect><rect x="34" y="42" width="7" height="7" rx="2" fill="#CBD5E1"></rect><rect x="44" y="42" width="7" height="7" rx="2" fill="#CBD5E1"></rect><rect x="54" y="42" width="7" height="7" rx="2" fill="#CBD5E1"></rect><circle cx="47.5" cy="33.5" r="8" fill="none" stroke="#1D4ED8" stroke-width="2"></circle><circle cx="70" cy="70" r="10" fill="#BE123C"></circle><path d="M66.0 66.0l8.0 8.0M74.0 66.0l-8.0 8.0" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        <span style="position: absolute; left: -6px; top: -6px; width: 32px; height: 32px; border-radius: 50%; background: {{s3.badge}}; color: #FFFFFF; font-size: 17px; font-weight: 900; display: flex; align-items: center; justify-content: center">{{s3.mark}}</span>
+      </span>
+      <span style="min-width: 0; display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: {{titleSize}}px; line-height: 1.35; font-weight: 900">앱을 깔라고 하면 거절하세요</span>
+        <span style="font-size: {{bodySize}}px; line-height: 1.5; color: #334155">모르는 앱으로 휴대폰을 조종해 돈을 빼 갈 수 있어요.</span>
+      </span>
+    </button>
+
+    <button type="button" onClick="{{s4.toggle}}" aria-pressed="{{s4.pressed}}" class="hd-rise" style="width: 100%; box-sizing: border-box; border-radius: 20px; background: {{s4.bg}}; border: 1px solid {{s4.border}}; padding: 12px; display: flex; gap: 14px; align-items: center; text-align: left; font-family: inherit; color: #0F172A; cursor: pointer; transition: background .25s ease, border-color .25s ease; animation-delay: 0.32s">
+      <span style="flex: none; position: relative; width: 96px; height: 96px; border-radius: 14px; background: #F1F5F9">
+        <svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true"><rect x="18" y="34" width="34" height="22" rx="3" fill="#1D4ED8"></rect><rect x="22" y="38" width="6" height="5" rx="1" fill="#FFE27A"></rect><rect x="56" y="40" width="20" height="18" rx="3" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"></rect><path d="M60 40v-5a6 6 0 0 1 12 0v5" fill="none" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="66" cy="49" r="2.4" fill="#0F172A"></circle></svg>
+        <span style="position: absolute; left: -6px; top: -6px; width: 32px; height: 32px; border-radius: 50%; background: {{s4.badge}}; color: #FFFFFF; font-size: 17px; font-weight: 900; display: flex; align-items: center; justify-content: center">{{s4.mark}}</span>
+      </span>
+      <span style="min-width: 0; display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: {{titleSize}}px; line-height: 1.35; font-weight: 900">비밀번호·인증번호는 알려 주지 마세요</span>
+        <span style="font-size: {{bodySize}}px; line-height: 1.5; color: #334155">은행과 경찰은 문자나 전화로 비밀번호를 묻지 않아요.</span>
+      </span>
+    </button>
+
+    <button type="button" onClick="{{s5.toggle}}" aria-pressed="{{s5.pressed}}" class="hd-rise" style="width: 100%; box-sizing: border-box; border-radius: 20px; background: {{s5.bg}}; border: 1px solid {{s5.border}}; padding: 12px; display: flex; gap: 14px; align-items: center; text-align: left; font-family: inherit; color: #0F172A; cursor: pointer; transition: background .25s ease, border-color .25s ease; animation-delay: 0.38s">
+      <span style="flex: none; position: relative; width: 96px; height: 96px; border-radius: 14px; background: #E6F4EA">
+        <svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true"><rect x="28" y="8" width="40" height="80" rx="8" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"></rect><path d="M40 32h16" fill="none" stroke="#0F172A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><path d="M38 44h4M46 44h4M54 44h4" fill="none" stroke="#1D4ED8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="48" cy="66" r="7" fill="#1F7A3A"></circle><circle cx="72" cy="74" r="9" fill="#1F7A3A"></circle><path d="M68.22 74l2.88 2.88l5.3999999999999995 -5.58" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        <span style="position: absolute; left: -6px; top: -6px; width: 32px; height: 32px; border-radius: 50%; background: {{s5.badge}}; color: #FFFFFF; font-size: 17px; font-weight: 900; display: flex; align-items: center; justify-content: center">{{s5.mark}}</span>
+      </span>
+      <span style="min-width: 0; display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: {{titleSize}}px; line-height: 1.35; font-weight: 900">속았다면 바로 112에 전화하세요</span>
+        <span style="font-size: {{bodySize}}px; line-height: 1.5; color: #334155">경찰(112)이나 내 은행에 바로 전화해 '지급 정지'를 요청해요.</span>
+      </span>
+    </button>
+  </div>
+
+  <div style="margin: 0 16px; border-radius: 20px; background: #FEF9C3; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+    <p style="margin: 0; font-size: 17px; font-weight: 700">헷갈리면 가족에게 먼저 물어보세요</p>
+    <p style="margin: 0; padding: 10px 12px; border-radius: 12px; background: #FFFFFF; font-size: 22px; font-weight: 900; text-align: center">"이 문자 진짜인지 봐 줄래?"</p>
+  </div>
+
+  <div style="margin: 20px 16px 0; display: flex; gap: 8px">
+    <button type="button" onClick="{{openShare}}" style="flex: 1 1 0; display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 52px; border-radius: 14px; border: 0; background: #1D4ED8; font-family: inherit; color: #FFFFFF; font-size: 16px; font-weight: 700; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 3v12M7 8l5-5 5 5"></path></svg>공유하기</button>
+    <a href="cards.html" style="flex: 1 1 0; display: flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 14px; border: 1.5px solid #CBD5E1; color: #0F172A; font-size: 16px; font-weight: 700; text-decoration: none">다른 카드 보기</a>
+  </div>
+
+  <div style="margin: 24px 16px 0; display: flex; flex-direction: column; gap: 8px">
+    <p style="margin: 0 0 2px; font-size: 17px; font-weight: 900">함께 보면 좋은 카드</p>
+      <a href="card-photo.html" style="display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 8px 12px; border-radius: 16px; border: 1px solid #E5E7EB; color: #0F172A; text-decoration: none">
+        <span style="flex: none; width: 44px; height: 44px; border-radius: 12px; background: #E0E7FF; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4zM9 10h6"></path></svg></span>
+        <span style="flex: 1 1 auto; min-width: 0; font-size: 17px; font-weight: 700">카톡으로 사진 보내기</span><svg class="hd-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </a>
+      <a href="card-videocall.html" style="display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 8px 12px; border-radius: 16px; border: 1px solid #E5E7EB; color: #0F172A; text-decoration: none">
+        <span style="flex: none; width: 44px; height: 44px; border-radius: 12px; background: #E0E7FF; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h12v10H3zM15 11l6-3v8l-6-3"></path></svg></span>
+        <span style="flex: 1 1 auto; min-width: 0; font-size: 17px; font-weight: 700">카톡 영상통화 걸기</span><svg class="hd-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </a>
+  </div>
+
+  <div style="margin: 20px 16px 28px; padding-top: 16px; border-top: 1px solid #EEF0F3; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+    <span style="font-size: 15px; font-weight: 900">효도카드</span>
+    <a href="./#support" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; background: #FDE68A; color: #0F172A; font-size: 15px; font-weight: 700; text-decoration: none">후원하기</a>
+  </div>
+  <sc-if value="{{sheetOpen}}" hint-placeholder-val="{{ false }}">
+    <div style="position: fixed; inset: 0; z-index: 20; background: rgba(15,23,42,0.45); display: flex; align-items: center; justify-content: center; padding: 16px">
+      <div role="dialog" aria-label="공유하기" class="hd-rise" style="width: 100%; max-width: 440px; max-height: 100%; overflow: auto; box-sizing: border-box; border-radius: 20px; background: #FFFFFF; padding: 22px; display: flex; flex-direction: column; gap: 10px">
+        <p style="margin: 0; font-size: 22px; font-weight: 900">공유하기</p>
+        <p style="margin: 0 0 4px; font-size: 16px; color: #64748B">{{shareTitle}}</p>
+        <div role="group" aria-label="공유 방식" style="display: flex; gap: 4px; padding: 4px; border-radius: 14px; background: #F1F5F9">
+          <button type="button" onClick="{{pickLink}}" aria-pressed="{{linkPressed}}" style="flex: 1 1 0; min-height: 48px; border-radius: 10px; border: 0; background: {{linkTabBg}}; font-family: inherit; font-size: 17px; font-weight: 900; color: #0F172A; cursor: pointer">웹사이트 링크로</button>
+          <button type="button" onClick="{{pickImage}}" aria-pressed="{{imagePressed}}" style="flex: 1 1 0; min-height: 48px; border-radius: 10px; border: 0; background: {{imageTabBg}}; font-family: inherit; font-size: 17px; font-weight: 900; color: #0F172A; cursor: pointer">이미지로</button>
+        </div>
+        <sc-if value="{{isLinkMode}}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; flex-direction: column; gap: 10px">
+            <button type="button" onClick="{{shareKakao}}" style="min-height: 56px; border-radius: 14px; border: 0; background: #FFE27A; font-family: inherit; font-size: 18px; font-weight: 700; color: #0F172A; cursor: pointer">카카오톡으로 보내기</button>
+            <button type="button" onClick="{{shareSms}}" style="min-height: 56px; border-radius: 14px; border: 1.5px solid #CBD5E1; background: #FFFFFF; font-family: inherit; font-size: 18px; font-weight: 700; color: #0F172A; cursor: pointer">문자로 보내기</button>
+            <button type="button" onClick="{{shareCopy}}" style="min-height: 56px; border-radius: 14px; border: 1.5px solid #CBD5E1; background: #FFFFFF; font-family: inherit; font-size: 18px; font-weight: 700; color: #0F172A; cursor: pointer">링크 복사하기</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{isImageMode}}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-direction: column; gap: 10px">
+            <div aria-label="공유될 이미지 미리보기" style="align-self: center; width: 100%; max-width: 300px; box-sizing: border-box; border-radius: 14px; border: 1px solid #E5E7EB; background: #FFFFFF; padding: 14px; display: flex; flex-direction: column; gap: 8px">
+              <p style="margin: 0; font-size: 12px; font-weight: 900; color: #1D4ED8">효도카드</p>
+              <p style="margin: 0; font-size: 18px; font-weight: 900; line-height: 1.35">수상한 문자와 전화 구별하기</p>
+              <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px">
+                <sc-for list="{{previewSteps}}" as="ps" hint-placeholder-count="6">
+                  <div style="border-radius: 10px; background: #FFFFFF; border: 1px solid #E5E7EB; padding: 8px; display: flex; gap: 6px; align-items: center">
+                    <span style="flex: none; width: 22px; height: 22px; border-radius: 50%; background: #1D4ED8; color: #FFFFFF; font-size: 12px; font-weight: 900; display: flex; align-items: center; justify-content: center">{{ps.no}}</span>
+                    <span style="font-size: 13px; font-weight: 700; line-height: 1.3">{{ps.text}}</span>
+                  </div>
+                </sc-for>
+              </div>
+              <p style="margin: 0; font-size: 12px; color: #64748B">모르는 링크는 누르지 않기 · [사이트 주소]</p>
+            </div>
+            <button type="button" onClick="{{saveImage}}" style="min-height: 56px; border-radius: 14px; border: 0; background: #FFE27A; font-family: inherit; font-size: 18px; font-weight: 700; color: #0F172A; cursor: pointer">이미지 저장하기</button>
+            <button type="button" onClick="{{sendImage}}" style="min-height: 56px; border-radius: 14px; border: 1.5px solid #CBD5E1; background: #FFFFFF; font-family: inherit; font-size: 18px; font-weight: 700; color: #0F172A; cursor: pointer">이미지를 카카오톡으로 보내기</button>
+          </div>
+        </sc-if>
+        <p role="status" style="margin: 2px 0; min-height: 24px; font-size: 16px; font-weight: 700; color: #1F7A3A">{{shareStatus}}</p>
+        <button type="button" onClick="{{closeShare}}" style="min-height: 48px; border: 0; background: transparent; font-family: inherit; font-size: 17px; font-weight: 700; color: #64748B; cursor: pointer">닫기</button>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</template>
+<noscript><p style="font-family:sans-serif;padding:24px;font-size:18px">이 페이지는 자바스크립트가 켜져 있어야 보여요.</p></noscript>
+<script src="hd-runtime.js"></script>
+<script>
+class Component extends DCLogic {
+  componentDidMount() {
+    try { document.addEventListener('touchstart', function () {}, { passive: true }); } catch (e) {}
+  }
+  componentWillUnmount() {
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+  }
+  constructor(props) {
+    super(props);
+    this.state = { big: false, done: [], speaking: false, share: null, shareStatus: '', shareMode: 'link' };
+  }
+  renderVals() {
+    const s = this.state;
+    const big = s.big;
+    const STEPS = [["모르는 번호의 링크는 누르지 마세요", "택배·청첩장·부고처럼 꾸민 문자가 많아요."], ["가족이라며 돈을 달라고 하면 의심하세요", "'휴대폰이 고장 났다'며 새 번호로 연락하는 경우가 많아요."], ["원래 알던 번호로 직접 전화하세요", "문자 속 번호가 아닌, 저장해 둔 번호로 걸어서 확인해요."], ["앱을 깔라고 하면 거절하세요", "모르는 앱으로 휴대폰을 조종해 돈을 빼 갈 수 있어요."], ["비밀번호·인증번호는 알려 주지 마세요", "은행과 경찰은 문자나 전화로 비밀번호를 묻지 않아요."], ["속았다면 바로 112에 전화하세요", "경찰(112)이나 내 은행에 바로 전화해 '지급 정지'를 요청해요."]];
+    const N = STEPS.length;
+    const done = s.done;
+    const out = {};
+    STEPS.forEach((_, i) => {
+      const d = done.indexOf(i) >= 0;
+      out['s' + i] = {
+        bg: d ? '#F0FDF4' : '#FFFFFF', border: d ? '#86EFAC' : '#E5E7EB',
+        badge: d || i === N - 1 ? '#1F7A3A' : '#1D4ED8', mark: d ? '✓' : String(i + 1), pressed: d ? 'true' : 'false',
+        toggle: () => this.setState({ done: d ? done.filter((x) => x !== i) : done.concat([i]) })
+      };
+    });
+    const n = done.length;
+    const speakText = "수상한 문자 구별하기" + '. ' + STEPS.map((x, i) => (i + 1) + '단계. ' + x[0] + ' ' + x[1]).join(' ');
+    return Object.assign(out, {
+      titleSize: big ? 24 : 20,
+      bodySize: big ? 20 : 17,
+      sizeLabel: big ? '글씨 보통으로' : '글씨 더 크게',
+      toggleSize: () => this.setState({ big: !big }),
+      progressLabel: n === 0 ? '다 한 단계를 누르면 표시돼요' : n === N ? '모두 해냈어요!' : N + '단계 중 ' + n + '단계 했어요',
+      progressPct: Math.round(n / N * 100) + '%',
+      speakLabel: s.speaking ? '멈추기' : '소리로 듣기',
+      speak: () => {
+        try {
+          if (s.speaking) { window.speechSynthesis.cancel(); this.setState({ speaking: false }); return; }
+          const u = new window.SpeechSynthesisUtterance(speakText);
+          u.lang = 'ko-KR';
+          u.rate = 0.9;
+          u.onend = () => this.setState({ speaking: false });
+          window.speechSynthesis.cancel();
+          window.speechSynthesis.speak(u);
+          this.setState({ speaking: true });
+        } catch (e) { this.setState({ speaking: false }); }
+      },
+      openShare: () => this.setState({ share: '카드: 수상한 문자와 전화 구별하기', shareStatus: '', shareMode: 'link' }),
+      sheetOpen: !!s.share,
+      shareTitle: s.share || '',
+      shareStatus: s.shareStatus || '',
+      isLinkMode: s.shareMode !== 'image',
+      isImageMode: s.shareMode === 'image',
+      linkPressed: s.shareMode !== 'image' ? 'true' : 'false',
+      imagePressed: s.shareMode === 'image' ? 'true' : 'false',
+      linkTabBg: s.shareMode !== 'image' ? '#FFFFFF' : 'transparent',
+      imageTabBg: s.shareMode === 'image' ? '#FFFFFF' : 'transparent',
+      pickLink: () => this.setState({ shareMode: 'link', shareStatus: '' }),
+      pickImage: () => this.setState({ shareMode: 'image', shareStatus: '' }),
+      previewSteps: [["1", "모르는 링크 안 누르기"], ["2", "돈 요구는 의심"], ["3", "직접 전화로 확인"], ["4", "앱 설치 거절"], ["5", "비밀번호 알려 주지 않기"], ["6", "속았으면 112"]].map(([no, text]) => ({ no, text })),
+      shareKakao: () => HD.share(this.state.shareHref, this.state.share, (t) => this.setState({ shareStatus: t })),
+      shareSms: () => HD.sms(this.state.shareHref, this.state.share, (t) => this.setState({ shareStatus: t })),
+      shareCopy: () => HD.copy(this.state.shareHref, (t) => this.setState({ shareStatus: t })),
+      saveImage: () => HD.saveImage((t) => this.setState({ shareStatus: t })),
+      sendImage: () => this.setState({ shareStatus: '카카오톡이 열리면 사진을 보낼 분을 고르세요.' }),
+      closeShare: () => this.setState({ share: null, shareStatus: '', shareMode: 'link' })
+    });
+  }
+}
+
+HD.mount(Component);
+</script>
+</body>
+</html>

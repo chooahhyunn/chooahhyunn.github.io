@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://chooahhyunn.github.io/sitemap.xml

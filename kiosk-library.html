@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>도서관 무인 대출반납기 체험 · 효도카드</title>
+<meta name="description" content="도서관 무인 대출반납기를 실제처럼 눌러 보며 연습해요. 틀려도 괜찮은 연습용 화면이에요.">
+<meta name="theme-color" content="#0F172A">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="효도카드">
+<meta property="og:title" content="도서관 무인 대출반납기 체험 · 효도카드">
+<meta property="og:description" content="도서관 무인 대출반납기를 실제처럼 눌러 보며 연습해요. 틀려도 괜찮은 연습용 화면이에요.">
+<link rel="canonical" href="https://chooahhyunn.github.io/kiosk-library.html">
+<meta property="og:url" content="https://chooahhyunn.github.io/kiosk-library.html">
+<meta property="og:image" content="https://chooahhyunn.github.io/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#1D4ED8}a:hover{color:#1E3A8A}
+button,a[href]{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,box-shadow .12s ease,filter .12s ease}
+@media (hover:hover){button:hover,a[href]:hover{box-shadow:0 0 0 3px #FFFFFF,0 0 0 6px #1D4ED8!important;filter:brightness(.96)}}
+button:active,a[href]:active{transform:scale(.96);filter:brightness(.88);box-shadow:0 0 0 3px #FFFFFF,0 0 0 6px #F59E0B!important}
+button:focus-visible,a[href]:focus-visible{outline:3px solid #1D4ED8;outline-offset:3px}
+@keyframes hd-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hd-rise{animation:hd-rise .7s cubic-bezier(.2,.7,.2,1) both}
+.hd-tile,a.hd-lift{transition:transform .25s cubic-bezier(.2,.7,.2,1),border-color .2s ease}
+@media (hover:hover){.hd-tile:hover,a.hd-lift:hover:not(:active){transform:translateY(-6px)}}
+.hd-arrow,.hd-ico{transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover){a:hover .hd-arrow{transform:translateX(5px)}.hd-tile:hover .hd-ico,a.hd-lift:hover .hd-ico{transform:scale(1.12) rotate(-4deg)}}
+.hd-fxw{position:absolute;left:50%;pointer-events:none;z-index:6}
+.hd-item{display:block;box-sizing:border-box;position:relative;flex:none;box-shadow:0 3px 8px rgba(15,23,42,.25)}
+.hd-item-card{width:46px;height:30px;border-radius:4px;background:#2563EB;border:1.5px solid #1E40AF}
+.hd-item-card::before{content:"";position:absolute;left:6px;top:8px;width:9px;height:7px;border-radius:1.5px;background:#FDE68A}
+.hd-item-idcard{width:46px;height:30px;border-radius:4px;background:#D1FAE5;border:1.5px solid #059669}
+.hd-item-idcard::before{content:"";position:absolute;left:5px;top:5px;width:11px;height:15px;border-radius:2px;background:#6EE7B7}
+.hd-item-idcard::after{content:"";position:absolute;left:20px;right:5px;top:8px;height:3px;background:#059669;box-shadow:0 6px 0 #059669}
+.hd-item-passport{width:34px;height:46px;border-radius:3px 5px 5px 3px;background:#1E3A6E;border:1.5px solid #0F2347}
+.hd-item-passport::before{content:"";position:absolute;left:50%;top:13px;width:14px;height:14px;margin-left:-7px;border-radius:50%;border:2px solid #E8C873;box-sizing:border-box}
+.hd-item-bill{width:56px;height:26px;border-radius:2px;background:#86C38A;border:1.5px solid #3F7F45}
+.hd-item-bill::before{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#E6F4EA}
+.hd-item-paper{width:34px;height:46px;border-radius:2px;background:#FFFFFF;border:1.5px solid #94A3B8}
+.hd-item-paper::before{content:"";position:absolute;left:5px;right:5px;top:7px;height:20px;background:repeating-linear-gradient(#CBD5E1 0 2px,transparent 2px 6px)}
+.hd-item-paper::after{content:"";position:absolute;left:5px;right:12px;bottom:6px;height:4px;background:#0F172A}
+.hd-item-ticket{width:48px;height:30px;border-radius:3px;background:#FFFFFF;border:1.5px solid #94A3B8}
+.hd-item-ticket::before{content:"";position:absolute;left:6px;right:6px;top:6px;height:6px;background:#FBBF24;border-radius:2px}
+.hd-item-ticket::after{content:"";position:absolute;left:6px;right:16px;top:16px;height:3px;background:#94A3B8;box-shadow:0 5px 0 #CBD5E1}
+.hd-item-book{width:40px;height:30px;border-radius:3px;background:#166534;border:1.5px solid #14532D}
+.hd-item-book::before{content:"";position:absolute;left:6px;top:6px;width:16px;height:3px;background:#FDE68A}
+.hd-item-phone{width:28px;height:46px;border-radius:6px;background:#1F2937;border:2px solid #111827}
+.hd-item-phone::before{content:"";position:absolute;left:3px;right:3px;top:10px;height:18px;background:repeating-linear-gradient(90deg,#111827 0 2px,#FFFFFF 2px 4px);border-radius:1px}
+.hd-item-tag{width:34px;height:22px;border-radius:3px;background:#FDE68A;border:1.5px solid #B45309}
+.hd-item-tag::before{content:"";position:absolute;left:4px;right:4px;top:6px;height:6px;background:repeating-linear-gradient(90deg,#0F172A 0 1.5px,transparent 1.5px 3px)}
+.hd-item-books{width:44px;height:34px;border-radius:2px;background:linear-gradient(#2F6DB5 0 33%,#C2410C 33% 66%,#15803D 66%)}
+.hd-item-box{width:46px;height:34px;border-radius:2px;background:#D9A45B;border:1.5px solid #8A5A1E}
+.hd-item-box::before{content:"";position:absolute;left:0;right:0;top:9px;height:1.5px;background:#8A5A1E}
+.hd-item-box::after{content:"";position:absolute;left:50%;top:0;width:1.5px;height:9px;background:#8A5A1E}
+.hd-item-thumb{width:22px;height:30px;border-radius:11px 11px 8px 8px;background:#F2B880;border:1.5px solid #C98A50}
+.hd-item-hand{width:28px;height:28px;border-radius:50%;background:#F2B880;border:1.5px solid #C98A50}
+.hd-item-nozzle_g,.hd-item-nozzle_d{width:22px;height:54px;border-radius:8px;border:2px solid #3A3F47;background:#F2C230}
+.hd-item-nozzle_d{background:#3BAA5C}
+.hd-item-door{width:96px;height:70px;border-radius:6px;background:#C9D3DC;border:2px solid #9AA8B5;box-shadow:none}
+.hd-item-door::after{content:"";position:absolute;right:8px;top:30px;width:6px;height:10px;border-radius:2px;background:#5B6B7A}
+.hd-ringfx{position:absolute;left:50%;width:40px;height:40px;margin-left:-20px;border-radius:50%;border:3px solid #F59E0B;pointer-events:none;z-index:6;animation:hd-ring .8s ease-out both}
+.hd-flash{background:rgba(255,77,61,.55);border-radius:8px;animation:hd-flash .5s ease-out both}
+@keyframes hd-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes hd-ins{0%{transform:translateY(0)}18%{transform:translateY(-6px)}100%{transform:translateY(115%)}}
+@keyframes hd-emerge{from{transform:translateY(-105%)}to{transform:translateY(0)}}
+@keyframes hd-taken{0%{transform:translateY(0);opacity:1}30%{transform:translateY(6px);opacity:1}100%{transform:translateY(46px);opacity:0}}
+@keyframes hd-drop{0%{transform:translateY(0)}55%{transform:translateY(46px)}100%{transform:translateY(46px)}}
+@keyframes hd-ring{0%{transform:scale(.4);opacity:.95}100%{transform:scale(2);opacity:0}}
+@keyframes hd-pull{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(-46px) rotate(-28deg);opacity:0}}
+@keyframes hd-open{from{transform:perspective(320px) rotateY(0)}to{transform:perspective(320px) rotateY(-78deg)}}
+@keyframes hd-flash{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
+.hd-bob{display:block;animation:hd-bob 1.4s ease-in-out infinite}
+.hd-ins{display:block;animation:hd-ins .9s cubic-bezier(.4,0,.6,1) forwards}
+.hd-emerge{display:block;animation:hd-emerge .9s cubic-bezier(.2,.7,.2,1) both}
+.hd-taken{display:block;animation:hd-taken .8s ease-in forwards}
+.hd-drop{display:block;animation:hd-drop .9s cubic-bezier(.3,.6,.3,1) forwards}
+.hd-pull{display:block;animation:hd-pull .9s ease-in forwards}
+.hd-open{display:block;transform-origin:left center;animation:hd-open .8s ease-out forwards}
+@media (max-width:640px){.hd-side{display:none!important}}
+@media (prefers-reduced-motion:reduce){.hd-bob,.hd-ringfx,.hd-flash{animation:none!important}.hd-rise{animation:none!important}.hd-tile,a.hd-lift,.hd-arrow,.hd-ico{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+
+<div style="font-family: 'Noto Sans KR', sans-serif; color: #0F172A; background: #FFFFFF; min-height: 100vh">
+
+  <header style="position: sticky; top: 0; z-index: 15; background: rgba(255,255,255,0.86); backdrop-filter: saturate(180%) blur(14px); -webkit-backdrop-filter: saturate(180%) blur(14px); border-bottom: 1px solid #EEF0F3">
+    <div style="max-width: 1160px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between">
+      <a href="./" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #0F172A; border-radius: 12px">
+        <span style="width: 36px; height: 36px; border-radius: 10px; background: #0F172A; display: flex; align-items: center; justify-content: center">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"></rect><path d="M9 8h6M9 12h6M9 16h3"></path></svg>
+        </span>
+        <span style="font-size: 20px; font-weight: 900; letter-spacing: -0.6px">효도카드</span>
+      </a>
+      <nav style="display: flex; flex-wrap: wrap; gap: 4px; align-items: center">
+        <a href="./" style="padding: 10px 14px; font-size: 16px; font-weight: 500; color: #334155; text-decoration: none; border-radius: 10px">홈</a>
+        <a href="cards.html" style="padding: 10px 14px; font-size: 16px; font-weight: 500; color: #334155; text-decoration: none; border-radius: 10px">카드</a>
+        <a href="practices.html" style="padding: 10px 14px; font-size: 16px; font-weight: 700; color: #1D4ED8; text-decoration: none; border-radius: 10px">체험</a>
+        <a href="./#support" style="margin-left: 6px; padding: 10px 18px; font-size: 15px; font-weight: 700; color: #FFFFFF; text-decoration: none; background: #0F172A; border-radius: 999px">후원하기</a>
+      </nav>
+    </div>
+  </header>
+
+  <main style="max-width: 1160px; margin: 0 auto; padding: 40px 24px 56px">
+
+    <div style="display: flex; flex-wrap: wrap; gap: 36px; align-items: flex-start">
+
+      <section aria-label="연습 안내" class="hd-rise" style="flex: 1 1 320px; max-width: 460px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+        <div>
+          <span style="display: inline-block; margin-bottom: 10px; padding: 3px 12px; border-radius: 999px; background: #CFFAFE; color: #0E7490; font-size: 14px; font-weight: 700">생활·문화</span>
+          <h1 style="margin: 0; font-size: 38px; line-height: 1.2; font-weight: 900; letter-spacing: -1.2px">도서관 무인 대출반납기 체험</h1>
+        </div>
+
+        <div role="status" style="border-radius: 20px; background: {{hintBg}}; padding: 20px; transition: background .3s ease; display: flex; flex-direction: column; gap: 8px">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><span style="padding: 4px 12px; border-radius: 999px; background: #0F172A; color: #FFFFFF; font-size: 14px; font-weight: 900">{{stepLabel}}</span>
+          <button type="button" onClick="{{speak}}" aria-label="안내를 소리로 듣기" style="min-height: 40px; padding: 0 12px; border-radius: 999px; border: 0; background: rgba(255,255,255,0.75); font-family: inherit; font-size: 14px; font-weight: 800; color: #0F172A; cursor: pointer; display: inline-flex; align-items: center; gap: 6px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"></path></svg>소리로 듣기</button></div>
+          <p style="margin: 0; font-size: 21px; line-height: 1.5; font-weight: 700">{{hint}}</p>
+        </div>
+
+        <ol aria-label="진행 단계" style="margin: 0; padding: 16px; list-style: none; border-radius: 20px; background: #FFFFFF; border: 1px solid #E5E7EB; display: flex; flex-direction: column; gap: 6px">
+          <sc-for list="{{progress}}" as="p" hint-placeholder-count="5">
+            <li style="display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 12px; background: {{p.rowBg}}">
+              <span style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: {{p.dotBg}}; color: {{p.dotFg}}; font-size: 15px; font-weight: 900; display: flex; align-items: center; justify-content: center">{{p.mark}}</span>
+              <span style="font-size: 17px; font-weight: {{p.weight}}; color: {{p.textFg}}">{{p.label}}</span>
+            </li>
+          </sc-for>
+        </ol>
+
+        <div style="display: flex; gap: 10px">
+          <button type="button" onClick="{{restart}}" style="flex: 1 1 0; min-height: 52px; border-radius: 14px; border: 1.5px solid #CBD5E1; background: #FFFFFF; font-family: inherit; font-size: 17px; font-weight: 700; color: #0F172A; cursor: pointer">처음부터 다시</button>
+          <button type="button" onClick="{{openShare}}" style="flex: 1 1 0; min-height: 52px; border-radius: 14px; border: 1.5px solid #CBD5E1; background: #FFFFFF; font-family: inherit; font-size: 17px; font-weight: 700; color: #0F172A; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 3v12M7 8l5-5 5 5"></path></svg>
+            이 체험 공유
+          </button>
+        </div>
+        <a href="card-library.html" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 56px; padding: 0 18px; border-radius: 14px; background: #F1F5F9; color: #0F172A; font-size: 17px; font-weight: 700; text-decoration: none">글로 된 사용법 카드 보기<svg class="hd-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+      </section>
+
+      <section aria-label="기계 화면" class="hd-rise" style="animation-delay: .1s; flex: 1 1 420px; max-width: 560px; min-width: 0; margin: 0 auto">
+<div style="max-width: 540px; margin: 0 auto; display: flex; flex-direction: column; align-items: stretch"><div style="border-radius: 16px 16px 6px 6px; background: #FBF8F2; border: 2px solid #DCD3C3; padding: 0 14px 18px; display: flex; flex-direction: column; gap: 14px"><div style="margin: 0 -14px; border-radius: 14px 14px 0 0; background: #2F5D50; color: #FFFFFF; padding: 10px; text-align: center; font-size: 17px; font-weight: 900; letter-spacing: 1px">무인 대출 · 반납기</div><div style="border: 8px solid #1A1C20; border-radius: 10px; background: #1A1C20"><div style="position: relative; height: 420px; overflow: hidden; background: #FFFFFF; color: #1C1A17; display: flex; flex-direction: column; border-radius: 8px"><div style="height: 50px; flex: none; padding: 0 10px; background: #2F5D50; color: #FFFFFF; display: flex; align-items: center; justify-content: space-between; gap: 6px"><div style="width: 86px"><sc-if value="{{canBack}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{back}}" style="min-height: 38px; padding: 0 12px; border-radius: 10px; border: 1.5px solid #9CC3B6; background: transparent; font-family: inherit; font-size: 14px; font-weight: 800; color: #FFFFFF; cursor: pointer">‹ 이전</button></sc-if></div><span style="font-size: 16px; font-weight: 900; text-align: center">연습도서관</span><div style="width: 86px; display: flex; justify-content: flex-end"><button type="button" onClick="{{restart}}" style="min-height: 38px; padding: 0 10px; border-radius: 10px; border: 1.5px solid #9CC3B6; background: transparent; font-family: inherit; font-size: 14px; font-weight: 800; color: #FFFFFF; cursor: pointer">처음으로</button></div></div><sc-if value="{{on.s0}}" hint-placeholder-val="{{ true }}"><div style="flex: 1; min-height: 0; display: flex; flex-direction: column"><div style="flex: 1; min-height: 0; overflow: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px; justify-content: center"><p style="margin: 0; font-size: 20px; font-weight: 900; line-height: 1.3; text-align: center; color: #1C1A17">무엇을 하시겠어요?</p><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><button type="button" onClick="{{h.s0_0}}" style="border-radius: 12px; border: 2px solid #2F5D50; background: #2F5D50; color: #FFFFFF; font-family: inherit; cursor: pointer;  min-height: 120px; padding: 10px 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6a3 3 0 0 1 2 1 3 3 0 0 1 2-1h6v15h-6a3 3 0 0 0-2 1 3 3 0 0 0-2-1H4zM12 5v15"></path></svg><span style="font-size: 17px; font-weight: 800; line-height: 1.3">책 빌리기</span><span style="font-size: 13px; font-weight: 500; color: #D3E8E1; line-height: 1.35">대출</span></button><button type="button" onClick="{{h.s0_1}}" style="border-radius: 12px; border: 2px solid #C9C2B3; background: #FFFFFF; color: #1C1A17; font-family: inherit; cursor: pointer;  min-height: 120px; padding: 10px 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1C1A17" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6a3 3 0 0 1 2 1 3 3 0 0 1 2-1h6v15h-6a3 3 0 0 0-2 1 3 3 0 0 0-2-1H4zM12 5v15"></path></svg><span style="font-size: 17px; font-weight: 800; line-height: 1.3">책 반납</span><span style="font-size: 13px; font-weight: 500; color: #5B564E; line-height: 1.35">빌린 책 돌려주기</span></button></div></div></div></sc-if><sc-if value="{{on.s1}}" hint-placeholder-val="{{ false }}"><div style="flex: 1; min-height: 0; display: flex; flex-direction: column"><div style="flex: 1; min-height: 0; overflow: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; font-size: 20px; font-weight: 900; line-height: 1.3; text-align: left; color: #1C1A17">회원 확인 방법</p><div style="display: flex; flex-direction: column; gap: 8px"><button type="button" onClick="{{h.s1_0}}" style="border-radius: 12px; border: 2px solid #2F5D50; background: #2F5D50; color: #FFFFFF; font-family: inherit; cursor: pointer;  min-height: 56px; padding: 8px 14px; display: flex; align-items: center; gap: 12px; text-align: left"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v12H3zM3 10h18M7 15h4"></path></svg><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 17px; font-weight: 800; line-height: 1.3">회원증 대기</span><span style="font-size: 13px; font-weight: 500; color: #D3E8E1; line-height: 1.35">도서관 회원증·모바일 회원증</span></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D3E8E1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button><button type="button" onClick="{{h.s1_1}}" style="border-radius: 12px; border: 2px solid #C9C2B3; background: #FFFFFF; color: #1C1A17; font-family: inherit; cursor: pointer;  min-height: 56px; padding: 8px 14px; display: flex; align-items: center; gap: 12px; text-align: left"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1C1A17" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"></path></svg><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 17px; font-weight: 800; line-height: 1.3">회원번호 입력</span><span style="font-size: 13px; font-weight: 500; color: #5B564E; line-height: 1.35">회원번호와 비밀번호</span></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5B564E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button></div></div></div></sc-if><sc-if value="{{on.s1w}}" hint-placeholder-val="{{ false }}"><div style="flex: 1; min-height: 0; display: flex; flex-direction: column"><div style="flex: 1; min-height: 0; overflow: auto; padding: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center"><span style="width: 72px; height: 72px; border-radius: 50%; background: #ECF5F2; display: flex; align-items: center; justify-content: center"><svg width="39" height="39" viewBox="0 0 24 24" fill="none" stroke="#1C1A17" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v12H3zM3 10h18M7 15h4"></path></svg></span><p style="margin: 0; font-size: 20px; font-weight: 900; line-height: 1.45; white-space: pre-line; color: #1C1A17">회원증을
+회원증 대는 곳에 대 주세요</p><p style="margin: 0; font-size: 14px; color: #5B564E">노랗게 빛나는 곳을 누르거나 아래 버튼을 눌러요</p><button type="button" onClick="{{h.s1w_next}}" style="min-height: 52px; padding: 0 22px; border-radius: 12px; border: 3px dashed #2F5D50; background: #ECF5F2; font-family: inherit; font-size: 16px; font-weight: 900; color: #24493F; cursor: pointer">(연습) 회원증 대기</button></div></div></sc-if><sc-if value="{{on.s1k}}" hint-placeholder-val="{{ false }}"><div style="flex: 1; min-height: 0; display: flex; flex-direction: column"><div style="flex: 1; min-height: 0; overflow: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; font-size: 20px; font-weight: 900; line-height: 1.3; text-align: center; color: #1C1A17">회원번호 8자리를 누르세요</p><div aria-live="polite" style="min-height: 46px; border-radius: 12px; border: 3px solid #2F5D50; background: #F7F9FF; display: flex; align-items: center; justify-content: center; font-size: {{dispSize}}px; font-weight: 900; letter-spacing: 3px; color: #1C1A17; overflow: hidden">{{display}}</div><div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; max-width: 420px; width: 100%; align-self: center"><sc-for list="{{keys}}" as="k" hint-placeholder-count="12"><button type="button" onClick="{{k.pick}}" style="min-height: 46px; border-radius: 10px; border: 2px solid #C9C2B3; background: {{k.bg}}; font-family: inherit; font-size: 20px; font-weight: 900; color: {{k.fg}}; cursor: pointer">{{k.label}}</button></sc-for></div></div></div></sc-if><sc-if value="{{on.s1p}}" hint-placeholder-val="{{ false }}"><div style="flex: 1; min-height: 0; display: flex; flex-direction: column"><div style="flex: 1; min-height: 0; overflow: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; font-size: 20px; font-weight: 900; line-height: 1.3; text-align: center; color: #1C1A17">비밀번호 4자리를 누르세요</p><div aria-live="polite" style="min-height: 46px; border-radius: 12px; border: 3px solid #2F5D50; background: #F7F9FF; display: flex; align-items: center; justify-content: center; font-size: {{dispSize}}px; font-weight: 900; letter-spacing: 3px; color: #1C1A17; overflow: hidden">{{display}}</div><div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; max-width: 420px; width: 100%; align-self: center"><sc-for list="{{keys}}" as="k" hint-placeholder-count="12"><button type="button" onClick="{{k.pick}}" style="min-height: 46px; border-radius: 10px; border: 2px solid #C9C2B3; background: {{k.bg}}; font-family: inherit; font-size: 20px; font-weight: 900; color: {{k.fg}}; cursor: pointer">{{k.label}}</button></sc-for></div></div></div></sc-if><sc-if value="{{on.s2}}" hint-placeholder-val="{{ false }}"><div style="flex: 1; min-height: 0; display: flex; flex-direction: column"><div style="flex: 1; min-height: 0; display: flex; gap: 8px; padding: 12px"><div style="flex: 1 1 44%; min-width: 0; border-radius: 12px; background: #F5F8F6; padding: 10px 12px; display: flex; flex-direction: column"><p style="margin: 0 0 4px; font-size: 14px; font-weight: 900; color: #1C1A17">올린 책</p><div style="flex: 1; min-height: 0; overflow: auto"><sc-if value="{{noCartItems}}" hint-placeholder-val="{{ true }}"><p style="margin: 0; padding: 16px 0; font-size: 14px; color: #5B564E; text-align: center">아직 올린 책이 없어요</p></sc-if><sc-for list="{{cartLines}}" as="cl" hint-placeholder-count="2"><div style="display: flex; gap: 6px; padding: 6px 0; border-bottom: 1px dashed #D9D3C7; font-size: 14px; color: #1C1A17"><span style="flex: 1; font-weight: 700">{{cl.name}} <span style="font-weight: 500; color: #5B564E">{{cl.qty}}</span></span><span style="font-weight: 800">{{cl.sumLabel}}</span><button type="button" onClick="{{cl.remove}}" aria-label="{{cl.removeLabel}}" style="flex: none; min-width: 34px; min-height: 30px; border-radius: 8px; border: 1.5px solid #D9D3C7; background: transparent; font-family: inherit; font-size: 12px; font-weight: 800; color: #1C1A17; cursor: pointer">빼기</button></div></sc-for></div><div style="padding-top: 8px; border-top: 2px solid #D9D3C7; display: flex; justify-content: space-between; align-items: baseline; color: #1C1A17"><span style="font-size: 14px; font-weight: 700">{{countLabel}}</span><span style="font-size: 18px; font-weight: 900"></span></div><button type="button" onClick="{{h.s2_next}}" style="margin-top: 8px; min-height: 50px; border-radius: 12px; border: 0; background: {{itemsNextBg}}; color: {{itemsNextFg}}; font-family: inherit; font-size: 17px; font-weight: 900; cursor: pointer">다 올렸어요</button></div><div style="flex: 1 1 56%; min-width: 0; display: flex; flex-direction: column; gap: 6px"><p style="margin: 0; font-size: 14px; font-weight: 800; color: #1C1A17">빌릴 책을 받침대에 올려 보세요</p><div style="flex: 1; min-height: 0; overflow: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; align-content: start"><button type="button" onClick="{{h.s2_p0}}" style="border-radius: 12px; border: 2px solid #C9C2B3; background: #FFFFFF; color: #1C1A17; font-family: inherit; cursor: pointer;  padding: 8px; display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 96px"><svg width="46" height="46" viewBox="0 0 80 80" aria-hidden="true"><rect x="20" y="10" width="40" height="60" rx="3" fill="#2F6DB5"></rect><rect x="20" y="10" width="7" height="60" fill="#000000" opacity=".18"></rect><rect x="32" y="22" width="22" height="4" rx="2" fill="#FFFFFF" opacity=".85"></rect><rect x="32" y="30" width="16" height="3" rx="1.5" fill="#FFFFFF" opacity=".6"></rect><rect x="30" y="52" width="24" height="10" fill="#FFFFFF"></rect><path d="M33 54v6M36 54v6M38 54v6M41 54v6M44 54v6M47 54v6M50 54v6" stroke="#1C1A17" stroke-width="1.2"></path></svg><span style="font-size: 14px; font-weight: 800">봄날의 정원</span><span style="margin-top: 2px; padding: 4px 10px; border-radius: 999px; background: #2F5D50; color: #FFFFFF; font-size: 13px; font-weight: 800">받침대에 올리기</span></button><button type="button" onClick="{{h.s2_p1}}" style="border-radius: 12px; border: 2px solid #C9C2B3; background: #FFFFFF; color: #1C1A17; font-family: inherit; cursor: pointer;  padding: 8px; display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 96px"><svg width="46" height="46" viewBox="0 0 80 80" aria-hidden="true"><rect x="20" y="10" width="40" height="60" rx="3" fill="#C2410C"></rect><rect x="20" y="10" width="7" height="60" fill="#000000" opacity=".18"></rect><rect x="32" y="22" width="22" height="4" rx="2" fill="#FFFFFF" opacity=".85"></rect><rect x="32" y="30" width="16" height="3" rx="1.5" fill="#FFFFFF" opacity=".6"></rect><rect x="30" y="52" width="24" height="10" fill="#FFFFFF"></rect><path d="M33 54v6M36 54v6M38 54v6M41 54v6M44 54v6M47 54v6M50 54v6" stroke="#1C1A17" stroke-width="1.2"></path></svg><span style="font-size: 14px; font-weight: 800">손주와 함께 걷기</span><span style="margin-top: 2px; padding: 4px 10px; border-radius: 999px; background: #2F5D50; color: #FFFFFF; font-size: 13px; font-weight: 800">받침대에 올리기</span></button><button type="button" onClick="{{h.s2_p2}}" style="border-radius: 12px; border: 2px solid #C9C2B3; background: #FFFFFF; color: #1C1A17; font-family: inherit; cursor: pointer;  padding: 8px; display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 96px"><svg width="46" height="46" viewBox="0 0 80 80" aria-hidden="true"><rect x="20" y="10" width="40" height="60" rx="3" fill="#15803D"></rect><rect x="20" y="10" width="7" height="60" fill="#000000" opacity=".18"></rect><rect x="32" y="22" width="22" height="4" rx="2" fill="#FFFFFF" opacity=".85"></rect><rect x="32" y="30" width="16" height="3" rx="1.5" fill="#FFFFFF" opacity=".6"></rect><rect x="30" y="52" width="24" height="10" fill="#FFFFFF"></rect><path d="M33 54v6M36 54v6M38 54v6M41 54v6M44 54v6M47 54v6M50 54v6" stroke="#1C1A17" stroke-width="1.2"></path></svg><span style="font-size: 14px; font-weight: 800">쉬운 스마트폰 교실</span><span style="margin-top: 2px; padding: 4px 10px; border-radius: 999px; background: #2F5D50; color: #FFFFFF; font-size: 13px; font-weight: 800">받침대에 올리기</span></button><button type="button" onClick="{{h.s2_p3}}" style="border-radius: 12px; border: 2px solid #C9C2B3; background: #FFFFFF; color: #1C1A17; font-family: inherit; cursor: pointer;  padding: 8px; display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 96px"><svg width="46" height="46" viewBox="0 0 80 80" aria-hidden="true"><rect x="20" y="10" width="40" height="60" rx="3" fill="#2F6DB5"></rect><rect x="20" y="10" width="7" height="60" fill="#000000" opacity=".18"></rect><rect x="32" y="22" width="22" height="4" rx="2" fill="#FFFFFF" opacity=".85"></rect><rect x="32" y="30" width="16" height="3" rx="1.5" fill="#FFFFFF" opacity=".6"></rect><rect x="30" y="52" width="24" height="10" fill="#FFFFFF"></rect><path d="M33 54v6M36 54v6M38 54v6M41 54v6M44 54v6M47 54v6M50 54v6" stroke="#1C1A17" stroke-width="1.2"></path></svg><span style="font-size: 14px; font-weight: 800">우리 동네 산책길</span><span style="margin-top: 2px; padding: 4px 10px; border-radius: 999px; background: #2F5D50; color: #FFFFFF; font-size: 13px; font-weight: 800">받침대에 올리기</span></button></div></div></div></div></sc-if><sc-if value="{{on.s3}}" hint-placeholder-val="{{ false }}"><div style="flex: 1; min-height: 0; display: flex; flex-direction: column"><div style="flex: 1; min-height: 0; overflow: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px; justify-content: flex-start"><p style="margin: 0; font-size: 20px; font-weight: 900; line-height: 1.3; text-align: center; color: #1C1A17">빌릴 책을 확인하세요</p><div style="border-radius: 12px; background: #F5F8F6; padding: 10px 14px; display: flex; flex-direction: column"><sc-if value="{{noCartItems}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 8px 0; font-size: 14px; color: #5B564E">아직 담은 것이 없어요</p></sc-if><sc-for list="{{cartLines}}" as="cl" hint-placeholder-count="2"><div style="display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px dashed #D9D3C7; font-size: 15px; color: #1C1A17"><span style="flex: 1; min-width: 0; font-weight: 800">{{cl.name}} <span style="font-weight: 500; color: #5B564E">{{cl.qty}}</span></span><span style="font-weight: 800">{{cl.sumLabel}}</span><button type="button" onClick="{{cl.remove}}" aria-label="{{cl.removeLabel}}" style="flex: none; min-width: 40px; min-height: 34px; border-radius: 8px; border: 1.5px solid #D9D3C7; background: transparent; font-family: inherit; font-size: 13px; font-weight: 800; color: #1C1A17; cursor: pointer">빼기</button></div></sc-for><div style="display: flex; justify-content: space-between; align-items: baseline; padding-top: 8px; color: #1C1A17"><span style="font-size: 15px; font-weight: 700">합계 {{countLabel}}</span><span style="font-size: 18px; font-weight: 900">{{totalLabel}}</span></div></div><div style="border-radius: 12px; background: #F5F8F6; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px"><p style="margin: 0; font-size: 15px; font-weight: 700; line-height: 1.45; color: #1C1A17">한 번에 5권까지, 2주 동안 빌려요</p></div><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><button type="button" onClick="{{h.s3_0}}" style="border-radius: 12px; border: 2px solid #C9C2B3; background: #FFFFFF; color: #1C1A17; font-family: inherit; cursor: pointer;  min-height: 56px; padding: 10px 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center"><span style="font-size: 17px; font-weight: 800; line-height: 1.3">책 더 올리기</span></button><button type="button" onClick="{{h.s3_1}}" style="border-radius: 12px; border: 2px solid #2F5D50; background: #2F5D50; color: #FFFFFF; font-family: inherit; cursor: pointer;  min-height: 56px; padding: 10px 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center"><span style="font-size: 17px; font-weight: 800; line-height: 1.3">대출하기</span></button></div></div></div></sc-if><sc-if value="{{on.s4}}" hint-placeholder-val="{{ false }}"><div style="flex: 1; min-height: 0; display: flex; flex-direction: column"><div style="flex: 1; min-height: 0; overflow: auto; padding: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; background: #F2FAF4"><svg width="46" height="46" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="40" fill="#1F7A3A"></circle><path d="M30 49l12 12 24-26" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"></path></svg><p style="margin: 0; font-size: 20px; font-weight: 900; color: #1C1A17">대출이 끝났어요</p><p style="margin: 0; font-size: 36px; font-weight: 900; color: #1F7A3A; line-height: 1.15">반납일 2주 뒤</p><div><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #1C1A17">영수증에 돌려줄 날짜가 적혀 있어요.</p><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #1C1A17">책을 가지고 가세요.</p></div><div style="margin-top: 4px; display: flex; flex-direction: row; gap: 8px; width: 100%; max-width: 460px"><button type="button" onClick="{{openShare}}" style="flex: 1 1 0; min-height: 46px; border-radius: 12px; border: 0; background: #FFE27A; font-family: inherit; font-size: 16px; font-weight: 900; color: #1C1A17; cursor: pointer">이 체험 공유하기</button><button type="button" onClick="{{restart}}" style="flex: 1 1 0; min-height: 46px; border-radius: 12px; border: 0; background: #0F172A; font-family: inherit; font-size: 16px; font-weight: 900; color: #FFFFFF; cursor: pointer">한 번 더 연습하기</button></div><a href="practices.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 10px; font-size: 14px; font-weight: 800; color: #1C1A17; text-decoration: underline">다른 체험 해 보기</a></div></div></sc-if><sc-if value="{{on.r1}}" hint-placeholder-val="{{ false }}"><div style="flex: 1; min-height: 0; display: flex; flex-direction: column"><div style="flex: 1; min-height: 0; overflow: auto; padding: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center"><span style="width: 72px; height: 72px; border-radius: 50%; background: #ECF5F2; display: flex; align-items: center; justify-content: center"><svg width="39" height="39" viewBox="0 0 24 24" fill="none" stroke="#1C1A17" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6a3 3 0 0 1 2 1 3 3 0 0 1 2-1h6v15h-6a3 3 0 0 0-2 1 3 3 0 0 0-2-1H4zM12 5v15"></path></svg></span><p style="margin: 0; font-size: 20px; font-weight: 900; line-height: 1.45; white-space: pre-line; color: #1C1A17">돌려줄 책을
+받침대 위에 올려 주세요</p><p style="margin: 0; font-size: 14px; color: #5B564E">노랗게 빛나는 곳을 누르거나 아래 버튼을 눌러요</p><button type="button" onClick="{{h.r1_next}}" style="min-height: 52px; padding: 0 22px; border-radius: 12px; border: 3px dashed #2F5D50; background: #ECF5F2; font-family: inherit; font-size: 16px; font-weight: 900; color: #24493F; cursor: pointer">(연습) 책 올리기</button></div></div></sc-if><sc-if value="{{on.r2}}" hint-placeholder-val="{{ false }}"><div style="flex: 1; min-height: 0; display: flex; flex-direction: column"><div style="flex: 1; min-height: 0; overflow: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px; justify-content: center"><p style="margin: 0; font-size: 20px; font-weight: 900; line-height: 1.3; text-align: center; color: #1C1A17">반납할 책을 확인하세요</p><div style="border-radius: 12px; background: #F5F8F6; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px"><p style="margin: 0; font-size: 15px; font-weight: 700; line-height: 1.45; color: #1C1A17">봄날의 정원</p><p style="margin: 0; font-size: 15px; font-weight: 700; line-height: 1.45; color: #1C1A17">반납 기한 안에 잘 돌려주셨어요</p></div><div style="display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 8px"><button type="button" onClick="{{h.r2_0}}" style="border-radius: 12px; border: 2px solid #2F5D50; background: #2F5D50; color: #FFFFFF; font-family: inherit; cursor: pointer;  min-height: 56px; padding: 10px 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center"><span style="font-size: 17px; font-weight: 800; line-height: 1.3">반납하기</span></button></div></div></div></sc-if><sc-if value="{{on.r3}}" hint-placeholder-val="{{ false }}"><div style="flex: 1; min-height: 0; display: flex; flex-direction: column"><div style="flex: 1; min-height: 0; overflow: auto; padding: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; background: #F2FAF4"><svg width="46" height="46" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="40" fill="#1F7A3A"></circle><path d="M30 49l12 12 24-26" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"></path></svg><p style="margin: 0; font-size: 20px; font-weight: 900; color: #1C1A17">반납이 끝났어요</p><div><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #1C1A17">책은 받침대에 그대로 두세요.</p><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #1C1A17">다른 책을 빌리려면 처음으로 가세요.</p></div><div style="margin-top: 4px; display: flex; flex-direction: row; gap: 8px; width: 100%; max-width: 460px"><button type="button" onClick="{{openShare}}" style="flex: 1 1 0; min-height: 46px; border-radius: 12px; border: 0; background: #FFE27A; font-family: inherit; font-size: 16px; font-weight: 900; color: #1C1A17; cursor: pointer">이 체험 공유하기</button><button type="button" onClick="{{restart}}" style="flex: 1 1 0; min-height: 46px; border-radius: 12px; border: 0; background: #0F172A; font-family: inherit; font-size: 16px; font-weight: 900; color: #FFFFFF; cursor: pointer">한 번 더 연습하기</button></div><a href="practices.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 10px; font-size: 14px; font-weight: 800; color: #1C1A17; text-decoration: underline">다른 체험 해 보기</a></div></div></sc-if></div></div><div style="display: flex; flex-wrap: wrap; gap: 26px; justify-content: center; align-items: flex-end"><button type="button" onClick="{{hwh.reader}}" aria-label="회원증 대는 곳" style="position: relative; border: 0; background: transparent; padding: 4px 6px; margin: 0; font-family: inherit; cursor: pointer; border-radius: 10px; display: flex; flex-direction: column; align-items: center; gap: 5px"><span style="width: 90px; height: 56px; border-radius: 10px; background: {{g.reader}}; border: 2px solid #8A9099; box-shadow: 0 0 0 4px {{ring.reader}}; display: flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#5A606A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v12H3zM3 10h18M7 15h4"></path></svg></span><span style="font-size: 13px; font-weight: 800; color: {{lbl.reader}}">회원증 대는 곳</span><sc-if value="{{fx.reader.ready}}" hint-placeholder-val="{{ false }}"><span class="hd-fxw" style="top: -38px; height: 72px; width: 90px; margin-left: -45px; overflow: hidden; display: flex; justify-content: center; align-items: flex-end"><span class="hd-bob"><span class="hd-item hd-item-{{fx.reader.item}}"></span></span></span></sc-if><sc-if value="{{fx.reader.ins}}" hint-placeholder-val="{{ false }}"><span class="hd-fxw" style="top: -38px; height: 72px; width: 90px; margin-left: -45px; overflow: hidden; display: flex; justify-content: center; align-items: flex-end"><span class="hd-ins"><span class="hd-item hd-item-{{fx.reader.item}}"></span></span></span></sc-if><sc-if value="{{fx.reader.out}}" hint-placeholder-val="{{ false }}"><span class="hd-fxw" style="top: 34px; height: 64px; width: 90px; margin-left: -45px; overflow: hidden; display: flex; justify-content: center; align-items: flex-start"><span class="hd-emerge"><span class="hd-item hd-item-{{fx.reader.item}}"></span></span></span></sc-if><sc-if value="{{fx.reader.take}}" hint-placeholder-val="{{ false }}"><span class="hd-fxw" style="top: 34px; height: 70px; width: 90px; margin-left: -45px; overflow: hidden; display: flex; justify-content: center; align-items: flex-start"><span class="hd-taken"><span class="hd-item hd-item-{{fx.reader.item}}"></span></span></span></sc-if><sc-if value="{{fx.reader.poise}}" hint-placeholder-val="{{ false }}"><span class="hd-fxw" style="top: -28px; height: 90px; width: 90px; margin-left: -45px; display: flex; justify-content: center; align-items: flex-start"><span class="hd-bob"><span class="hd-item hd-item-{{fx.reader.item}}"></span></span></span></sc-if><sc-if value="{{fx.reader.tap}}" hint-placeholder-val="{{ false }}"><span class="hd-fxw" style="top: -28px; height: 90px; width: 90px; margin-left: -45px; display: flex; justify-content: center; align-items: flex-start"><span class="hd-drop"><span class="hd-item hd-item-{{fx.reader.item}}"></span></span></span><span class="hd-ringfx" style="top: 14px"></span></sc-if><sc-if value="{{fx.reader.press}}" hint-placeholder-val="{{ false }}"><span class="hd-ringfx" style="top: 14px"></span></sc-if></button><button type="button" onClick="{{hwh.receipt}}" aria-label="영수증" style="position: relative; border: 0; background: transparent; padding: 4px 6px; margin: 0; font-family: inherit; cursor: pointer; border-radius: 10px; display: flex; flex-direction: column; align-items: center; gap: 5px"><span style="width: 80px; height: 9px; border-radius: 3px; background: {{g.receipt}}; border: 2px solid #8A9099; box-shadow: 0 0 0 4px {{ring.receipt}}; display: flex; align-items: center; justify-content: center"></span><span style="font-size: 13px; font-weight: 800; color: {{lbl.receipt}}">영수증</span><sc-if value="{{fx.receipt.ready}}" hint-placeholder-val="{{ false }}"><span class="hd-fxw" style="top: -62px; height: 72px; width: 90px; margin-left: -45px; overflow: hidden; display: flex; justify-content: center; align-items: flex-end"><span class="hd-bob"><span class="hd-item hd-item-{{fx.receipt.item}}"></span></span></span></sc-if><sc-if value="{{fx.receipt.ins}}" hint-placeholder-val="{{ false }}"><span class="hd-fxw" style="top: -62px; height: 72px; width: 90px; margin-left: -45px; overflow: hidden; display: flex; justify-content: center; align-items: flex-end"><span class="hd-ins"><span class="hd-item hd-item-{{fx.receipt.item}}"></span></span></span></sc-if><sc-if value="{{fx.receipt.out}}" hint-placeholder-val="{{ false }}"><span class="hd-fxw" style="top: 10px; height: 64px; width: 90px; margin-left: -45px; overflow: hidden; display: flex; justify-content: center; align-items: flex-start"><span class="hd-emerge"><span class="hd-item hd-item-{{fx.receipt.item}}"></span></span></span></sc-if><sc-if value="{{fx.receipt.take}}" hint-placeholder-val="{{ false }}"><span class="hd-fxw" style="top: 10px; height: 70px; width: 90px; margin-left: -45px; overflow: hidden; display: flex; justify-content: center; align-items: flex-start"><span class="hd-taken"><span class="hd-item hd-item-{{fx.receipt.item}}"></span></span></span></sc-if><sc-if value="{{fx.receipt.poise}}" hint-placeholder-val="{{ false }}"><span class="hd-fxw" style="top: -52px; height: 90px; width: 90px; margin-left: -45px; display: flex; justify-content: center; align-items: flex-start"><span class="hd-bob"><span class="hd-item hd-item-{{fx.receipt.item}}"></span></span></span></sc-if><sc-if value="{{fx.receipt.tap}}" hint-placeholder-val="{{ false }}"><span class="hd-fxw" style="top: -52px; height: 90px; width: 90px; margin-left: -45px; display: flex; justify-content: center; align-items: flex-start"><span class="hd-drop"><span class="hd-item hd-item-{{fx.receipt.item}}"></span></span></span><span class="hd-ringfx" style="top: -10px"></span></sc-if><sc-if value="{{fx.receipt.press}}" hint-placeholder-val="{{ false }}"><span class="hd-ringfx" style="top: -10px"></span></sc-if></button></div><div style="display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; align-items: flex-end"><button type="button" onClick="{{hwh.bookpad}}" aria-label="책 올려놓는 곳" style="position: relative; border: 0; background: transparent; padding: 4px 6px; margin: 0; font-family: inherit; cursor: pointer; border-radius: 10px; display: flex; flex-direction: column; align-items: center; gap: 5px"><span style="width: 220px; height: 60px; border-radius: 10px; background: {{g.bookpad}}; border: 2px solid #8A9099; box-shadow: 0 0 0 4px {{ring.bookpad}}; display: flex; align-items: center; justify-content: center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#5A606A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6a3 3 0 0 1 2 1 3 3 0 0 1 2-1h6v15h-6a3 3 0 0 0-2 1 3 3 0 0 0-2-1H4zM12 5v15"></path></svg></span><span style="font-size: 13px; font-weight: 800; color: {{lbl.bookpad}}">책 올려놓는 곳</span><sc-if value="{{fx.bookpad.ready}}" hint-placeholder-val="{{ false }}"><span class="hd-fxw" style="top: -36px; height: 72px; width: 90px; margin-left: -45px; overflow: hidden; display: flex; justify-content: center; align-items: flex-end"><span class="hd-bob"><span class="hd-item hd-item-{{fx.bookpad.item}}"></span></span></span></sc-if><sc-if value="{{fx.bookpad.ins}}" hint-placeholder-val="{{ false }}"><span class="hd-fxw" style="top: -36px; height: 72px; width: 90px; margin-left: -45px; overflow: hidden; display: flex; justify-content: center; align-items: flex-end"><span class="hd-ins"><span class="hd-item hd-item-{{fx.bookpad.item}}"></span></span></span></sc-if><sc-if value="{{fx.bookpad.out}}" hint-placeholder-val="{{ false }}"><span class="hd-fxw" style="top: 36px; height: 64px; width: 90px; margin-left: -45px; overflow: hidden; display: flex; justify-content: center; align-items: flex-start"><span class="hd-emerge"><span class="hd-item hd-item-{{fx.bookpad.item}}"></span></span></span></sc-if><sc-if value="{{fx.bookpad.take}}" hint-placeholder-val="{{ false }}"><span class="hd-fxw" style="top: 36px; height: 70px; width: 90px; margin-left: -45px; overflow: hidden; display: flex; justify-content: center; align-items: flex-start"><span class="hd-taken"><span class="hd-item hd-item-{{fx.bookpad.item}}"></span></span></span></sc-if><sc-if value="{{fx.bookpad.poise}}" hint-placeholder-val="{{ false }}"><span class="hd-fxw" style="top: -26px; height: 90px; width: 90px; margin-left: -45px; display: flex; justify-content: center; align-items: flex-start"><span class="hd-bob"><span class="hd-item hd-item-{{fx.bookpad.item}}"></span></span></span></sc-if><sc-if value="{{fx.bookpad.tap}}" hint-placeholder-val="{{ false }}"><span class="hd-fxw" style="top: -26px; height: 90px; width: 90px; margin-left: -45px; display: flex; justify-content: center; align-items: flex-start"><span class="hd-drop"><span class="hd-item hd-item-{{fx.bookpad.item}}"></span></span></span><span class="hd-ringfx" style="top: 16px"></span></sc-if><sc-if value="{{fx.bookpad.press}}" hint-placeholder-val="{{ false }}"><span class="hd-ringfx" style="top: 16px"></span></sc-if><sc-if value="{{fx.bookpad.flashA}}" hint-placeholder-val="{{ false }}"><span class="hd-fxw hd-flash" style="top: 4px; height: 64px; width: 224px; margin-left: -112px"></span></sc-if><sc-if value="{{fx.bookpad.flashB}}" hint-placeholder-val="{{ false }}"><span class="hd-fxw hd-flash" style="top: 4px; height: 64px; width: 224px; margin-left: -112px"></span></sc-if></button></div></div><div style="align-self: center; width: 60%; height: 40px; background: #E7DFD0; border: 2px solid #DCD3C3; border-top: 0"></div></div>
+      </section>
+    </div>
+  </main>
+
+  <footer style="border-top: 1px solid #EEF0F3">
+    <div style="max-width: 1160px; margin: 0 auto; padding: 24px 24px 36px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center">
+      <p style="margin: 0; font-size: 14px; color: #64748B">연습용 가상 화면이에요. 실제 기관·매장과 관계없어요.</p>
+      <nav style="display: flex; gap: 18px; flex-wrap: wrap; font-size: 15px"><a href="card-library.html" style="color: #1D4ED8; text-decoration: none; font-weight: 700">이 내용 카드로 보기</a><a href="practices.html" style="color: #1D4ED8; text-decoration: none; font-weight: 700">다른 체험 보기</a></nav>
+    </div>
+  </footer>
+
+  <sc-if value="{{sheetOpen}}" hint-placeholder-val="{{ false }}">
+    <div style="position: fixed; inset: 0; z-index: 20; background: rgba(15,23,42,0.45); display: flex; align-items: center; justify-content: center; padding: 24px">
+      <div role="dialog" aria-label="공유하기" class="hd-rise" style="width: 100%; max-width: 420px; box-sizing: border-box; border-radius: 20px; background: #FFFFFF; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+        <p style="margin: 0; font-size: 22px; font-weight: 900">공유하기</p>
+        <p style="margin: 0 0 6px; font-size: 17px; line-height: 1.5; color: #64748B">체험: 도서관 무인 대출반납기</p>
+        <button type="button" onClick="{{shareKakao}}" style="min-height: 56px; border-radius: 14px; border: 0; background: #FFE27A; font-family: inherit; font-size: 18px; font-weight: 700; color: #0F172A; cursor: pointer">카카오톡으로 보내기</button>
+        <button type="button" onClick="{{shareSms}}" style="min-height: 56px; border-radius: 14px; border: 1.5px solid #CBD5E1; background: #FFFFFF; font-family: inherit; font-size: 18px; font-weight: 700; color: #0F172A; cursor: pointer">문자로 보내기</button>
+        <button type="button" onClick="{{shareCopy}}" style="min-height: 56px; border-radius: 14px; border: 1.5px solid #CBD5E1; background: #FFFFFF; font-family: inherit; font-size: 18px; font-weight: 700; color: #0F172A; cursor: pointer">링크 복사하기</button>
+        <p role="status" style="margin: 2px 0; min-height: 24px; font-size: 16px; font-weight: 700; color: #1F7A3A">{{shareStatus}}</p>
+        <button type="button" onClick="{{closeShare}}" style="min-height: 48px; border: 0; background: transparent; font-family: inherit; font-size: 17px; font-weight: 700; color: #64748B; cursor: pointer">닫기</button>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</template>
+<noscript><p style="font-family:sans-serif;padding:24px;font-size:18px">이 페이지는 자바스크립트가 켜져 있어야 보여요.</p></noscript>
+<script src="hd-runtime.js"></script>
+<script>
+class Component extends DCLogic {
+  componentDidMount() {
+    try { document.addEventListener('touchstart', function () {}, { passive: true }); } catch (e) {}
+  }
+  componentWillUnmount() {
+    clearTimeout(this._t);
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+  }
+  constructor(props) {
+    super(props);
+    this.state = { cur: this.scn().start, hist: [], vars: {}, typed: '', nudge: '', tip: '', cart: [], share: false, shareStatus: '', fx: null, busy: false, flash: 0 };
+  }
+  adv(next, extra, add, typedVars) {
+    const s = this.state;
+    const D = this.scn();
+    const won = (n) => n.toLocaleString('ko-KR') + '원';
+    const blank = {};
+    D.varNames.forEach((k) => { blank[k] = ''; });
+    const ctx = (vars, cart) => Object.assign({}, blank, vars, { total: won(cart.reduce((a, it) => a + it.price, 0)), count: String(cart.length) });
+    const fillWith = (vv, t) => String(t == null ? '' : t).replace(/\{(\w+)\}/g, (m, k) => (vv[k] != null ? vv[k] : ''));
+    const nv = Object.assign({}, s.vars, typedVars || {});
+    Object.keys(extra || {}).forEach((k) => { nv[k] = fillWith(ctx(nv, s.cart), extra[k]); });
+    let cart = s.cart;
+    if (add) {
+      const price = (add.base ? Number(nv[add.base] || 0) : 0) * (add.mult || 1) + (add.plus || 0);
+      cart = cart.concat([{ name: fillWith(ctx(nv, cart), add.name), price: price }]);
+    }
+    this.setState({ cur: next, hist: s.hist.concat([{ c: s.cur, vars: s.vars, cart: s.cart }]), vars: nv, cart: cart, typed: '', nudge: '', tip: '', fx: null, busy: false, flash: 0 });
+  }
+  scn() {
+    return {
+ "start": "s0",
+ "flows": {
+  "main": [
+   "대출·반납 고르기",
+   "회원 확인",
+   "책 올리기",
+   "대출 확인",
+   "영수증 받기"
+  ],
+  "return": [
+   "대출·반납 고르기",
+   "책 올리기",
+   "반납 확인"
+  ]
+ },
+ "screens": {
+  "s0": {
+   "type": "choice",
+   "step": 0,
+   "hint": "책을 빌리려면 ‘책 빌리기’, 돌려주려면 ‘책 반납’을 눌러요.",
+   "options": [
+    {
+     "go": "s1"
+    },
+    {
+     "go": "r1"
+    }
+   ]
+  },
+  "s1": {
+   "type": "choice",
+   "step": 1,
+   "hint": "회원증이 있으면 ‘회원증 대기’를 눌러요.",
+   "options": [
+    {
+     "go": "s1w"
+    },
+    {
+     "go": "s1k"
+    }
+   ]
+  },
+  "s1w": {
+   "type": "wait",
+   "step": 1,
+   "hint": "화면 아래 빛나는 곳에 회원증을 대요.",
+   "next": "s2",
+   "hw": "reader",
+   "fx": {
+    "kind": "tap",
+    "item": "card"
+   }
+  },
+  "s1k": {
+   "type": "keypad",
+   "step": 1,
+   "hint": "연습이라 아무 숫자 8개를 누르고 ‘확인’을 눌러요.",
+   "next": "s1p",
+   "keypad": {
+    "len": 8,
+    "mask": false,
+    "var": "mem"
+   }
+  },
+  "s1p": {
+   "type": "keypad",
+   "step": 1,
+   "hint": "연습이라 아무 숫자 4개를 누르고 ‘확인’을 눌러요.",
+   "next": "s2",
+   "keypad": {
+    "len": 4,
+    "mask": true,
+    "var": "pw"
+   }
+  },
+  "s2": {
+   "type": "items",
+   "step": 2,
+   "hint": "책 아래 ‘받침대에 올리기’를 눌러요. 진짜로는 책을 받침대 위에 올려놓기만 하면 돼요.",
+   "hint2": "다 올렸으면 ‘다 올렸어요’를 눌러요.",
+   "next": "s3",
+   "hw": "bookpad",
+   "emptyMsg": "아직 올린 책이 없어요. 책 아래 ‘받침대에 올리기’를 먼저 눌러 주세요.",
+   "fx": {
+    "kind": "flash",
+    "item": "books"
+   },
+   "products": [
+    [
+     "봄날의 정원",
+     0
+    ],
+    [
+     "손주와 함께 걷기",
+     0
+    ],
+    [
+     "쉬운 스마트폰 교실",
+     0
+    ],
+    [
+     "우리 동네 산책길",
+     0
+    ]
+   ]
+  },
+  "s3": {
+   "type": "choice",
+   "step": 3,
+   "hint": "맞으면 ‘대출하기’를 눌러요.",
+   "emptyMsg": "빌릴 책이 없어요. ‘책 더 올리기’를 눌러 주세요.",
+   "options": [
+    {
+     "go": "s2"
+    },
+    {
+     "go": "s4",
+     "needCart": true
+    }
+   ]
+  },
+  "s4": {
+   "type": "done",
+   "step": 4,
+   "hint": "잘하셨어요! 영수증을 책 사이에 끼워 두면 날짜를 잊지 않아요.",
+   "hw": "receipt",
+   "fx": {
+    "kind": "out",
+    "item": "paper"
+   }
+  },
+  "r1": {
+   "type": "wait",
+   "step": 1,
+   "hint": "빛나는 받침대에 책을 올려요. 여러 권을 겹쳐 올려도 돼요.",
+   "next": "r2",
+   "hw": "bookpad",
+   "flow": "return",
+   "fx": {
+    "kind": "tap",
+    "item": "books"
+   }
+  },
+  "r2": {
+   "type": "choice",
+   "step": 2,
+   "hint": "‘반납하기’를 눌러요.",
+   "flow": "return",
+   "options": [
+    {
+     "go": "r3"
+    }
+   ]
+  },
+  "r3": {
+   "type": "done",
+   "step": 2,
+   "hint": "잘하셨어요!",
+   "flow": "return"
+  }
+ },
+ "varNames": [
+  "art",
+  "count",
+  "digits",
+  "mem",
+  "pw",
+  "total"
+ ],
+ "artKeys": [],
+ "hwIds": [
+  "bookpad",
+  "reader",
+  "receipt"
+ ],
+ "hwBtn": {
+  "reader": {
+   "id": "reader",
+   "msg": "회원증 대는 곳이에요. 쓸 차례가 되면 노랗게 빛나요."
+  },
+  "bookpad": {
+   "id": "bookpad",
+   "msg": "책 올려놓는 곳이에요. 쓸 차례가 되면 노랗게 빛나요."
+  },
+  "receipt": {
+   "id": "receipt",
+   "msg": "영수증이에요. 쓸 차례가 되면 노랗게 빛나요."
+  }
+ },
+ "takeMsg": "잘 챙기셨어요! 기계에서 나온 것은 두고 가지 않게 꼭 챙기세요.",
+ "hwOff": "#9AA3AD",
+ "hwLblOn": "#8A5A00",
+ "hwLblOff": "#3A3F47",
+ "keyBg": "#FFFFFF",
+ "keyFg": "#0F172A",
+ "keyOk": "#2F5D50",
+ "keyOkFg": "#FFFFFF",
+ "keyIdle": "#D9D6CF",
+ "keyIdleFg": "#3A3F47",
+ "okBg": "#2F5D50",
+ "okFg": "#FFFFFF"
+};
+  }
+  renderVals() {
+    const D = this.scn();
+    const s = this.state;
+    const set = (o) => this.setState(o);
+    const won = (n) => n.toLocaleString('ko-KR') + '원';
+    const blank = {};
+    D.varNames.forEach((k) => { blank[k] = ''; });
+    const ctx = (vars, cart) => Object.assign({}, blank, vars, { total: won(cart.reduce((a, it) => a + it.price, 0)), count: String(cart.length) });
+    const fillWith = (vv, t) => String(t == null ? '' : t).replace(/\{(\w+)\}/g, (m, k) => (vv[k] != null ? vv[k] : ''));
+    const v = ctx(s.vars, s.cart);
+    const fill = (t) => fillWith(v, t);
+    const sc = D.screens[s.cur];
+    const go = (next, extra, add, typedVars) => this.adv(next, extra, add, typedVars);
+    const emptyMsg = (x) => x.emptyMsg || '아직 담은 것이 없어요. 먼저 하나 이상 골라 주세요.';
+    const needOk = (r) => !r.need || Object.keys(r.need).every((k) => v[k] === r.need[k]);
+    const activeBid = (x) => Object.keys(D.hwBtn).find((bid) => D.hwBtn[bid].id && D.hwBtn[bid].id === x.hw && needOk(D.hwBtn[bid]));
+    const PHASE = { in: 'ins', take: 'take', tap: 'tap', pull: 'pull', open: 'open', press: 'press' };
+    const play = (x, bid) => {
+      if (s.busy) return;
+      const cfg = x.fx || {};
+      const phase = PHASE[cfg.kind];
+      const target = bid || activeBid(x);
+      if (!phase || !target) { go(x.next, x.set); return; }
+      const from = s.cur;
+      set({ fx: { bid: target, phase: phase }, busy: true, nudge: '', tip: '' });
+      clearTimeout(this._t);
+      this._t = setTimeout(() => { if (this.state.cur === from && this.state.busy) this.adv(x.next, x.set); }, cfg.ms || 950);
+    };
+    const on = {};
+    const h = {};
+    Object.keys(D.screens).forEach((sid) => {
+      on[sid] = sid === s.cur;
+      const x = D.screens[sid];
+      (x.options || []).forEach((o, i) => {
+        h[sid + '_' + i] = () => {
+          if (s.busy) return;
+          if (o.needCart && !s.cart.length) { set({ nudge: emptyMsg(x), tip: '' }); return; }
+          if (o.stay) { set({ cart: s.cart.concat([{ name: o.add.name, price: o.add.plus || 0 }]), nudge: '', tip: o.tip || '' }); return; }
+          go(o.go, o.set, o.add);
+        };
+      });
+      (x.tabs || []).forEach((t, i) => {
+        h[sid + '_t' + i] = () => set({ cur: t[1], nudge: '', tip: '' });
+      });
+      (x.products || []).forEach((p, i) => {
+        h[sid + '_p' + i] = () => set({ cart: s.cart.concat([{ name: p[0], price: p[1] }]), nudge: '', tip: '', flash: (s.flash || 0) + 1 });
+      });
+      if (x.next) {
+        h[sid + '_next'] = x.type === 'items'
+          ? () => { if (s.cart.length) go(x.next, x.set); else set({ nudge: emptyMsg(x), tip: '' }); }
+          : () => play(x);
+      }
+      if (x.cartGo) {
+        h[sid + '_cart'] = () => { if (s.cart.length) go(x.cartGo); else set({ nudge: emptyMsg(x), tip: '' }); };
+      }
+    });
+    const hwh = {};
+    Object.keys(D.hwBtn).forEach((bid) => {
+      const r = D.hwBtn[bid];
+      hwh[bid] = () => {
+        if (s.busy) return;
+        if (r.id && sc.hw === r.id) {
+          if (r.need && Object.keys(r.need).some((k) => v[k] !== r.need[k])) { set({ nudge: r.bad, tip: '' }); return; }
+          if (sc.type === 'wait') { play(sc, bid); return; }
+          if (sc.type === 'done') { set({ tip: D.takeMsg, nudge: '' }); return; }
+          set({ tip: fill(sc.hint), nudge: '' });
+          return;
+        }
+        set({ tip: r.msg, nudge: '' });
+      };
+    });
+    const fx = {};
+    const doneBid = sc.hw ? activeBid(sc) : null;
+    Object.keys(D.hwBtn).forEach((bid) => {
+      const f = { item: 'card', ready: false, ins: false, out: false, take: false, poise: false, tap: false, press: false, pull: false, open: false, flashA: false, flashB: false };
+      const cfg = sc.fx || {};
+      if (cfg.item) f.item = cfg.item === 'bid' ? bid : cfg.item;
+      if (s.fx && s.fx.bid === bid) f[s.fx.phase] = true;
+      else if (!s.busy && bid === doneBid) {
+        if (sc.type === 'done' && cfg.kind === 'out') f.out = true;
+        if (sc.type === 'wait' && cfg.kind === 'in') f.ready = true;
+        if (sc.type === 'wait' && cfg.kind === 'take') f.out = true;
+        if (sc.type === 'wait' && cfg.kind === 'tap') f.poise = true;
+      }
+      if (bid === doneBid && sc.type === 'items' && s.flash) { f.flashA = s.flash % 2 === 1; f.flashB = s.flash % 2 === 0; }
+      fx[bid] = f;
+    });
+    const sel = {};
+    D.artKeys.forEach((k) => { sel[k] = v.art === k; });
+    const steps = D.flows[sc.flow || 'main'];
+    const isDone = sc.type === 'done';
+    const idx = sc.step;
+    const progress = steps.map((label, i) => {
+      const done = i < idx || isDone;
+      const cur = i === idx && !isDone;
+      return {
+        label, mark: done ? '✓' : String(i + 1),
+        rowBg: cur ? '#EEF2FF' : 'transparent',
+        dotBg: done ? '#1F7A3A' : cur ? '#1D4ED8' : '#F1F5F9',
+        dotFg: done || cur ? '#FFFFFF' : '#64748B',
+        textFg: done || cur ? '#0F172A' : '#64748B',
+        weight: cur ? 900 : 500
+      };
+    });
+    const kp = sc.keypad || {};
+    const len = kp.len || 0;
+    const typed = s.typed;
+    const ready = typed.length === len;
+    const display = kp.mask
+      ? '●'.repeat(typed.length) + '○'.repeat(Math.max(0, len - typed.length))
+      : typed + '_'.repeat(Math.max(0, len - typed.length));
+    const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '지움', '0', '확인'].map((k) => ({
+      label: k,
+      bg: k === '확인' ? (ready ? D.keyOk : D.keyIdle) : D.keyBg,
+      fg: k === '확인' ? (ready ? D.keyOkFg : D.keyIdleFg) : D.keyFg,
+      pick: () => {
+        if (k === '지움') set({ typed: typed.slice(0, -1), nudge: '', tip: '' });
+        else if (k === '확인') {
+          if (ready) {
+            const tv = {};
+            tv[kp.var || 'digits'] = kp.fmt ? kp.fmt.replace('{d}', String(Number(typed))) : typed;
+            go(sc.next, sc.set, null, tv);
+          } else set({ nudge: '숫자 ' + len + '개를 모두 눌러야 다음으로 넘어가요. 지금 ' + typed.length + '개 눌렀어요.', tip: '' });
+        } else if (typed.length < len) set({ typed: typed + k, nudge: '', tip: '' });
+        else set({ tip: '숫자를 다 눌렀어요. 맞으면 ‘확인’을 누르세요. 틀렸으면 ‘지움’을 눌러 고쳐요.', nudge: '' });
+      }
+    }));
+    const agg = [];
+    s.cart.forEach((it) => {
+      const f = agg.find((l) => l.name === it.name);
+      if (f) { f.n += 1; f.sum += it.price; } else agg.push({ name: it.name, n: 1, sum: it.price });
+    });
+    const has = s.cart.length > 0;
+    let hint = fill(has && sc.hint2 ? sc.hint2 : sc.hint);
+    if (s.tip) hint = s.tip;
+    if (s.nudge) hint = s.nudge;
+    const g = {};
+    const ring = {};
+    const lbl = {};
+    D.hwIds.forEach((id) => {
+      const a = id === (sc.hw || '');
+      g[id] = a ? '#FFE27A' : D.hwOff;
+      ring[id] = a ? 'rgba(255,226,122,.55)' : 'transparent';
+      lbl[id] = a ? D.hwLblOn : D.hwLblOff;
+    });
+    const total = s.cart.reduce((a, it) => a + it.price, 0);
+    return {
+      on, h, v, sel, g, ring, lbl, hwh, fx,
+      hint, hintBg: s.nudge ? '#FDE8E8' : s.tip ? '#E6F4EA' : '#EEF2FF',
+      stepLabel: s.nudge ? '도움말' : s.tip ? '안내' : isDone ? '완료' : (idx + 1) + ' / ' + steps.length + '단계',
+      progress,
+      display, dispSize: len > 8 ? 20 : 28, keys,
+      cartLines: agg.map((l) => ({
+        name: l.name, qty: l.n > 1 ? '× ' + l.n : '', sumLabel: l.sum ? won(l.sum) : '',
+        removeLabel: l.name + ' 하나 빼기',
+        remove: () => { const i = s.cart.map((c) => c.name).lastIndexOf(l.name); if (i >= 0) set({ cart: s.cart.filter((_, j) => j !== i), nudge: '', tip: '' }); }
+      })),
+      hasCartItems: has, noCartItems: !has,
+      countLabel: s.cart.length + '개', totalLabel: won(total),
+      itemsNextBg: has ? D.okBg : D.keyIdle, itemsNextFg: has ? D.okFg : D.keyIdleFg,
+      canBack: s.hist.length > 0 && !isDone && !s.busy,
+      back: () => {
+        const hh = s.hist.slice();
+        const p = hh.pop();
+        clearTimeout(this._t);
+        set({ cur: p.c, vars: p.vars, cart: p.cart, hist: hh, typed: '', nudge: '', tip: '', fx: null, busy: false, flash: 0 });
+      },
+      restart: () => { clearTimeout(this._t); set({ cur: D.start, hist: [], vars: {}, typed: '', nudge: '', tip: '', cart: [], fx: null, busy: false, flash: 0 }); },
+      speak: () => {
+        try {
+          const u = new window.SpeechSynthesisUtterance(hint);
+          u.lang = 'ko-KR';
+          u.rate = 0.9;
+          window.speechSynthesis.cancel();
+          window.speechSynthesis.speak(u);
+        } catch (e) { set({ tip: '이 기기에서는 소리로 듣기를 쓸 수 없어요.', nudge: '' }); }
+      },
+      openShare: () => set({ share: true, shareStatus: '' }),
+      sheetOpen: !!s.share, shareStatus: s.shareStatus,
+      shareKakao: () => HD.share(this.state.shareHref, this.state.share, (t) => set({ shareStatus: t })),
+      shareSms: () => HD.sms(this.state.shareHref, this.state.share, (t) => set({ shareStatus: t })),
+      shareCopy: () => HD.copy(this.state.shareHref, (t) => set({ shareStatus: t })),
+      closeShare: () => set({ share: false, shareStatus: '' })
+    };
+  }
+}
+
+HD.mount(Component);
+</script>
+</body>
+</html>

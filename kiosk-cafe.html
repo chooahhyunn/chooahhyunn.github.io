@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>카페 키오스크 체험 · 효도카드</title>
+<meta name="description" content="카페 키오스크를 실제처럼 눌러 보며 연습해요. 틀려도 괜찮은 연습용 화면이에요.">
+<meta name="theme-color" content="#0F172A">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="효도카드">
+<meta property="og:title" content="카페 키오스크 체험 · 효도카드">
+<meta property="og:description" content="카페 키오스크를 실제처럼 눌러 보며 연습해요. 틀려도 괜찮은 연습용 화면이에요.">
+<link rel="canonical" href="https://chooahhyunn.github.io/kiosk-cafe.html">
+<meta property="og:url" content="https://chooahhyunn.github.io/kiosk-cafe.html">
+<meta property="og:image" content="https://chooahhyunn.github.io/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#1D4ED8}a:hover{color:#1E3A8A}
+button,a[href]{-webkit-tap-highlight-color:transparent;transition:transform .12s ease,box-shadow .12s ease,filter .12s ease}
+@media (hover:hover){button:hover,a[href]:hover{box-shadow:0 0 0 3px #FFFFFF,0 0 0 6px #1D4ED8!important;filter:brightness(.96)}}
+button:active,a[href]:active{transform:scale(.96);filter:brightness(.88);box-shadow:0 0 0 3px #FFFFFF,0 0 0 6px #F59E0B!important}
+button:focus-visible,a[href]:focus-visible{outline:3px solid #1D4ED8;outline-offset:3px}
+@keyframes hd-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hd-rise{animation:hd-rise .7s cubic-bezier(.2,.7,.2,1) both}
+.hd-tile,a.hd-lift{transition:transform .25s cubic-bezier(.2,.7,.2,1),border-color .2s ease}
+@media (hover:hover){.hd-tile:hover,a.hd-lift:hover:not(:active){transform:translateY(-6px)}}
+.hd-arrow,.hd-ico{transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover){a:hover .hd-arrow{transform:translateX(5px)}.hd-tile:hover .hd-ico,a.hd-lift:hover .hd-ico{transform:scale(1.12) rotate(-4deg)}}
+.hd-fxw{position:absolute;left:50%;pointer-events:none;z-index:6}
+.hd-item{display:block;box-sizing:border-box;position:relative;flex:none;box-shadow:0 3px 8px rgba(15,23,42,.25)}
+.hd-item-card{width:46px;height:30px;border-radius:4px;background:#2563EB;border:1.5px solid #1E40AF}
+.hd-item-card::before{content:"";position:absolute;left:6px;top:8px;width:9px;height:7px;border-radius:1.5px;background:#FDE68A}
+.hd-item-idcard{width:46px;height:30px;border-radius:4px;background:#D1FAE5;border:1.5px solid #059669}
+.hd-item-idcard::before{content:"";position:absolute;left:5px;top:5px;width:11px;height:15px;border-radius:2px;background:#6EE7B7}
+.hd-item-idcard::after{content:"";position:absolute;left:20px;right:5px;top:8px;height:3px;background:#059669;box-shadow:0 6px 0 #059669}
+.hd-item-bill{width:56px;height:26px;border-radius:2px;background:#86C38A;border:1.5px solid #3F7F45}
+.hd-item-bill::before{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#E6F4EA}
+.hd-item-paper{width:34px;height:46px;border-radius:2px;background:#FFFFFF;border:1.5px solid #94A3B8}
+.hd-item-paper::before{content:"";position:absolute;left:5px;right:5px;top:7px;height:20px;background:repeating-linear-gradient(#CBD5E1 0 2px,transparent 2px 6px)}
+.hd-item-paper::after{content:"";position:absolute;left:5px;right:12px;bottom:6px;height:4px;background:#0F172A}
+.hd-item-ticket{width:48px;height:30px;border-radius:3px;background:#FFFFFF;border:1.5px solid #94A3B8}
+.hd-item-ticket::before{content:"";position:absolute;left:6px;right:6px;top:6px;height:6px;background:#FBBF24;border-radius:2px}
+.hd-item-ticket::after{content:"";position:absolute;left:6px;right:16px;top:16px;height:3px;background:#94A3B8;box-shadow:0 5px 0 #CBD5E1}
+.hd-item-book{width:40px;height:30px;border-radius:3px;background:#166534;border:1.5px solid #14532D}
+.hd-item-book::before{content:"";position:absolute;left:6px;top:6px;width:16px;height:3px;background:#FDE68A}
+.hd-item-phone{width:28px;height:46px;border-radius:6px;background:#1F2937;border:2px solid #111827}
+.hd-item-phone::before{content:"";position:absolute;left:3px;right:3px;top:10px;height:18px;background:repeating-linear-gradient(90deg,#111827 0 2px,#FFFFFF 2px 4px);border-radius:1px}
+.hd-item-tag{width:34px;height:22px;border-radius:3px;background:#FDE68A;border:1.5px solid #B45309}
+.hd-item-tag::before{content:"";position:absolute;left:4px;right:4px;top:6px;height:6px;background:repeating-linear-gradient(90deg,#0F172A 0 1.5px,transparent 1.5px 3px)}
+.hd-item-books{width:44px;height:34px;border-radius:2px;background:linear-gradient(#2F6DB5 0 33%,#C2410C 33% 66%,#15803D 66%)}
+.hd-item-box{width:46px;height:34px;border-radius:2px;background:#D9A45B;border:1.5px solid #8A5A1E}
+.hd-item-box::before{content:"";position:absolute;left:0;right:0;top:9px;height:1.5px;background:#8A5A1E}
+.hd-item-box::after{content:"";position:absolute;left:50%;top:0;width:1.5px;height:9px;background:#8A5A1E}
+.hd-item-thumb{width:22px;height:30px;border-radius:11px 11px 8px 8px;background:#F2B880;border:1.5px solid #C98A50}
+.hd-item-hand{width:28px;height:28px;border-radius:50%;background:#F2B880;border:1.5px solid #C98A50}
+.hd-item-nozzle_g,.hd-item-nozzle_d{width:22px;height:54px;border-radius:8px;border:2px solid #3A3F47;background:#F2C230}
+.hd-item-nozzle_d{background:#3BAA5C}
+.hd-item-door{width:96px;height:70px;border-radius:6px;background:#C9D3DC;border:2px solid #9AA8B5;box-shadow:none}
+.hd-item-door::after{content:"";position:absolute;right:8px;top:30px;width:6px;height:10px;border-radius:2px;background:#5B6B7A}
+.hd-ringfx{position:absolute;left:50%;width:40px;height:40px;margin-left:-20px;border-radius:50%;border:3px solid #F59E0B;pointer-events:none;z-index:6;animation:hd-ring .8s ease-out both}
+.hd-flash{background:rgba(255,77,61,.55);border-radius:8px;animation:hd-flash .5s ease-out both}
+@keyframes hd-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes hd-ins{0%{transform:translateY(0)}18%{transform:translateY(-6px)}100%{transform:translateY(115%)}}
+@keyframes hd-emerge{from{transform:translateY(-105%)}to{transform:translateY(0)}}
+@keyframes hd-taken{0%{transform:translateY(0);opacity:1}30%{transform:translateY(6px);opacity:1}100%{transform:translateY(46px);opacity:0}}
+@keyframes hd-drop{0%{transform:translateY(0)}55%{transform:translateY(46px)}100%{transform:translateY(46px)}}
+@keyframes hd-ring{0%{transform:scale(.4);opacity:.95}100%{transform:scale(2);opacity:0}}
+@keyframes hd-pull{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(-46px) rotate(-28deg);opacity:0}}
+@keyframes hd-open{from{transform:perspective(320px) rotateY(0)}to{transform:perspective(320px) rotateY(-78deg)}}
+@keyframes hd-flash{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
+.hd-bob{display:block;animation:hd-bob 1.4s ease-in-out infinite}
+.hd-ins{display:block;animation:hd-ins .9s cubic-bezier(.4,0,.6,1) forwards}
+.hd-emerge{display:block;animation:hd-emerge .9s cubic-bezier(.2,.7,.2,1) both}
+.hd-taken{display:block;animation:hd-taken .8s ease-in forwards}
+.hd-drop{display:block;animation:hd-drop .9s cubic-bezier(.3,.6,.3,1) forwards}
+.hd-pull{display:block;animation:hd-pull .9s ease-in forwards}
+.hd-open{display:block;transform-origin:left center;animation:hd-open .8s ease-out forwards}
+@media (prefers-reduced-motion:reduce){.hd-bob,.hd-ringfx{animation:none!important}.hd-rise{animation:none!important}.hd-tile,a.hd-lift,.hd-arrow,.hd-ico{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+
+<div style="font-family: 'Noto Sans KR', sans-serif; color: #0F172A; background: #FFFFFF; min-height: 100vh">
+
+  <header style="position: sticky; top: 0; z-index: 15; background: rgba(255,255,255,0.86); backdrop-filter: saturate(180%) blur(14px); -webkit-backdrop-filter: saturate(180%) blur(14px); border-bottom: 1px solid #EEF0F3">
+    <div style="max-width: 1160px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between">
+      <a href="./" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #0F172A; border-radius: 12px">
+        <span style="width: 36px; height: 36px; border-radius: 10px; background: #0F172A; display: flex; align-items: center; justify-content: center">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"></rect><path d="M9 8h6M9 12h6M9 16h3"></path></svg>
+        </span>
+        <span style="font-size: 20px; font-weight: 900; letter-spacing: -0.6px">효도카드</span>
+      </a>
+      <nav style="display: flex; flex-wrap: wrap; gap: 4px; align-items: center">
+        <a href="./" style="padding: 10px 14px; font-size: 16px; font-weight: 500; color: #334155; text-decoration: none; border-radius: 10px">홈</a>
+        <a href="cards.html" style="padding: 10px 14px; font-size: 16px; font-weight: 500; color: #334155; text-decoration: none; border-radius: 10px">카드</a>
+        <a href="practices.html" style="padding: 10px 14px; font-size: 16px; font-weight: 700; color: #1D4ED8; text-decoration: none; border-radius: 10px">체험</a>
+        <a href="./#support" style="margin-left: 6px; padding: 10px 18px; font-size: 15px; font-weight: 700; color: #FFFFFF; text-decoration: none; background: #0F172A; border-radius: 999px">후원하기</a>
+      </nav>
+    </div>
+  </header>
+
+  <main style="max-width: 1160px; margin: 0 auto; padding: 40px 24px 56px">
+
+    <div style="display: flex; flex-wrap: wrap; gap: 36px; align-items: flex-start">
+
+      <section aria-label="연습 안내" class="hd-rise" style="flex: 1 1 320px; max-width: 460px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+        <div>
+          <h1 style="margin: 0; font-size: 38px; line-height: 1.2; font-weight: 900; letter-spacing: -1.2px">카페 키오스크 체험</h1>
+        </div>
+
+        <div role="status" style="border-radius: 20px; background: {{hintBg}}; padding: 20px; transition: background .3s ease; display: flex; flex-direction: column; gap: 8px">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><span style="padding: 4px 12px; border-radius: 999px; background: #0F172A; color: #FFFFFF; font-size: 14px; font-weight: 900">{{stepLabel}}</span>
+          <button type="button" onClick="{{speak}}" aria-label="안내를 소리로 듣기" style="min-height: 40px; padding: 0 12px; border-radius: 999px; border: 0; background: rgba(255,255,255,0.75); font-family: inherit; font-size: 14px; font-weight: 800; color: #0F172A; cursor: pointer; display: inline-flex; align-items: center; gap: 6px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"></path></svg>소리로 듣기</button></div>
+          <p style="margin: 0; font-size: 21px; line-height: 1.5; font-weight: 700">{{hint}}</p>
+        </div>
+
+        <ol aria-label="진행 단계" style="margin: 0; padding: 16px; list-style: none; border-radius: 20px; background: #FFFFFF; border: 1px solid #E5E7EB; display: flex; flex-direction: column; gap: 6px">
+          <sc-for list="{{progress}}" as="p" hint-placeholder-count="5">
+            <li style="display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 12px; background: {{p.rowBg}}">
+              <span style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: {{p.dotBg}}; color: {{p.dotFg}}; font-size: 15px; font-weight: 900; display: flex; align-items: center; justify-content: center">{{p.mark}}</span>
+              <span style="font-size: 17px; font-weight: {{p.weight}}; color: {{p.textFg}}">{{p.label}}</span>
+            </li>
+          </sc-for>
+        </ol>
+
+        <div style="display: flex; gap: 10px">
+          <button type="button" onClick="{{restart}}" style="flex: 1 1 0; min-height: 52px; border-radius: 14px; border: 1.5px solid #CBD5E1; background: #FFFFFF; font-family: inherit; font-size: 17px; font-weight: 700; color: #0F172A; cursor: pointer">처음부터 다시</button>
+          <button type="button" onClick="{{openShare}}" style="flex: 1 1 0; min-height: 52px; border-radius: 14px; border: 1.5px solid #CBD5E1; background: #FFFFFF; font-family: inherit; font-size: 17px; font-weight: 700; color: #0F172A; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 3v12M7 8l5-5 5 5"></path></svg>
+            이 체험 공유
+          </button>
+        </div>
+        <a href="card-cafe.html" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 56px; padding: 0 18px; border-radius: 14px; background: #F1F5F9; color: #0F172A; font-size: 17px; font-weight: 700; text-decoration: none">글로 된 사용법 카드 보기<svg class="hd-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+      </section>
+
+      <section aria-label="키오스크 화면" class="hd-rise" style="animation-delay: .1s; flex: 1 1 400px; max-width: 560px; min-width: 0; margin: 0 auto">
+        <div style="border-radius: 32px; background: #23272E; padding: 14px 14px 20px; display: flex; flex-direction: column; gap: 16px">
+          <div style="align-self: center; width: 56px; height: 6px; border-radius: 3px; background: #3A3F47"></div>
+          <div style="position: relative; height: 720px; border-radius: 16px; background: #FFFFFF; overflow: hidden; display: flex; flex-direction: column">
+
+            <sc-if value="{{isStart}}" hint-placeholder-val="{{ true }}">
+              <div style="flex: 1; display: flex; flex-direction: column; background: #F3EEE6">
+                <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 24px; text-align: center">
+                  <svg width="112" height="112" viewBox="0 0 96 96" aria-hidden="true"><path d="M24 34h44l-5 46a6 6 0 0 1-6 5H35a6 6 0 0 1-6-5z" fill="#8B5E3C"></path><rect x="20" y="26" width="52" height="10" rx="4" fill="#3A2A1E"></rect><path d="M68 44h6a8 8 0 0 1 0 16h-7" fill="none" stroke="#3A2A1E" stroke-width="5"></path><path d="M38 12c-3 5 3 7 0 12M48 10c-3 5 3 7 0 12M58 12c-3 5 3 7 0 12" fill="none" stroke="#B5AC9C" stroke-width="3" stroke-linecap="round"></path></svg>
+                  <p style="margin: 0; font-size: 34px; font-weight: 900; letter-spacing: -0.5px">연습카페</p>
+                  <p style="margin: 0; font-size: 21px; color: #4A4540">어디에서 드시나요?</p>
+                </div>
+                <div style="padding: 0 20px 24px; display: flex; gap: 14px">
+                  <button type="button" onClick="{{dineIn}}" style="flex: 1 1 0; min-height: 190px; border-radius: 20px; border: 0; background: #FFFFFF; box-shadow: 0 2px 0 #D9D1C2; font-family: inherit; color: #0F172A; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px">
+                    <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h18M5 14l1 6h12l1-6M8 14V9a4 4 0 0 1 8 0v5"></path></svg>
+                    <span style="font-size: 26px; font-weight: 900">먹고 가기</span>
+                    <span style="font-size: 16px; color: #64748B">매장에서 먹어요</span>
+                  </button>
+                  <button type="button" onClick="{{takeOut}}" style="flex: 1 1 0; min-height: 190px; border-radius: 20px; border: 0; background: #FFFFFF; box-shadow: 0 2px 0 #D9D1C2; font-family: inherit; color: #0F172A; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px">
+                    <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"></path></svg>
+                    <span style="font-size: 26px; font-weight: 900">가져가기</span>
+                    <span style="font-size: 16px; color: #64748B">포장해서 가요</span>
+                  </button>
+                </div>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{isMenu}}" hint-placeholder-val="{{ false }}">
+              <div style="flex: 1; display: flex; flex-direction: column; min-height: 0">
+                <div style="height: 56px; flex: none; padding: 0 10px; background: #23272E; color: #FFFFFF; display: flex; align-items: center; justify-content: space-between; gap: 8px">
+                  <button type="button" onClick="{{restartScreen}}" style="min-height: 40px; padding: 0 12px; border-radius: 10px; border: 1px solid #5A606A; background: transparent; font-family: inherit; font-size: 15px; font-weight: 700; color: #FFFFFF; cursor: pointer">처음으로</button>
+                  <span style="font-size: 19px; font-weight: 900">연습카페</span>
+                  <span style="font-size: 14px; font-weight: 700; padding: 6px 10px; border-radius: 999px; background: #3A3F47">{{dine}}</span>
+                </div>
+                <div style="flex: none; display: flex; gap: 8px; padding: 10px; background: #F3EEE6">
+                  <sc-for list="{{cats}}" as="cat" hint-placeholder-count="3">
+                    <button type="button" onClick="{{cat.pick}}" aria-pressed="{{cat.pressed}}" style="flex: 1 1 0; min-height: 52px; border-radius: 12px; border: 0; background: {{cat.bg}}; font-family: inherit; font-size: 19px; font-weight: 900; color: {{cat.fg}}; cursor: pointer">{{cat.label}}</button>
+                  </sc-for>
+                </div>
+                <div style="flex: 1; min-height: 0; overflow: auto; padding: 12px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-content: start">
+<sc-if value="{{catIs.c0}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{pk.americano}}" style="position: relative; min-height: 168px; border-radius: 14px; border: 1px solid #E5E7EB; background: #FFFFFF; padding: 8px 6px 12px; display: flex; flex-direction: column; align-items: center; gap: 6px; font-family: inherit; color: #0F172A; cursor: pointer"><span style="position: absolute; top: 6px; left: 6px; padding: 2px 7px; border-radius: 6px; background: #8B5E3C; color: #FFFFFF; font-size: 11px; font-weight: 900; letter-spacing: .5px">BEST</span><span style="width: 100%; height: 84px; border-radius: 10px; background: #F7F4EE; display: flex; align-items: center; justify-content: center"><svg width="76" height="76" viewBox="0 0 80 80" aria-hidden="true"><path d="M21.0 24H59.0L53.0 72H27.0Z" fill="#3B2416"></path><rect x="27" y="26" width="10" height="9" rx="2" fill="#FFFFFF" opacity=".55"></rect><rect x="40" y="30" width="10" height="9" rx="2" fill="#FFFFFF" opacity=".5"></rect><rect x="33" y="38" width="9" height="8" rx="2" fill="#FFFFFF" opacity=".45"></rect><path d="M20 16H60L53 72H27Z" fill="none" stroke="#B8C4CF" stroke-width="2" stroke-linejoin="round"></path><path d="M24 20l5 46" stroke="#FFFFFF" stroke-width="2" opacity=".6" stroke-linecap="round"></path><rect x="17" y="12" width="46" height="5" rx="2.5" fill="#E6ECF1" stroke="#B8C4CF" stroke-width="1.5"></rect><path d="M47 2L42 44" stroke="#2B2B2B" stroke-width="4" stroke-linecap="round"></path></svg></span><span style="font-size: 17px; font-weight: 700; line-height: 1.3">아메리카노</span><span style="font-size: 16px; font-weight: 900; color: #6B4226">2,000원</span></button><button type="button" onClick="{{pk.latte}}" style="position: relative; min-height: 168px; border-radius: 14px; border: 1px solid #E5E7EB; background: #FFFFFF; padding: 8px 6px 12px; display: flex; flex-direction: column; align-items: center; gap: 6px; font-family: inherit; color: #0F172A; cursor: pointer"><span style="position: absolute; top: 6px; left: 6px; padding: 2px 7px; border-radius: 6px; background: #8B5E3C; color: #FFFFFF; font-size: 11px; font-weight: 900; letter-spacing: .5px">BEST</span><span style="width: 100%; height: 84px; border-radius: 10px; background: #F7F4EE; display: flex; align-items: center; justify-content: center"><svg width="76" height="76" viewBox="0 0 80 80" aria-hidden="true"><path d="M21.0 24H59.0L57.0 40H23.0Z" fill="#E9DCC6"></path><path d="M23.0 40H57.0L55.0 56H25.0Z" fill="#C79A6B"></path><path d="M25.0 56H55.0L53.0 72H27.0Z" fill="#8E5B36"></path><rect x="27" y="26" width="10" height="9" rx="2" fill="#FFFFFF" opacity=".55"></rect><rect x="40" y="30" width="10" height="9" rx="2" fill="#FFFFFF" opacity=".5"></rect><rect x="33" y="38" width="9" height="8" rx="2" fill="#FFFFFF" opacity=".45"></rect><path d="M20 16H60L53 72H27Z" fill="none" stroke="#B8C4CF" stroke-width="2" stroke-linejoin="round"></path><path d="M24 20l5 46" stroke="#FFFFFF" stroke-width="2" opacity=".6" stroke-linecap="round"></path><rect x="17" y="12" width="46" height="5" rx="2.5" fill="#E6ECF1" stroke="#B8C4CF" stroke-width="1.5"></rect><path d="M47 2L42 44" stroke="#2B2B2B" stroke-width="4" stroke-linecap="round"></path></svg></span><span style="font-size: 17px; font-weight: 700; line-height: 1.3">카페라떼</span><span style="font-size: 16px; font-weight: 900; color: #6B4226">3,000원</span></button><button type="button" onClick="{{pk.vanilla}}" style="position: relative; min-height: 168px; border-radius: 14px; border: 1px solid #E5E7EB; background: #FFFFFF; padding: 8px 6px 12px; display: flex; flex-direction: column; align-items: center; gap: 6px; font-family: inherit; color: #0F172A; cursor: pointer"><span style="width: 100%; height: 84px; border-radius: 10px; background: #F7F4EE; display: flex; align-items: center; justify-content: center"><svg width="76" height="76" viewBox="0 0 80 80" aria-hidden="true"><path d="M21.0 24H59.0L56.5 44H23.5Z" fill="#F3E7C2"></path><path d="M23.5 44H56.5L54.5 60H25.5Z" fill="#D7B27E"></path><path d="M25.5 60H54.5L53.0 72H27.0Z" fill="#9A6A3E"></path><rect x="27" y="26" width="10" height="9" rx="2" fill="#FFFFFF" opacity=".55"></rect><rect x="40" y="30" width="10" height="9" rx="2" fill="#FFFFFF" opacity=".5"></rect><rect x="33" y="38" width="9" height="8" rx="2" fill="#FFFFFF" opacity=".45"></rect><path d="M26 30c6 3 10-3 16 0s10 3 14 0" fill="none" stroke="#FFFFFF" stroke-width="2" opacity=".8"></path><path d="M20 16H60L53 72H27Z" fill="none" stroke="#B8C4CF" stroke-width="2" stroke-linejoin="round"></path><path d="M24 20l5 46" stroke="#FFFFFF" stroke-width="2" opacity=".6" stroke-linecap="round"></path><rect x="17" y="12" width="46" height="5" rx="2.5" fill="#E6ECF1" stroke="#B8C4CF" stroke-width="1.5"></rect><path d="M47 2L42 44" stroke="#2B2B2B" stroke-width="4" stroke-linecap="round"></path></svg></span><span style="font-size: 17px; font-weight: 700; line-height: 1.3">바닐라라떼</span><span style="font-size: 16px; font-weight: 900; color: #6B4226">3,500원</span></button><button type="button" onClick="{{pk.cappuccino}}" style="position: relative; min-height: 168px; border-radius: 14px; border: 1px solid #E5E7EB; background: #FFFFFF; padding: 8px 6px 12px; display: flex; flex-direction: column; align-items: center; gap: 6px; font-family: inherit; color: #0F172A; cursor: pointer"><span style="width: 100%; height: 84px; border-radius: 10px; background: #F7F4EE; display: flex; align-items: center; justify-content: center"><svg width="76" height="76" viewBox="0 0 80 80" aria-hidden="true"><ellipse cx="38" cy="66" rx="28" ry="6" fill="#E9E4DA" stroke="#CFC6B6" stroke-width="1.5"></ellipse><path d="M14 34h48v10c0 12-9 20-24 20S14 56 14 44z" fill="#FFFFFF" stroke="#CFC6B6" stroke-width="2"></path><path d="M62 38c8 0 10 4 10 8s-4 8-11 8" fill="none" stroke="#CFC6B6" stroke-width="3"></path><ellipse cx="38" cy="34" rx="24" ry="6" fill="#8B5A3C"></ellipse><ellipse cx="38" cy="33" rx="19" ry="4.5" fill="#F4EBDD"></ellipse><circle cx="33" cy="33" r="1.3" fill="#7A4A2E"></circle><circle cx="40" cy="32" r="1.3" fill="#7A4A2E"></circle><circle cx="45" cy="34" r="1.2" fill="#7A4A2E"></circle><circle cx="37" cy="35" r="1.1" fill="#7A4A2E"></circle><path d="M30 24c-3-4 3-6 0-10M40 22c-3-4 3-6 0-10M50 24c-3-4 3-6 0-10" fill="none" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round"></path></svg></span><span style="font-size: 17px; font-weight: 700; line-height: 1.3">카푸치노</span><span style="font-size: 16px; font-weight: 900; color: #6B4226">3,000원</span></button><button type="button" onClick="{{pk.coldbrew}}" style="position: relative; min-height: 168px; border-radius: 14px; border: 1px solid #E5E7EB; background: #FFFFFF; padding: 8px 6px 12px; display: flex; flex-direction: column; align-items: center; gap: 6px; font-family: inherit; color: #0F172A; cursor: pointer"><span style="width: 100%; height: 84px; border-radius: 10px; background: #F7F4EE; display: flex; align-items: center; justify-content: center"><svg width="76" height="76" viewBox="0 0 80 80" aria-hidden="true"><path d="M20.8 22H59.2L53.0 72H27.0Z" fill="#1E120B"></path><rect x="27" y="24" width="10" height="9" rx="2" fill="#FFFFFF" opacity=".55"></rect><rect x="40" y="28" width="10" height="9" rx="2" fill="#FFFFFF" opacity=".5"></rect><rect x="33" y="36" width="9" height="8" rx="2" fill="#FFFFFF" opacity=".45"></rect><path d="M22 22h36" stroke="#6B4A33" stroke-width="2"></path><path d="M20 16H60L53 72H27Z" fill="none" stroke="#B8C4CF" stroke-width="2" stroke-linejoin="round"></path><path d="M24 20l5 46" stroke="#FFFFFF" stroke-width="2" opacity=".6" stroke-linecap="round"></path><rect x="17" y="12" width="46" height="5" rx="2.5" fill="#E6ECF1" stroke="#B8C4CF" stroke-width="1.5"></rect></svg></span><span style="font-size: 17px; font-weight: 700; line-height: 1.3">콜드브루</span><span style="font-size: 16px; font-weight: 900; color: #6B4226">3,500원</span></button><button type="button" onClick="{{pk.espresso}}" style="position: relative; min-height: 168px; border-radius: 14px; border: 1px solid #E5E7EB; background: #FFFFFF; padding: 8px 6px 12px; display: flex; flex-direction: column; align-items: center; gap: 6px; font-family: inherit; color: #0F172A; cursor: pointer"><span style="width: 100%; height: 84px; border-radius: 10px; background: #F7F4EE; display: flex; align-items: center; justify-content: center"><svg width="76" height="76" viewBox="0 0 80 80" aria-hidden="true"><ellipse cx="40" cy="62" rx="22" ry="5" fill="#E9E4DA" stroke="#CFC6B6" stroke-width="1.5"></ellipse><path d="M24 38h32v8c0 8-6 13-16 13s-16-5-16-13z" fill="#FFFFFF" stroke="#CFC6B6" stroke-width="2"></path><path d="M56 41c6 0 7 3 7 5s-3 5-8 5" fill="none" stroke="#CFC6B6" stroke-width="2.5"></path><ellipse cx="40" cy="38" rx="16" ry="4" fill="#4A2A18"></ellipse><ellipse cx="40" cy="37.5" rx="12" ry="2.6" fill="#B07A45"></ellipse><path d="M35 30c-2-3 2-5 0-8M45 30c-2-3 2-5 0-8" fill="none" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round"></path></svg></span><span style="font-size: 17px; font-weight: 700; line-height: 1.3">에스프레소</span><span style="font-size: 16px; font-weight: 900; color: #6B4226">1,800원</span></button></sc-if>
+<sc-if value="{{catIs.c1}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{pk.lemonade}}" style="position: relative; min-height: 168px; border-radius: 14px; border: 1px solid #E5E7EB; background: #FFFFFF; padding: 8px 6px 12px; display: flex; flex-direction: column; align-items: center; gap: 6px; font-family: inherit; color: #0F172A; cursor: pointer"><span style="width: 100%; height: 84px; border-radius: 10px; background: #F7F4EE; display: flex; align-items: center; justify-content: center"><svg width="76" height="76" viewBox="0 0 80 80" aria-hidden="true"><path d="M20.8 22H59.2L53.0 72H27.0Z" fill="#F7DC5C"></path><rect x="27" y="24" width="10" height="9" rx="2" fill="#FFFFFF" opacity=".55"></rect><rect x="40" y="28" width="10" height="9" rx="2" fill="#FFFFFF" opacity=".5"></rect><rect x="33" y="36" width="9" height="8" rx="2" fill="#FFFFFF" opacity=".45"></rect><circle cx="31" cy="44" r="1.6" fill="#FFFFFF" opacity=".8"></circle><circle cx="47" cy="54" r="1.4" fill="#FFFFFF" opacity=".8"></circle><circle cx="38" cy="60" r="1.2" fill="#FFFFFF" opacity=".8"></circle><circle cx="58" cy="17" r="9" fill="#FFE27A" stroke="#E3B300" stroke-width="2"></circle><path d="M58 9v16M50 17h16M52.5 11.5l11 11M63.5 11.5l-11 11" stroke="#E3B300" stroke-width="1.2"></path><path d="M20 16H60L53 72H27Z" fill="none" stroke="#B8C4CF" stroke-width="2" stroke-linejoin="round"></path><path d="M24 20l5 46" stroke="#FFFFFF" stroke-width="2" opacity=".6" stroke-linecap="round"></path><rect x="17" y="12" width="46" height="5" rx="2.5" fill="#E6ECF1" stroke="#B8C4CF" stroke-width="1.5"></rect><path d="M47 2L42 44" stroke="#E3B300" stroke-width="4" stroke-linecap="round"></path></svg></span><span style="font-size: 17px; font-weight: 700; line-height: 1.3">레몬에이드</span><span style="font-size: 16px; font-weight: 900; color: #6B4226">3,500원</span></button><button type="button" onClick="{{pk.icedtea}}" style="position: relative; min-height: 168px; border-radius: 14px; border: 1px solid #E5E7EB; background: #FFFFFF; padding: 8px 6px 12px; display: flex; flex-direction: column; align-items: center; gap: 6px; font-family: inherit; color: #0F172A; cursor: pointer"><span style="width: 100%; height: 84px; border-radius: 10px; background: #F7F4EE; display: flex; align-items: center; justify-content: center"><svg width="76" height="76" viewBox="0 0 80 80" aria-hidden="true"><path d="M20.8 22H59.2L53.0 72H27.0Z" fill="#C46A1F"></path><rect x="27" y="24" width="10" height="9" rx="2" fill="#FFFFFF" opacity=".55"></rect><rect x="40" y="28" width="10" height="9" rx="2" fill="#FFFFFF" opacity=".5"></rect><rect x="33" y="36" width="9" height="8" rx="2" fill="#FFFFFF" opacity=".45"></rect><path d="M30 30a8 8 0 0 0 14 0z" fill="#FFE27A" stroke="#E3B300" stroke-width="1.5"></path><path d="M20 16H60L53 72H27Z" fill="none" stroke="#B8C4CF" stroke-width="2" stroke-linejoin="round"></path><path d="M24 20l5 46" stroke="#FFFFFF" stroke-width="2" opacity=".6" stroke-linecap="round"></path><rect x="17" y="12" width="46" height="5" rx="2.5" fill="#E6ECF1" stroke="#B8C4CF" stroke-width="1.5"></rect><path d="M47 2L42 44" stroke="#7A3B10" stroke-width="4" stroke-linecap="round"></path></svg></span><span style="font-size: 17px; font-weight: 700; line-height: 1.3">아이스티</span><span style="font-size: 16px; font-weight: 900; color: #6B4226">2,500원</span></button><button type="button" onClick="{{pk.choco}}" style="position: relative; min-height: 168px; border-radius: 14px; border: 1px solid #E5E7EB; background: #FFFFFF; padding: 8px 6px 12px; display: flex; flex-direction: column; align-items: center; gap: 6px; font-family: inherit; color: #0F172A; cursor: pointer"><span style="width: 100%; height: 84px; border-radius: 10px; background: #F7F4EE; display: flex; align-items: center; justify-content: center"><svg width="76" height="76" viewBox="0 0 80 80" aria-hidden="true"><path d="M21.8 30H58.2L53.0 72H27.0Z" fill="#6B3E24"></path><rect x="27" y="32" width="10" height="9" rx="2" fill="#FFFFFF" opacity=".55"></rect><rect x="40" y="36" width="10" height="9" rx="2" fill="#FFFFFF" opacity=".5"></rect><rect x="33" y="44" width="9" height="8" rx="2" fill="#FFFFFF" opacity=".45"></rect><path d="M20 16H60L53 72H27Z" fill="none" stroke="#B8C4CF" stroke-width="2" stroke-linejoin="round"></path><path d="M24 20l5 46" stroke="#FFFFFF" stroke-width="2" opacity=".6" stroke-linecap="round"></path><path d="M47 2L42 44" stroke="#2B2B2B" stroke-width="4" stroke-linecap="round"></path><path d="M19 30c0-10 8-16 21-16s21 6 21 16z" fill="#FFFFFF" stroke="#E4DCD0" stroke-width="1.5"></path><path d="M26 24c4 2 8-2 12 0s8 2 12 0" fill="none" stroke="#6B3E24" stroke-width="2.4" stroke-linecap="round"></path></svg></span><span style="font-size: 17px; font-weight: 700; line-height: 1.3">초코라떼</span><span style="font-size: 16px; font-weight: 900; color: #6B4226">3,500원</span></button><button type="button" onClick="{{pk.strawberry}}" style="position: relative; min-height: 168px; border-radius: 14px; border: 1px solid #E5E7EB; background: #FFFFFF; padding: 8px 6px 12px; display: flex; flex-direction: column; align-items: center; gap: 6px; font-family: inherit; color: #0F172A; cursor: pointer"><span style="position: absolute; top: 6px; left: 6px; padding: 2px 7px; border-radius: 6px; background: #8B5E3C; color: #FFFFFF; font-size: 11px; font-weight: 900; letter-spacing: .5px">NEW</span><span style="width: 100%; height: 84px; border-radius: 10px; background: #F7F4EE; display: flex; align-items: center; justify-content: center"><svg width="76" height="76" viewBox="0 0 80 80" aria-hidden="true"><path d="M20.5 20H59.5L56.2 46H23.8Z" fill="#F4A3B5"></path><path d="M23.8 46H56.2L53.0 72H27.0Z" fill="#E2556F"></path><path d="M20 16H60L53 72H27Z" fill="none" stroke="#B8C4CF" stroke-width="2" stroke-linejoin="round"></path><path d="M24 20l5 46" stroke="#FFFFFF" stroke-width="2" opacity=".6" stroke-linecap="round"></path><path d="M47 2L42 44" stroke="#E2556F" stroke-width="4" stroke-linecap="round"></path><path d="M19 20c0-9 9-13 21-13s21 4 21 13z" fill="#FBD3DC" stroke="#F0A8B8" stroke-width="1.5"></path><path d="M40 2c-6 0-9 5-7 10 2 4 5 6 7 6s5-2 7-6c2-5-1-10-7-10z" fill="#E23B52"></path><path d="M35 3l5 3 5-3" stroke="#3E8E41" stroke-width="2.5" fill="none" stroke-linecap="round"></path></svg></span><span style="font-size: 17px; font-weight: 700; line-height: 1.3">딸기스무디</span><span style="font-size: 16px; font-weight: 900; color: #6B4226">4,000원</span></button><button type="button" onClick="{{pk.greentea}}" style="position: relative; min-height: 168px; border-radius: 14px; border: 1px solid #E5E7EB; background: #FFFFFF; padding: 8px 6px 12px; display: flex; flex-direction: column; align-items: center; gap: 6px; font-family: inherit; color: #0F172A; cursor: pointer"><span style="width: 100%; height: 84px; border-radius: 10px; background: #F7F4EE; display: flex; align-items: center; justify-content: center"><svg width="76" height="76" viewBox="0 0 80 80" aria-hidden="true"><path d="M21.0 24H59.0L56.8 42H23.2Z" fill="#E9F1DF"></path><path d="M23.2 42H56.8L54.8 58H25.2Z" fill="#8DB55A"></path><path d="M25.2 58H54.8L53.0 72H27.0Z" fill="#5F8A34"></path><rect x="27" y="26" width="10" height="9" rx="2" fill="#FFFFFF" opacity=".55"></rect><rect x="40" y="30" width="10" height="9" rx="2" fill="#FFFFFF" opacity=".5"></rect><rect x="33" y="38" width="9" height="8" rx="2" fill="#FFFFFF" opacity=".45"></rect><path d="M20 16H60L53 72H27Z" fill="none" stroke="#B8C4CF" stroke-width="2" stroke-linejoin="round"></path><path d="M24 20l5 46" stroke="#FFFFFF" stroke-width="2" opacity=".6" stroke-linecap="round"></path><rect x="17" y="12" width="46" height="5" rx="2.5" fill="#E6ECF1" stroke="#B8C4CF" stroke-width="1.5"></rect><path d="M47 2L42 44" stroke="#2B2B2B" stroke-width="4" stroke-linecap="round"></path></svg></span><span style="font-size: 17px; font-weight: 700; line-height: 1.3">녹차라떼</span><span style="font-size: 16px; font-weight: 900; color: #6B4226">3,500원</span></button><button type="button" onClick="{{pk.yuzu}}" style="position: relative; min-height: 168px; border-radius: 14px; border: 1px solid #E5E7EB; background: #FFFFFF; padding: 8px 6px 12px; display: flex; flex-direction: column; align-items: center; gap: 6px; font-family: inherit; color: #0F172A; cursor: pointer"><span style="width: 100%; height: 84px; border-radius: 10px; background: #F7F4EE; display: flex; align-items: center; justify-content: center"><svg width="76" height="76" viewBox="0 0 80 80" aria-hidden="true"><path d="M18 26h40v32a8 8 0 0 1-8 8H26a8 8 0 0 1-8-8z" fill="#FFFFFF" stroke="#CFC6B6" stroke-width="2"></path><path d="M58 32c9 0 11 5 11 10s-4 10-12 10" fill="none" stroke="#CFC6B6" stroke-width="3"></path><ellipse cx="38" cy="27" rx="19" ry="4.5" fill="#F2A93B"></ellipse><path d="M30 26l4 2M40 25l5 1M44 28l3-2" stroke="#FFE27A" stroke-width="2" stroke-linecap="round"></path><path d="M30 18c-3-4 3-6 0-10M40 16c-3-4 3-6 0-10" fill="none" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round"></path></svg></span><span style="font-size: 17px; font-weight: 700; line-height: 1.3">유자차</span><span style="font-size: 16px; font-weight: 900; color: #6B4226">3,000원</span></button></sc-if>
+<sc-if value="{{catIs.c2}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{pk.croffle}}" style="position: relative; min-height: 168px; border-radius: 14px; border: 1px solid #E5E7EB; background: #FFFFFF; padding: 8px 6px 12px; display: flex; flex-direction: column; align-items: center; gap: 6px; font-family: inherit; color: #0F172A; cursor: pointer"><span style="position: absolute; top: 6px; left: 6px; padding: 2px 7px; border-radius: 6px; background: #8B5E3C; color: #FFFFFF; font-size: 11px; font-weight: 900; letter-spacing: .5px">인기</span><span style="width: 100%; height: 84px; border-radius: 10px; background: #F7F4EE; display: flex; align-items: center; justify-content: center"><svg width="76" height="76" viewBox="0 0 80 80" aria-hidden="true"><ellipse cx="40" cy="62" rx="30" ry="7" fill="#FFFFFF" stroke="#E4DCD0" stroke-width="1.5"></ellipse><path d="M12 50c4-18 20-28 30-28s22 8 26 22c-6 8-18 12-28 12S16 56 12 50z" fill="#D99A3E"></path><path d="M22 36l40 18M18 46l34 12M32 28l32 16M28 52l14-26M40 56l14-28M52 56l10-18" stroke="#A96F22" stroke-width="2" opacity=".7"></path><circle cx="34" cy="38" r="1.4" fill="#FFFFFF"></circle><circle cx="46" cy="44" r="1.4" fill="#FFFFFF"></circle><circle cx="40" cy="32" r="1.2" fill="#FFFFFF"></circle><circle cx="54" cy="40" r="1.2" fill="#FFFFFF"></circle></svg></span><span style="font-size: 17px; font-weight: 700; line-height: 1.3">크로플</span><span style="font-size: 16px; font-weight: 900; color: #6B4226">3,500원</span></button><button type="button" onClick="{{pk.cheesecake}}" style="position: relative; min-height: 168px; border-radius: 14px; border: 1px solid #E5E7EB; background: #FFFFFF; padding: 8px 6px 12px; display: flex; flex-direction: column; align-items: center; gap: 6px; font-family: inherit; color: #0F172A; cursor: pointer"><span style="width: 100%; height: 84px; border-radius: 10px; background: #F7F4EE; display: flex; align-items: center; justify-content: center"><svg width="76" height="76" viewBox="0 0 80 80" aria-hidden="true"><ellipse cx="40" cy="64" rx="30" ry="6" fill="#FFFFFF" stroke="#E4DCD0" stroke-width="1.5"></ellipse><path d="M12 40L56 22l14 14v20L12 60z" fill="#F6E2A8"></path><path d="M12 40L56 22l14 14L26 52z" fill="#FBEFC9"></path><path d="M12 56l58-4v6L12 62z" fill="#B57A3A"></path><path d="M26 52v6" stroke="#E7CC86" stroke-width="1.5"></path><path d="M12 40l14 12" stroke="#E7CC86" stroke-width="1.5"></path></svg></span><span style="font-size: 17px; font-weight: 700; line-height: 1.3">치즈케이크</span><span style="font-size: 16px; font-weight: 900; color: #6B4226">4,500원</span></button><button type="button" onClick="{{pk.cookie}}" style="position: relative; min-height: 168px; border-radius: 14px; border: 1px solid #E5E7EB; background: #FFFFFF; padding: 8px 6px 12px; display: flex; flex-direction: column; align-items: center; gap: 6px; font-family: inherit; color: #0F172A; cursor: pointer"><span style="width: 100%; height: 84px; border-radius: 10px; background: #F7F4EE; display: flex; align-items: center; justify-content: center"><svg width="76" height="76" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="42" r="26" fill="#C98B47"></circle><circle cx="40" cy="42" r="26" fill="none" stroke="#A86C2E" stroke-width="2"></circle><circle cx="30" cy="34" r="3.5" fill="#3B2416"></circle><circle cx="47" cy="30" r="3" fill="#3B2416"></circle><circle cx="52" cy="46" r="3.6" fill="#3B2416"></circle><circle cx="35" cy="52" r="3.2" fill="#3B2416"></circle><circle cx="42" cy="42" r="2.6" fill="#3B2416"></circle><circle cx="24" cy="46" r="2.4" fill="#3B2416"></circle><path d="M28 26l4 3M50 56l4-2" stroke="#E2B074" stroke-width="2" stroke-linecap="round"></path></svg></span><span style="font-size: 17px; font-weight: 700; line-height: 1.3">쿠키</span><span style="font-size: 16px; font-weight: 900; color: #6B4226">2,000원</span></button></sc-if>
+
+                </div>
+                <div style="flex: none; border-top: 2px solid #E5E7EB; background: #FFFFFF; padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 8px">
+                  <sc-if value="{{noCart}}" hint-placeholder-val="{{ true }}">
+                    <p style="margin: 0; padding: 8px 0; font-size: 16px; color: #64748B; text-align: center">메뉴를 누르면 여기에 담겨요</p>
+                  </sc-if>
+                  <sc-if value="{{hasCart}}" hint-placeholder-val="{{ false }}">
+                    <div style="max-height: 92px; overflow: auto; display: flex; flex-direction: column; gap: 4px">
+                      <sc-for list="{{lines}}" as="l" hint-placeholder-count="2">
+                        <div style="display: flex; align-items: center; gap: 8px; font-size: 16px">
+                          <span style="flex: 1; min-width: 0; font-weight: 700">{{l.name}} <span style="font-weight: 500; color: #64748B">{{l.opt}} × {{l.qty}}</span></span>
+                          <span style="font-weight: 700">{{l.priceLabel}}</span>
+                          <button type="button" onClick="{{l.remove}}" aria-label="{{l.removeLabel}}" style="width: 36px; height: 36px; border-radius: 8px; border: 1px solid #CBD5E1; background: #FFFFFF; font-family: inherit; font-size: 18px; color: #0F172A; cursor: pointer">×</button>
+                        </div>
+                      </sc-for>
+                    </div>
+                  </sc-if>
+                  <div style="display: flex; align-items: center; gap: 12px">
+                    <div style="flex: 1; min-width: 0">
+                      <p style="margin: 0; font-size: 14px; color: #64748B">{{cartCount}}개 담음</p>
+                      <p style="margin: 0; font-size: 24px; font-weight: 900">{{cartTotal}}</p>
+                    </div>
+                    <button type="button" onClick="{{goCart}}" style="flex: none; min-height: 64px; padding: 0 30px; border-radius: 14px; border: 0; background: {{orderBg}}; font-family: inherit; font-size: 21px; font-weight: 900; color: {{orderFg}}; cursor: pointer">결제하기</button>
+                  </div>
+                </div>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{showModal}}" hint-placeholder-val="{{ false }}">
+              <div style="position: absolute; inset: 0; background: rgba(28,26,23,0.55); display: flex; align-items: flex-end">
+                <div role="dialog" aria-label="옵션 선택" style="width: 100%; box-sizing: border-box; border-radius: 22px 22px 0 0; background: #FFFFFF; padding: 20px 18px; display: flex; flex-direction: column; gap: 14px"><div style="align-self: center; width: 116px; height: 116px; border-radius: 16px; background: #F7F4EE; display: flex; align-items: center; justify-content: center"><sc-if value="{{selIs.americano}}" hint-placeholder-val="{{ false }}"><svg width="100" height="100" viewBox="0 0 80 80" aria-hidden="true"><path d="M21.0 24H59.0L53.0 72H27.0Z" fill="#3B2416"></path><rect x="27" y="26" width="10" height="9" rx="2" fill="#FFFFFF" opacity=".55"></rect><rect x="40" y="30" width="10" height="9" rx="2" fill="#FFFFFF" opacity=".5"></rect><rect x="33" y="38" width="9" height="8" rx="2" fill="#FFFFFF" opacity=".45"></rect><path d="M20 16H60L53 72H27Z" fill="none" stroke="#B8C4CF" stroke-width="2" stroke-linejoin="round"></path><path d="M24 20l5 46" stroke="#FFFFFF" stroke-width="2" opacity=".6" stroke-linecap="round"></path><rect x="17" y="12" width="46" height="5" rx="2.5" fill="#E6ECF1" stroke="#B8C4CF" stroke-width="1.5"></rect><path d="M47 2L42 44" stroke="#2B2B2B" stroke-width="4" stroke-linecap="round"></path></svg></sc-if><sc-if value="{{selIs.latte}}" hint-placeholder-val="{{ false }}"><svg width="100" height="100" viewBox="0 0 80 80" aria-hidden="true"><path d="M21.0 24H59.0L57.0 40H23.0Z" fill="#E9DCC6"></path><path d="M23.0 40H57.0L55.0 56H25.0Z" fill="#C79A6B"></path><path d="M25.0 56H55.0L53.0 72H27.0Z" fill="#8E5B36"></path><rect x="27" y="26" width="10" height="9" rx="2" fill="#FFFFFF" opacity=".55"></rect><rect x="40" y="30" width="10" height="9" rx="2" fill="#FFFFFF" opacity=".5"></rect><rect x="33" y="38" width="9" height="8" rx="2" fill="#FFFFFF" opacity=".45"></rect><path d="M20 16H60L53 72H27Z" fill="none" stroke="#B8C4CF" stroke-width="2" stroke-linejoin="round"></path><path d="M24 20l5 46" stroke="#FFFFFF" stroke-width="2" opacity=".6" stroke-linecap="round"></path><rect x="17" y="12" width="46" height="5" rx="2.5" fill="#E6ECF1" stroke="#B8C4CF" stroke-width="1.5"></rect><path d="M47 2L42 44" stroke="#2B2B2B" stroke-width="4" stroke-linecap="round"></path></svg></sc-if><sc-if value="{{selIs.vanilla}}" hint-placeholder-val="{{ false }}"><svg width="100" height="100" viewBox="0 0 80 80" aria-hidden="true"><path d="M21.0 24H59.0L56.5 44H23.5Z" fill="#F3E7C2"></path><path d="M23.5 44H56.5L54.5 60H25.5Z" fill="#D7B27E"></path><path d="M25.5 60H54.5L53.0 72H27.0Z" fill="#9A6A3E"></path><rect x="27" y="26" width="10" height="9" rx="2" fill="#FFFFFF" opacity=".55"></rect><rect x="40" y="30" width="10" height="9" rx="2" fill="#FFFFFF" opacity=".5"></rect><rect x="33" y="38" width="9" height="8" rx="2" fill="#FFFFFF" opacity=".45"></rect><path d="M26 30c6 3 10-3 16 0s10 3 14 0" fill="none" stroke="#FFFFFF" stroke-width="2" opacity=".8"></path><path d="M20 16H60L53 72H27Z" fill="none" stroke="#B8C4CF" stroke-width="2" stroke-linejoin="round"></path><path d="M24 20l5 46" stroke="#FFFFFF" stroke-width="2" opacity=".6" stroke-linecap="round"></path><rect x="17" y="12" width="46" height="5" rx="2.5" fill="#E6ECF1" stroke="#B8C4CF" stroke-width="1.5"></rect><path d="M47 2L42 44" stroke="#2B2B2B" stroke-width="4" stroke-linecap="round"></path></svg></sc-if><sc-if value="{{selIs.cappuccino}}" hint-placeholder-val="{{ false }}"><svg width="100" height="100" viewBox="0 0 80 80" aria-hidden="true"><ellipse cx="38" cy="66" rx="28" ry="6" fill="#E9E4DA" stroke="#CFC6B6" stroke-width="1.5"></ellipse><path d="M14 34h48v10c0 12-9 20-24 20S14 56 14 44z" fill="#FFFFFF" stroke="#CFC6B6" stroke-width="2"></path><path d="M62 38c8 0 10 4 10 8s-4 8-11 8" fill="none" stroke="#CFC6B6" stroke-width="3"></path><ellipse cx="38" cy="34" rx="24" ry="6" fill="#8B5A3C"></ellipse><ellipse cx="38" cy="33" rx="19" ry="4.5" fill="#F4EBDD"></ellipse><circle cx="33" cy="33" r="1.3" fill="#7A4A2E"></circle><circle cx="40" cy="32" r="1.3" fill="#7A4A2E"></circle><circle cx="45" cy="34" r="1.2" fill="#7A4A2E"></circle><circle cx="37" cy="35" r="1.1" fill="#7A4A2E"></circle><path d="M30 24c-3-4 3-6 0-10M40 22c-3-4 3-6 0-10M50 24c-3-4 3-6 0-10" fill="none" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round"></path></svg></sc-if><sc-if value="{{selIs.coldbrew}}" hint-placeholder-val="{{ false }}"><svg width="100" height="100" viewBox="0 0 80 80" aria-hidden="true"><path d="M20.8 22H59.2L53.0 72H27.0Z" fill="#1E120B"></path><rect x="27" y="24" width="10" height="9" rx="2" fill="#FFFFFF" opacity=".55"></rect><rect x="40" y="28" width="10" height="9" rx="2" fill="#FFFFFF" opacity=".5"></rect><rect x="33" y="36" width="9" height="8" rx="2" fill="#FFFFFF" opacity=".45"></rect><path d="M22 22h36" stroke="#6B4A33" stroke-width="2"></path><path d="M20 16H60L53 72H27Z" fill="none" stroke="#B8C4CF" stroke-width="2" stroke-linejoin="round"></path><path d="M24 20l5 46" stroke="#FFFFFF" stroke-width="2" opacity=".6" stroke-linecap="round"></path><rect x="17" y="12" width="46" height="5" rx="2.5" fill="#E6ECF1" stroke="#B8C4CF" stroke-width="1.5"></rect></svg></sc-if><sc-if value="{{selIs.espresso}}" hint-placeholder-val="{{ false }}"><svg width="100" height="100" viewBox="0 0 80 80" aria-hidden="true"><ellipse cx="40" cy="62" rx="22" ry="5" fill="#E9E4DA" stroke="#CFC6B6" stroke-width="1.5"></ellipse><path d="M24 38h32v8c0 8-6 13-16 13s-16-5-16-13z" fill="#FFFFFF" stroke="#CFC6B6" stroke-width="2"></path><path d="M56 41c6 0 7 3 7 5s-3 5-8 5" fill="none" stroke="#CFC6B6" stroke-width="2.5"></path><ellipse cx="40" cy="38" rx="16" ry="4" fill="#4A2A18"></ellipse><ellipse cx="40" cy="37.5" rx="12" ry="2.6" fill="#B07A45"></ellipse><path d="M35 30c-2-3 2-5 0-8M45 30c-2-3 2-5 0-8" fill="none" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round"></path></svg></sc-if><sc-if value="{{selIs.lemonade}}" hint-placeholder-val="{{ false }}"><svg width="100" height="100" viewBox="0 0 80 80" aria-hidden="true"><path d="M20.8 22H59.2L53.0 72H27.0Z" fill="#F7DC5C"></path><rect x="27" y="24" width="10" height="9" rx="2" fill="#FFFFFF" opacity=".55"></rect><rect x="40" y="28" width="10" height="9" rx="2" fill="#FFFFFF" opacity=".5"></rect><rect x="33" y="36" width="9" height="8" rx="2" fill="#FFFFFF" opacity=".45"></rect><circle cx="31" cy="44" r="1.6" fill="#FFFFFF" opacity=".8"></circle><circle cx="47" cy="54" r="1.4" fill="#FFFFFF" opacity=".8"></circle><circle cx="38" cy="60" r="1.2" fill="#FFFFFF" opacity=".8"></circle><circle cx="58" cy="17" r="9" fill="#FFE27A" stroke="#E3B300" stroke-width="2"></circle><path d="M58 9v16M50 17h16M52.5 11.5l11 11M63.5 11.5l-11 11" stroke="#E3B300" stroke-width="1.2"></path><path d="M20 16H60L53 72H27Z" fill="none" stroke="#B8C4CF" stroke-width="2" stroke-linejoin="round"></path><path d="M24 20l5 46" stroke="#FFFFFF" stroke-width="2" opacity=".6" stroke-linecap="round"></path><rect x="17" y="12" width="46" height="5" rx="2.5" fill="#E6ECF1" stroke="#B8C4CF" stroke-width="1.5"></rect><path d="M47 2L42 44" stroke="#E3B300" stroke-width="4" stroke-linecap="round"></path></svg></sc-if><sc-if value="{{selIs.icedtea}}" hint-placeholder-val="{{ false }}"><svg width="100" height="100" viewBox="0 0 80 80" aria-hidden="true"><path d="M20.8 22H59.2L53.0 72H27.0Z" fill="#C46A1F"></path><rect x="27" y="24" width="10" height="9" rx="2" fill="#FFFFFF" opacity=".55"></rect><rect x="40" y="28" width="10" height="9" rx="2" fill="#FFFFFF" opacity=".5"></rect><rect x="33" y="36" width="9" height="8" rx="2" fill="#FFFFFF" opacity=".45"></rect><path d="M30 30a8 8 0 0 0 14 0z" fill="#FFE27A" stroke="#E3B300" stroke-width="1.5"></path><path d="M20 16H60L53 72H27Z" fill="none" stroke="#B8C4CF" stroke-width="2" stroke-linejoin="round"></path><path d="M24 20l5 46" stroke="#FFFFFF" stroke-width="2" opacity=".6" stroke-linecap="round"></path><rect x="17" y="12" width="46" height="5" rx="2.5" fill="#E6ECF1" stroke="#B8C4CF" stroke-width="1.5"></rect><path d="M47 2L42 44" stroke="#7A3B10" stroke-width="4" stroke-linecap="round"></path></svg></sc-if><sc-if value="{{selIs.choco}}" hint-placeholder-val="{{ false }}"><svg width="100" height="100" viewBox="0 0 80 80" aria-hidden="true"><path d="M21.8 30H58.2L53.0 72H27.0Z" fill="#6B3E24"></path><rect x="27" y="32" width="10" height="9" rx="2" fill="#FFFFFF" opacity=".55"></rect><rect x="40" y="36" width="10" height="9" rx="2" fill="#FFFFFF" opacity=".5"></rect><rect x="33" y="44" width="9" height="8" rx="2" fill="#FFFFFF" opacity=".45"></rect><path d="M20 16H60L53 72H27Z" fill="none" stroke="#B8C4CF" stroke-width="2" stroke-linejoin="round"></path><path d="M24 20l5 46" stroke="#FFFFFF" stroke-width="2" opacity=".6" stroke-linecap="round"></path><path d="M47 2L42 44" stroke="#2B2B2B" stroke-width="4" stroke-linecap="round"></path><path d="M19 30c0-10 8-16 21-16s21 6 21 16z" fill="#FFFFFF" stroke="#E4DCD0" stroke-width="1.5"></path><path d="M26 24c4 2 8-2 12 0s8 2 12 0" fill="none" stroke="#6B3E24" stroke-width="2.4" stroke-linecap="round"></path></svg></sc-if><sc-if value="{{selIs.strawberry}}" hint-placeholder-val="{{ false }}"><svg width="100" height="100" viewBox="0 0 80 80" aria-hidden="true"><path d="M20.5 20H59.5L56.2 46H23.8Z" fill="#F4A3B5"></path><path d="M23.8 46H56.2L53.0 72H27.0Z" fill="#E2556F"></path><path d="M20 16H60L53 72H27Z" fill="none" stroke="#B8C4CF" stroke-width="2" stroke-linejoin="round"></path><path d="M24 20l5 46" stroke="#FFFFFF" stroke-width="2" opacity=".6" stroke-linecap="round"></path><path d="M47 2L42 44" stroke="#E2556F" stroke-width="4" stroke-linecap="round"></path><path d="M19 20c0-9 9-13 21-13s21 4 21 13z" fill="#FBD3DC" stroke="#F0A8B8" stroke-width="1.5"></path><path d="M40 2c-6 0-9 5-7 10 2 4 5 6 7 6s5-2 7-6c2-5-1-10-7-10z" fill="#E23B52"></path><path d="M35 3l5 3 5-3" stroke="#3E8E41" stroke-width="2.5" fill="none" stroke-linecap="round"></path></svg></sc-if><sc-if value="{{selIs.greentea}}" hint-placeholder-val="{{ false }}"><svg width="100" height="100" viewBox="0 0 80 80" aria-hidden="true"><path d="M21.0 24H59.0L56.8 42H23.2Z" fill="#E9F1DF"></path><path d="M23.2 42H56.8L54.8 58H25.2Z" fill="#8DB55A"></path><path d="M25.2 58H54.8L53.0 72H27.0Z" fill="#5F8A34"></path><rect x="27" y="26" width="10" height="9" rx="2" fill="#FFFFFF" opacity=".55"></rect><rect x="40" y="30" width="10" height="9" rx="2" fill="#FFFFFF" opacity=".5"></rect><rect x="33" y="38" width="9" height="8" rx="2" fill="#FFFFFF" opacity=".45"></rect><path d="M20 16H60L53 72H27Z" fill="none" stroke="#B8C4CF" stroke-width="2" stroke-linejoin="round"></path><path d="M24 20l5 46" stroke="#FFFFFF" stroke-width="2" opacity=".6" stroke-linecap="round"></path><rect x="17" y="12" width="46" height="5" rx="2.5" fill="#E6ECF1" stroke="#B8C4CF" stroke-width="1.5"></rect><path d="M47 2L42 44" stroke="#2B2B2B" stroke-width="4" stroke-linecap="round"></path></svg></sc-if><sc-if value="{{selIs.yuzu}}" hint-placeholder-val="{{ false }}"><svg width="100" height="100" viewBox="0 0 80 80" aria-hidden="true"><path d="M18 26h40v32a8 8 0 0 1-8 8H26a8 8 0 0 1-8-8z" fill="#FFFFFF" stroke="#CFC6B6" stroke-width="2"></path><path d="M58 32c9 0 11 5 11 10s-4 10-12 10" fill="none" stroke="#CFC6B6" stroke-width="3"></path><ellipse cx="38" cy="27" rx="19" ry="4.5" fill="#F2A93B"></ellipse><path d="M30 26l4 2M40 25l5 1M44 28l3-2" stroke="#FFE27A" stroke-width="2" stroke-linecap="round"></path><path d="M30 18c-3-4 3-6 0-10M40 16c-3-4 3-6 0-10" fill="none" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round"></path></svg></sc-if><sc-if value="{{selIs.croffle}}" hint-placeholder-val="{{ false }}"><svg width="100" height="100" viewBox="0 0 80 80" aria-hidden="true"><ellipse cx="40" cy="62" rx="30" ry="7" fill="#FFFFFF" stroke="#E4DCD0" stroke-width="1.5"></ellipse><path d="M12 50c4-18 20-28 30-28s22 8 26 22c-6 8-18 12-28 12S16 56 12 50z" fill="#D99A3E"></path><path d="M22 36l40 18M18 46l34 12M32 28l32 16M28 52l14-26M40 56l14-28M52 56l10-18" stroke="#A96F22" stroke-width="2" opacity=".7"></path><circle cx="34" cy="38" r="1.4" fill="#FFFFFF"></circle><circle cx="46" cy="44" r="1.4" fill="#FFFFFF"></circle><circle cx="40" cy="32" r="1.2" fill="#FFFFFF"></circle><circle cx="54" cy="40" r="1.2" fill="#FFFFFF"></circle></svg></sc-if><sc-if value="{{selIs.cheesecake}}" hint-placeholder-val="{{ false }}"><svg width="100" height="100" viewBox="0 0 80 80" aria-hidden="true"><ellipse cx="40" cy="64" rx="30" ry="6" fill="#FFFFFF" stroke="#E4DCD0" stroke-width="1.5"></ellipse><path d="M12 40L56 22l14 14v20L12 60z" fill="#F6E2A8"></path><path d="M12 40L56 22l14 14L26 52z" fill="#FBEFC9"></path><path d="M12 56l58-4v6L12 62z" fill="#B57A3A"></path><path d="M26 52v6" stroke="#E7CC86" stroke-width="1.5"></path><path d="M12 40l14 12" stroke="#E7CC86" stroke-width="1.5"></path></svg></sc-if><sc-if value="{{selIs.cookie}}" hint-placeholder-val="{{ false }}"><svg width="100" height="100" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="42" r="26" fill="#C98B47"></circle><circle cx="40" cy="42" r="26" fill="none" stroke="#A86C2E" stroke-width="2"></circle><circle cx="30" cy="34" r="3.5" fill="#3B2416"></circle><circle cx="47" cy="30" r="3" fill="#3B2416"></circle><circle cx="52" cy="46" r="3.6" fill="#3B2416"></circle><circle cx="35" cy="52" r="3.2" fill="#3B2416"></circle><circle cx="42" cy="42" r="2.6" fill="#3B2416"></circle><circle cx="24" cy="46" r="2.4" fill="#3B2416"></circle><path d="M28 26l4 3M50 56l4-2" stroke="#E2B074" stroke-width="2" stroke-linecap="round"></path></svg></sc-if></div>
+                  <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
+                    <p style="margin: 0; font-size: 25px; font-weight: 900">{{selName}}</p>
+                    <p style="margin: 0; font-size: 20px; font-weight: 700; color: #1E3A8A">{{modalTotal}}</p>
+                  </div>
+                  <sc-if value="{{selHasTemp}}" hint-placeholder-val="{{ true }}">
+                    <div>
+                      <p style="margin: 0 0 8px; font-size: 16px; font-weight: 700; color: #64748B">온도</p>
+                      <div style="display: flex; gap: 10px">
+                        <sc-for list="{{temps}}" as="t" hint-placeholder-count="2">
+                          <button type="button" onClick="{{t.pick}}" aria-pressed="{{t.pressed}}" style="flex: 1 1 0; min-height: 60px; border-radius: 12px; border: 3px solid {{t.border}}; background: {{t.bg}}; font-family: inherit; font-size: 19px; font-weight: 900; color: {{t.fg}}; cursor: pointer">{{t.label}}</button>
+                        </sc-for>
+                      </div>
+                    </div>
+                  </sc-if>
+                  <div>
+                    <p style="margin: 0 0 8px; font-size: 16px; font-weight: 700; color: #64748B">크기</p>
+                    <div style="display: flex; gap: 10px">
+                      <sc-for list="{{sizes}}" as="z" hint-placeholder-count="2">
+                        <button type="button" onClick="{{z.pick}}" aria-pressed="{{z.pressed}}" style="flex: 1 1 0; min-height: 60px; border-radius: 12px; border: 3px solid {{z.border}}; background: {{z.bg}}; font-family: inherit; font-size: 18px; font-weight: 900; color: {{z.fg}}; cursor: pointer">{{z.label}}</button>
+                      </sc-for>
+                    </div>
+                  </div>
+                  <div style="display: flex; align-items: center; justify-content: space-between">
+                    <p style="margin: 0; font-size: 16px; font-weight: 700; color: #64748B">수량</p>
+                    <div style="display: flex; align-items: center; gap: 14px">
+                      <button type="button" aria-label="하나 빼기" onClick="{{qtyMinus}}" style="width: 52px; height: 52px; border-radius: 50%; border: 2px solid #0F172A; background: #FFFFFF; font-family: inherit; font-size: 26px; font-weight: 700; color: #0F172A; cursor: pointer">−</button>
+                      <span style="min-width: 32px; text-align: center; font-size: 25px; font-weight: 900">{{qty}}</span>
+                      <button type="button" aria-label="하나 더하기" onClick="{{qtyPlus}}" style="width: 52px; height: 52px; border-radius: 50%; border: 2px solid #0F172A; background: #FFFFFF; font-family: inherit; font-size: 26px; font-weight: 700; color: #0F172A; cursor: pointer">+</button>
+                    </div>
+                  </div>
+                  <div style="display: flex; gap: 10px">
+                    <button type="button" onClick="{{closeModal}}" style="flex: 1 1 0; min-height: 64px; border-radius: 14px; border: 2px solid #0F172A; background: #FFFFFF; font-family: inherit; font-size: 19px; font-weight: 700; color: #0F172A; cursor: pointer">취소</button>
+                    <button type="button" onClick="{{addToCart}}" style="flex: 2 1 0; min-height: 64px; border-radius: 14px; border: 0; background: #1D4ED8; font-family: inherit; font-size: 21px; font-weight: 900; color: #FFFFFF; cursor: pointer">담기</button>
+                  </div>
+                </div>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{isCart}}" hint-placeholder-val="{{ false }}">
+              <div style="flex: 1; display: flex; flex-direction: column; padding: 22px 18px; gap: 12px; min-height: 0">
+                <p style="margin: 0; font-size: 26px; font-weight: 900">주문 확인</p>
+                <p style="margin: 0; font-size: 17px; color: #64748B">{{dine}} · 맞게 담았는지 확인해 주세요</p>
+                <div style="flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 10px">
+                  <sc-for list="{{lines}}" as="l" hint-placeholder-count="2">
+                    <div style="border-radius: 14px; border: 2px solid #E5E7EB; padding: 14px; display: flex; align-items: center; gap: 12px">
+                      <div style="flex: 1; min-width: 0">
+                        <p style="margin: 0; font-size: 20px; font-weight: 900">{{l.name}} × {{l.qty}}</p>
+                        <p style="margin: 2px 0 0; font-size: 16px; color: #64748B">{{l.opt}}</p>
+                      </div>
+                      <p style="margin: 0; font-size: 19px; font-weight: 700">{{l.priceLabel}}</p>
+                    </div>
+                  </sc-for>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: baseline; padding-top: 12px; border-top: 2px solid #E5E7EB">
+                  <span style="font-size: 19px; font-weight: 700">결제할 금액</span>
+                  <span style="font-size: 30px; font-weight: 900">{{cartTotal}}</span>
+                </div>
+                <div style="display: flex; gap: 10px">
+                  <button type="button" onClick="{{toMenu}}" style="flex: 1 1 0; min-height: 68px; border-radius: 14px; border: 2px solid #0F172A; background: #FFFFFF; font-family: inherit; font-size: 19px; font-weight: 700; color: #0F172A; cursor: pointer">이전</button>
+                  <button type="button" onClick="{{toPay}}" style="flex: 2 1 0; min-height: 68px; border-radius: 14px; border: 0; background: #1D4ED8; font-family: inherit; font-size: 21px; font-weight: 900; color: #FFFFFF; cursor: pointer">결제하기</button>
+                </div>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{isPay}}" hint-placeholder-val="{{ false }}">
+              <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 24px 20px; gap: 16px">
+                <p style="margin: 0; font-size: 26px; font-weight: 900; text-align: center">결제 방법을 골라 주세요</p>
+                <p style="margin: 0 0 6px; font-size: 19px; text-align: center; color: #64748B">결제할 금액 <b style="color: #0F172A">{{cartTotal}}</b></p>
+                <button type="button" onClick="{{payCard}}" style="min-height: 116px; border-radius: 18px; border: 3px solid #23272E; background: #FFFFFF; font-family: inherit; font-size: 25px; font-weight: 900; color: #0F172A; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 16px">
+                  <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"></rect><path d="M3 10h18M7 15h4"></path></svg>
+                  신용·체크카드
+                </button>
+                <button type="button" onClick="{{payPhone}}" style="min-height: 116px; border-radius: 18px; border: 3px solid #23272E; background: #FFFFFF; font-family: inherit; font-size: 25px; font-weight: 900; color: #0F172A; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 16px">
+                  <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"></rect><path d="M10 8h4M10 11h4M10 14h4"></path></svg>
+                  휴대폰 간편결제
+                </button>
+                <button type="button" onClick="{{toCart}}" style="min-height: 56px; border-radius: 14px; border: 0; background: transparent; font-family: inherit; font-size: 18px; font-weight: 700; color: #64748B; cursor: pointer">이전으로</button>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{isCard}}" hint-placeholder-val="{{ false }}">
+              <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px 20px; gap: 20px; text-align: center">
+                <svg width="150" height="150" viewBox="0 0 96 96" aria-hidden="true"><rect x="16" y="58" width="64" height="12" rx="3" fill="#23272E"></rect><rect x="30" y="18" width="36" height="46" rx="3" fill="#1D4ED8"></rect><rect x="35" y="26" width="9" height="7" rx="1" fill="#FFE27A"></rect><path d="M48 76v10M42 80l6 6 6-6" fill="none" stroke="#0F172A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                <p style="margin: 0; font-size: 26px; font-weight: 900; line-height: 1.4; white-space: pre-line">{{payMsg}}</p>
+                <p style="margin: 0; font-size: 18px; color: #64748B">결제가 끝날 때까지 기다려 주세요.</p>
+                <button type="button" onClick="{{finish}}" style="min-height: 68px; padding: 0 26px; border-radius: 14px; border: 3px dashed #1D4ED8; background: #E8EEFF; font-family: inherit; font-size: 19px; font-weight: 900; color: #1E3A8A; cursor: pointer">(연습) 결제 완료하기</button>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}">
+              <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px 20px; gap: 14px; text-align: center; background: #F2FAF4">
+                <svg width="84" height="84" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="40" fill="#1F7A3A"></circle><path d="M30 49l12 12 24-26" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                <p style="margin: 0; font-size: 27px; font-weight: 900">주문이 끝났어요</p>
+                <p style="margin: 0; font-size: 19px; color: #334155">내 주문 번호</p>
+                <p style="margin: 0; font-size: 68px; font-weight: 900; color: #1F7A3A; letter-spacing: 2px">{{orderNo}}</p>
+                <p style="margin: 0; font-size: 18px; line-height: 1.6; color: #334155">영수증을 챙기시고, 이 번호가<br>화면에 뜨거나 불리면 받으러 가세요.</p>
+                <div style="margin-top: 6px; display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 360px">
+                  <button type="button" onClick="{{openShare}}" style="min-height: 64px; border-radius: 14px; border: 0; background: #FFE27A; font-family: inherit; font-size: 19px; font-weight: 900; color: #0F172A; cursor: pointer">이 체험 다른 분께 공유하기</button>
+                  <button type="button" onClick="{{restart}}" style="min-height: 60px; border-radius: 14px; border: 0; background: #0F172A; font-family: inherit; font-size: 19px; font-weight: 900; color: #FFFFFF; cursor: pointer">한 번 더 연습하기</button>
+                </div>
+              </div>
+            </sc-if>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; justify-content: center">
+            <button type="button" onClick="{{slotTap}}" aria-label="카드 꽂는 곳" style="position: relative; border: 0; background: transparent; padding: 4px 6px; margin: 0; font-family: inherit; cursor: pointer; border-radius: 10px; display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="width: 140px; height: 14px; border-radius: 7px; background: {{slotColor}}; border: 2px solid #4A505A"></span><span style="font-size: 14px; font-weight: 700; color: #E5E7EB">카드 꽂는 곳</span><sc-if value="{{fx.cardReady}}" hint-placeholder-val="{{ false }}"><span class="hd-fxw" style="top: -59px; height: 72px; width: 90px; margin-left: -45px; overflow: hidden; display: flex; justify-content: center; align-items: flex-end"><span class="hd-bob"><span class="hd-item hd-item-card"></span></span></span></sc-if><sc-if value="{{fx.cardIns}}" hint-placeholder-val="{{ false }}"><span class="hd-fxw" style="top: -59px; height: 72px; width: 90px; margin-left: -45px; overflow: hidden; display: flex; justify-content: center; align-items: flex-end"><span class="hd-ins"><span class="hd-item hd-item-card"></span></span></span></sc-if></button>
+            <button type="button" onClick="{{scanTap}}" aria-label="휴대폰 대는 곳" style="position: relative; border: 0; background: transparent; padding: 4px 6px; margin: 0; font-family: inherit; cursor: pointer; border-radius: 10px; display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="width: 96px; height: 14px; border-radius: 4px; background: {{scanColor}}; border: 2px solid #4A505A"></span><span style="font-size: 14px; font-weight: 700; color: #E5E7EB">휴대폰 대는 곳</span><sc-if value="{{fx.phonePoise}}" hint-placeholder-val="{{ false }}"><span class="hd-fxw" style="top: -49px; height: 90px; width: 90px; margin-left: -45px; display: flex; justify-content: center; align-items: flex-start"><span class="hd-bob"><span class="hd-item hd-item-phone"></span></span></span></sc-if><sc-if value="{{fx.phoneTap}}" hint-placeholder-val="{{ false }}"><span class="hd-fxw" style="top: -49px; height: 90px; width: 90px; margin-left: -45px; display: flex; justify-content: center; align-items: flex-start"><span class="hd-drop"><span class="hd-item hd-item-phone"></span></span></span><span class="hd-ringfx" style="top: -7px"></span></sc-if></button>
+            <button type="button" onClick="{{receiptTap}}" aria-label="영수증 나오는 곳" style="position: relative; border: 0; background: transparent; padding: 4px 6px; margin: 0; font-family: inherit; cursor: pointer; border-radius: 10px; display: flex; flex-direction: column; align-items: center; gap: 6px"><span style="width: 96px; height: 8px; border-radius: 4px; background: {{receiptColor}}; border: 2px solid #4A505A"></span><span style="font-size: 14px; font-weight: 700; color: #E5E7EB">영수증 나오는 곳</span><sc-if value="{{fx.receiptOut}}" hint-placeholder-val="{{ false }}"><span class="hd-fxw" style="top: 10px; height: 64px; width: 90px; margin-left: -45px; overflow: hidden; display: flex; justify-content: center; align-items: flex-start"><span class="hd-emerge"><span class="hd-item hd-item-paper"></span></span></span></sc-if></button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer style="border-top: 1px solid #EEF0F3">
+    <div style="max-width: 1160px; margin: 0 auto; padding: 24px 24px 36px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center">
+      <p style="margin: 0; font-size: 14px; color: #64748B">연습용 가상 매장이에요. 실제 매장과 관계없어요.</p>
+      <nav style="display: flex; gap: 18px; flex-wrap: wrap; font-size: 15px"><a href="card-cafe.html" style="color: #1D4ED8; text-decoration: none; font-weight: 700">이 내용 카드로 보기</a><a href="practices.html" style="color: #1D4ED8; text-decoration: none; font-weight: 700">다른 체험 보기</a></nav>
+    </div>
+  </footer>
+
+  <sc-if value="{{sheetOpen}}" hint-placeholder-val="{{ false }}">
+    <div style="position: fixed; inset: 0; z-index: 20; background: rgba(15,23,42,0.45); display: flex; align-items: center; justify-content: center; padding: 24px">
+      <div role="dialog" aria-label="공유하기" class="hd-rise" style="width: 100%; max-width: 420px; box-sizing: border-box; border-radius: 20px; background: #FFFFFF; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+        <p style="margin: 0; font-size: 22px; font-weight: 900">공유하기</p>
+        <p style="margin: 0 0 6px; font-size: 17px; line-height: 1.5; color: #64748B">체험: 카페 키오스크</p>
+        <button type="button" onClick="{{shareKakao}}" style="min-height: 56px; border-radius: 14px; border: 0; background: #FFE27A; font-family: inherit; font-size: 18px; font-weight: 700; color: #0F172A; cursor: pointer">카카오톡으로 보내기</button>
+        <button type="button" onClick="{{shareSms}}" style="min-height: 56px; border-radius: 14px; border: 1.5px solid #CBD5E1; background: #FFFFFF; font-family: inherit; font-size: 18px; font-weight: 700; color: #0F172A; cursor: pointer">문자로 보내기</button>
+        <button type="button" onClick="{{shareCopy}}" style="min-height: 56px; border-radius: 14px; border: 1.5px solid #CBD5E1; background: #FFFFFF; font-family: inherit; font-size: 18px; font-weight: 700; color: #0F172A; cursor: pointer">링크 복사하기</button>
+        <p role="status" style="margin: 2px 0; min-height: 24px; font-size: 16px; font-weight: 700; color: #1F7A3A">{{shareStatus}}</p>
+        <button type="button" onClick="{{closeShare}}" style="min-height: 48px; border: 0; background: transparent; font-family: inherit; font-size: 17px; font-weight: 700; color: #64748B; cursor: pointer">닫기</button>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</template>
+<noscript><p style="font-family:sans-serif;padding:24px;font-size:18px">이 페이지는 자바스크립트가 켜져 있어야 보여요.</p></noscript>
+<script src="hd-runtime.js"></script>
+<script>
+class Component extends DCLogic {
+  componentDidMount() {
+    try { document.addEventListener('touchstart', function () {}, { passive: true }); } catch (e) {}
+  }
+  componentWillUnmount() {
+    clearTimeout(this._t);
+  }
+  constructor(props) {
+    super(props);
+    this.state = { nudge: '', tip: '', share: false, shareStatus: '', screen: 'start', dine: '', cat: '커피', cart: [], sel: null, temp: 'ICE', size: 0, qty: 1, pay: 'card', orderNo: 27, fx: '', busy: false };
+  }
+  renderVals() {
+    const s = this.state;
+    const set = (o) => this.setState(Object.assign({ nudge: '', tip: '' }, o));
+    const won = (n) => n.toLocaleString('ko-KR') + '원';
+    const MENU = {
+      '커피': [['아메리카노', 2000, '#5A3A22'], ['카페라떼', 3000, '#C8A27A'], ['바닐라라떼', 3500, '#E2C79B'], ['카푸치노', 3000, '#B88A5E'], ['콜드브루', 3500, '#3A2A1E'], ['에스프레소', 1800, '#2A1C12']],
+      '음료': [['레몬에이드', 3500, '#F2D14B'], ['아이스티', 2500, '#C9772E'], ['초코라떼', 3500, '#7A4A2E'], ['딸기스무디', 4000, '#E0607E'], ['녹차라떼', 3500, '#7FA65A'], ['유자차', 3000, '#F0B43C']],
+      '디저트': [['크로플', 3500, '#D9A45B'], ['치즈케이크', 4500, '#F3E3B5'], ['쿠키', 2000, '#B0773F']]
+    };
+    const SIZES = [['기본', 0], ['큰 사이즈 +500원', 500]];
+    const cats = Object.keys(MENU).map((label) => {
+      const on = label === s.cat;
+      return { label, pressed: on ? 'true' : 'false', bg: on ? '#23272E' : '#FFFFFF', fg: on ? '#FFFFFF' : '#0F172A', pick: () => set({ cat: label }) };
+    });
+    const hasTemp = s.cat !== '디저트';
+    const IDS = {"아메리카노": "americano", "카페라떼": "latte", "바닐라라떼": "vanilla", "카푸치노": "cappuccino", "콜드브루": "coldbrew", "에스프레소": "espresso", "레몬에이드": "lemonade", "아이스티": "icedtea", "초코라떼": "choco", "딸기스무디": "strawberry", "녹차라떼": "greentea", "유자차": "yuzu", "크로플": "croffle", "치즈케이크": "cheesecake", "쿠키": "cookie"};
+    const HOT = { cappuccino: true, espresso: true, yuzu: true };
+    const pk = {};
+    const selIs = {};
+    Object.keys(MENU).forEach((c) => MENU[c].forEach(([name, price]) => {
+      const id = IDS[name];
+      const ht = c !== '디저트';
+      pk[id] = () => set({ sel: { name, price, hasTemp: ht, id }, temp: HOT[id] ? 'HOT' : 'ICE', size: 0, qty: 1 });
+      selIs[id] = !!(s.sel && s.sel.id === id);
+    }));
+    const catIs = { c0: s.cat === '커피', c1: s.cat === '음료', c2: s.cat === '디저트' };
+    const items = MENU[s.cat].map(([name, price, color]) => ({
+      name, color, priceLabel: won(price),
+      pick: () => set({ sel: { name, price, hasTemp }, temp: 'ICE', size: 0, qty: 1 })
+    }));
+    const opt = (on) => ({ bg: on ? '#1D4ED8' : '#FFFFFF', fg: on ? '#FFFFFF' : '#0F172A', border: on ? '#1D4ED8' : '#CBD5E1', pressed: on ? 'true' : 'false' });
+    const temps = ['HOT', 'ICE'].map((v) => Object.assign({ label: v === 'HOT' ? '뜨겁게 HOT' : '차갑게 ICE', pick: () => set({ temp: v }) }, opt(s.temp === v)));
+    const sizes = SIZES.map(([label], i) => Object.assign({ label, pick: () => set({ size: i }) }, opt(s.size === i)));
+    const sel = s.sel;
+    const unit = sel ? sel.price + SIZES[s.size][1] : 0;
+    const cartCount = s.cart.reduce((a, l) => a + l.qty, 0);
+    const total = s.cart.reduce((a, l) => a + l.price, 0);
+    const lines = s.cart.map((l, i) => Object.assign({}, l, {
+      priceLabel: won(l.price),
+      removeLabel: l.name + ' 빼기',
+      remove: () => set({ cart: s.cart.filter((_, j) => j !== i) })
+    }));
+    const has = s.cart.length > 0;
+    const scr = s.screen;
+    const play = (kind) => {
+      if (s.busy) return;
+      set({ fx: kind, busy: true });
+      clearTimeout(this._t);
+      this._t = setTimeout(() => {
+        const ok = this.state.screen === 'card';
+        this.setState(Object.assign({ fx: '', busy: false, nudge: '', tip: '' }, ok ? { screen: 'done' } : {}));
+      }, 950);
+    };
+    const fx = {
+      cardReady: scr === 'card' && s.pay === 'card' && !s.busy,
+      cardIns: s.fx === 'ins',
+      phonePoise: scr === 'card' && s.pay === 'phone' && !s.busy,
+      phoneTap: s.fx === 'tap',
+      receiptOut: scr === 'done'
+    };
+    let hint = '';
+    if (scr === 'start') hint = '화면에서 ‘먹고 가기’ 또는 ‘가져가기’를 눌러 보세요.';
+    else if (scr === 'menu' && sel) hint = sel.hasTemp ? '뜨겁게(HOT)인지 차갑게(ICE)인지 고르고 ‘담기’를 누르세요.' : '개수를 확인하고 ‘담기’를 누르세요.';
+    else if (scr === 'menu' && has) hint = '화면 아래에 담은 메뉴가 보여요. 다 고르셨으면 파란 ‘결제하기’를 누르세요.';
+    else if (scr === 'menu') hint = '위쪽에서 커피·음료·디저트를 고르고, 먹고 싶은 메뉴를 눌러 보세요.';
+    else if (scr === 'cart') hint = '주문한 것이 맞는지 보고 ‘결제하기’를 누르세요.';
+    else if (scr === 'pay') hint = '결제 방법을 고르세요. 보통은 ‘신용·체크카드’를 누르면 돼요.';
+    else if (scr === 'card') hint = s.pay === 'card' ? '진짜 키오스크라면 아래 노랗게 빛나는 곳에 카드를 꽂아요.' : '진짜 키오스크라면 아래 노랗게 빛나는 곳에 휴대폰을 대요.';
+    else hint = '잘하셨어요! 진짜 카페에서도 이 순서 그대로예요.';
+    if (s.tip) hint = s.tip;
+    if (s.nudge) hint = s.nudge;
+    const idx = { start: 0, menu: 1, cart: 2, pay: 3, card: 3, done: 4 }[scr];
+    const steps = ['먹고 갈지 가져갈지 고르기', '메뉴 담기', '주문 확인', '결제하기', '주문 번호 받기'];
+    const progress = steps.map((label, i) => {
+      const done = i < idx || scr === 'done';
+      const cur = i === idx && scr !== 'done';
+      return {
+        label, mark: done ? '✓' : String(i + 1),
+        rowBg: cur ? '#EEF2FF' : 'transparent',
+        dotBg: done ? '#1F7A3A' : cur ? '#1D4ED8' : '#F1F5F9',
+        dotFg: done || cur ? '#FFFFFF' : '#64748B',
+        textFg: done || cur ? '#0F172A' : '#64748B',
+        weight: cur ? 900 : 500
+      };
+    });
+    const glow = '#FFE27A';
+    const off = '#15181D';
+    const reset = { screen: 'start', dine: '', cat: '커피', cart: [], sel: null, temp: 'ICE', size: 0, qty: 1, pay: 'card' };
+    return {
+      isStart: scr === 'start', isMenu: scr === 'menu', isCart: scr === 'cart', isPay: scr === 'pay', isCard: scr === 'card', isDone: scr === 'done',
+      stepLabel: s.nudge ? '도움말' : s.tip ? '안내' : scr === 'done' ? '완료' : (idx + 1) + ' / 5단계', hint,
+      hintBg: s.nudge ? '#FDE8E8' : s.tip ? '#E6F4EA' : '#EEF2FF',
+      speak: () => { try { const u = new window.SpeechSynthesisUtterance(hint); u.lang = 'ko-KR'; u.rate = 0.9; window.speechSynthesis.cancel(); window.speechSynthesis.speak(u); } catch (e) { set({ tip: '이 기기에서는 소리로 듣기를 쓸 수 없어요.' }); } },
+      fx,
+      slotTap: () => { if (s.busy) return; if (scr === 'card' && s.pay === 'card') play('ins'); else set({ tip: '카드 꽂는 곳이에요. 결제할 때 노랗게 빛나면 카드를 꽂아요.' }); },
+      scanTap: () => { if (s.busy) return; if (scr === 'card' && s.pay === 'phone') play('tap'); else set({ tip: '휴대폰 대는 곳이에요. 휴대폰으로 결제할 때 결제 앱 바코드를 여기에 대요.' }); },
+      receiptTap: () => set({ tip: scr === 'done' ? '잘 챙기셨어요! 영수증에 적힌 주문 번호를 잊지 마세요.' : '영수증 나오는 곳이에요. 결제가 끝나면 여기로 영수증이 나와요.' }), progress, dine: s.dine,
+      cats, items, temps, sizes, pk, selIs, catIs,
+      showModal: scr === 'menu' && !!sel,
+      selName: sel ? sel.name : '', selHasTemp: !!(sel && sel.hasTemp),
+      qty: s.qty, modalTotal: won(unit * s.qty),
+      qtyMinus: () => set({ qty: Math.max(1, s.qty - 1) }),
+      qtyPlus: () => set({ qty: Math.min(9, s.qty + 1) }),
+      closeModal: () => set({ sel: null }),
+      addToCart: () => {
+        const o = (sel.hasTemp ? (s.temp === 'HOT' ? '뜨겁게' : '차갑게') + ' · ' : '') + SIZES[s.size][0].replace(' +500원', '');
+        set({ cart: s.cart.concat([{ name: sel.name, qty: s.qty, opt: o, price: unit * s.qty }]), sel: null });
+      },
+      cartCount, cartTotal: won(total), lines, hasCart: has, noCart: !has,
+      orderBg: has ? '#1D4ED8' : '#E5E7EB', orderFg: has ? '#FFFFFF' : '#64748B',
+      goCart: () => { if (has) set({ screen: 'cart' }); else set({ nudge: '아직 담은 메뉴가 없어요. 메뉴를 누르고 ‘담기’를 먼저 눌러 주세요.' }); },
+      dineIn: () => set({ dine: '먹고 가기', screen: 'menu' }),
+      takeOut: () => set({ dine: '가져가기', screen: 'menu' }),
+      toMenu: () => set({ screen: 'menu' }),
+      toCart: () => set({ screen: 'cart' }),
+      toPay: () => set({ screen: 'pay' }),
+      payCard: () => set({ pay: 'card', screen: 'card' }),
+      payPhone: () => set({ pay: 'phone', screen: 'card' }),
+      payMsg: s.pay === 'card' ? '카드를 아래 투입구에\n꽂아 주세요' : '휴대폰 결제 화면을\n아래 스캐너에 대 주세요',
+      slotColor: scr === 'card' && s.pay === 'card' ? glow : off,
+      scanColor: scr === 'card' && s.pay === 'phone' ? glow : off,
+      receiptColor: scr === 'done' ? glow : off,
+      finish: () => play(s.pay === 'phone' ? 'tap' : 'ins'),
+      orderNo: 'A-' + s.orderNo,
+      restart: () => { clearTimeout(this._t); set(Object.assign({}, reset, { orderNo: s.orderNo + 1, fx: '', busy: false })); },
+      restartScreen: () => { clearTimeout(this._t); set(Object.assign({}, reset, { fx: '', busy: false })); },
+      openShare: () => set({ share: true, shareStatus: '' }),
+      sheetOpen: !!s.share, shareStatus: s.shareStatus,
+      shareKakao: () => HD.share(this.state.shareHref, this.state.share, (t) => set({ shareStatus: t })),
+      shareSms: () => HD.sms(this.state.shareHref, this.state.share, (t) => set({ shareStatus: t })),
+      shareCopy: () => HD.copy(this.state.shareHref, (t) => set({ shareStatus: t })),
+      closeShare: () => set({ share: false, shareStatus: '' })
+    };
+  }
+}
+
+HD.mount(Component);
+</script>
+</body>
+</html>
