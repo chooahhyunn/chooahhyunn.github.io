@@ -98,9 +98,20 @@
     update(el, v);
     return el;
   }
+  function attrsOf(el) {
+    var o = {};
+    for (var i = 0; i < el.attributes.length; i++) o[el.attributes[i].name] = el.attributes[i].value;
+    return o;
+  }
   function same(node, v) {
     if (v.text != null) return node.nodeType === 3;
-    return node.nodeType === 1 && node.localName === v.tag && node._k === v.key && node.namespaceURI === (v.ns || node.namespaceURI);
+    if (node.nodeType !== 1 || node.localName !== v.tag) return false;
+    if (node._k === undefined) {
+      // 미리 그려 둔 화면(검색엔진용)을 그대로 이어받아요.
+      node._k = v.key; node._a = attrsOf(node);
+      return true;
+    }
+    return node._k === v.key && node.namespaceURI === (v.ns || node.namespaceURI);
   }
   function update(el, v) {
     var old = el._a, k;
