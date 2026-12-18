@@ -1,4 +1,4 @@
-/* 효도카드 화면 엔진: 페이지마다 들어 있는 화면 틀(template)과 동작(Component)을 이어 붙여 그려요. */
+/* 키오스퍼 화면 엔진: 페이지마다 들어 있는 화면 틀(template)과 동작(Component)을 이어 붙여 그려요. */
 (function () {
   'use strict';
   var HOLE = /\{\{\s*([^}]+?)\s*\}\}/g;
@@ -162,7 +162,7 @@
     share: function (href, title, say) {
       var url = HD.url(href), text = (title || document.title).replace(/^(카드|체험): /, '');
       if (navigator.share) {
-        navigator.share({ title: text, text: text + ' — 효도카드', url: url }).then(function () { say('보냈어요.'); }, function () { say(''); });
+        navigator.share({ title: text, text: text + ' — 키오스퍼', url: url }).then(function () { say('보냈어요.'); }, function () { say(''); });
         return;
       }
       HD.copy(href, function (m) { say(m ? '링크를 복사했어요. 카카오톡 대화창에 붙여 넣어 보내세요.' : '복사가 안 됐어요. 주소창의 주소를 직접 복사해 주세요.'); });
