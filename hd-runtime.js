@@ -165,6 +165,7 @@
       c._draw = function () { if (!queued) { queued = true; Promise.resolve().then(draw); } };
       draw();
       if (typeof c.componentDidMount === 'function') c.componentDidMount();
+      setTimeout(function () { HD.prefetchImage(); }, 1500);
       window.addEventListener('pagehide', function () { if (typeof c.componentWillUnmount === 'function') c.componentWillUnmount(); });
     },
     url: function (href) {
@@ -198,8 +199,45 @@
       if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(url).then(done, fallback);
       else fallback();
     },
-    saveImage: function (say) {
-      say('휴대폰 화면 캡처로 저장해 주세요. (전원 버튼과 소리 줄이기 버튼을 함께 누르면 돼요)');
+    imgUrl: function (href) {
+      var page = String(href || location.pathname).split('#')[0].split('?')[0].split('/').pop() || 'index.html';
+      var name = page.replace(/\.html$/, '');
+      return name.indexOf('card-') === 0 ? { url: 'img/' + name + '.jpg', file: '키오스퍼-' + name.slice(5) + '.jpg' } : null;
+    },
+    _blobs: {},
+    prefetchImage: function (href) {
+      var it = HD.imgUrl(href);
+      if (!it || HD._blobs[it.url] || !window.fetch) return;
+      HD._blobs[it.url] = fetch(it.url).then(function (r) { if (!r.ok) throw new Error('no image'); return r.blob(); });
+      HD._blobs[it.url].then(function (b) { HD._blobs[it.url + '#done'] = b; }, function () { delete HD._blobs[it.url]; });
+    },
+    saveImage: function (href, say, send) {
+      var it = HD.imgUrl(href);
+      if (!it) { say('이 페이지는 저장할 이미지가 없어요.'); return; }
+      var mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform));
+      var download = function (blob) {
+        var a = document.createElement('a');
+        a.href = blob ? URL.createObjectURL(blob) : it.url;
+        a.download = it.file;
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        say(send ? '이미지를 저장했어요. 카카오톡 대화창에 이 사진을 첨부해 보내세요.' : (mobile ? '이미지가 열리면 길게 눌러 "사진에 저장"을 고르세요.' : '이미지를 저장했어요. 다운로드 폴더에서 확인하세요.'));
+      };
+      var give = function (blob) {
+        var file;
+        try { file = new File([blob], it.file, { type: 'image/jpeg' }); } catch (e) { file = null; }
+        if (mobile && file && navigator.canShare && navigator.canShare({ files: [file] })) {
+          navigator.share({ files: [file] }).then(function () {
+            say(send ? '보냈어요.' : '사진첩에 넣으려면 공유 창에서 "이미지 저장"을 고르세요.');
+          }, function (e) {
+            if (e && e.name === 'AbortError') say(''); else download(blob);
+          });
+        } else download(blob);
+      };
+      var ready = HD._blobs[it.url + '#done'];
+      if (ready) { give(ready); return; }
+      say('이미지를 준비하고 있어요…');
+      HD.prefetchImage(href);
+      (HD._blobs[it.url] || Promise.reject()).then(give, function () { download(null); });
     }
   };
 })();
