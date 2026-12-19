@@ -356,13 +356,49 @@ button:focus-visible,a[href]:focus-visible{outline:3px solid #1D4ED8;outline-off
 class Component extends DCLogic {
   componentDidMount() {
     try { document.addEventListener('touchstart', function () {}, { passive: true }); } catch (e) {}
+    try { window.speechSynthesis.getVoices(); } catch (e) {}
   }
   componentWillUnmount() {
     clearTimeout(this._t);
+    this._stopSay();
   }
   constructor(props) {
     super(props);
     this.state = { nudge: '', tip: '', share: false, shareStatus: '', screen: 'start', dine: '', cat: '커피', cart: [], sel: null, temp: 'ICE', size: 0, qty: 1, pay: 'card', orderNo: 27, fx: '', busy: false };
+  }
+  _pickVoice() {
+    try {
+      const vs = window.speechSynthesis.getVoices().filter((v) => /^ko/i.test(v.lang));
+      const score = (v) => (/natural|neural|online/i.test(v.name) ? 100 : 0) + (/premium|enhanced|향상/i.test(v.name) ? 80 : 0) + (/google/i.test(v.name) ? 60 : 0) + (/yuna|sunhi|유나|선희/i.test(v.name) ? 20 : 0);
+      return vs.sort((a, b) => score(b) - score(a))[0] || null;
+    } catch (e) { return null; }
+  }
+  _stopSay() {
+    this._sayRun = (this._sayRun || 0) + 1;
+    clearTimeout(this._sayT);
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+  }
+  _say(queue, done) {
+    this._stopSay();
+    const run = this._sayRun;
+    const voice = this._pickVoice();
+    let i = 0;
+    const next = () => {
+      if (run !== this._sayRun) return;
+      if (i >= queue.length) { if (done) done(); return; }
+      const item = queue[i++];
+      const u = new window.SpeechSynthesisUtterance(item[0]);
+      u.lang = 'ko-KR';
+      u.rate = 0.92;
+      u.pitch = 1;
+      if (voice) u.voice = voice;
+      let fired = false;
+      const after = () => { if (fired) return; fired = true; this._sayT = setTimeout(next, item[1] || 0); };
+      u.onend = after;
+      u.onerror = after;
+      window.speechSynthesis.speak(u);
+    };
+    this._sayT = setTimeout(next, 80);
   }
   renderVals() {
     const s = this.state;
@@ -456,7 +492,7 @@ class Component extends DCLogic {
       isStart: scr === 'start', isMenu: scr === 'menu', isCart: scr === 'cart', isPay: scr === 'pay', isCard: scr === 'card', isDone: scr === 'done',
       stepLabel: s.nudge ? '도움말' : s.tip ? '안내' : scr === 'done' ? '완료' : (idx + 1) + ' / 5단계', hint,
       hintBg: s.nudge ? '#FDE8E8' : s.tip ? '#E6F4EA' : '#EEF2FF',
-      speak: () => { try { const u = new window.SpeechSynthesisUtterance(hint); u.lang = 'ko-KR'; u.rate = 0.9; window.speechSynthesis.cancel(); window.speechSynthesis.speak(u); } catch (e) { set({ tip: '이 기기에서는 소리로 듣기를 쓸 수 없어요.' }); } },
+      speak: () => { try { this._say(String(hint).split(/(?<=[.!?])\s+/).filter(Boolean).map((t) => [t, 450])); } catch (e) { set({ tip: '이 기기에서는 소리로 듣기를 쓸 수 없어요.' }); } },
       fx,
       slotTap: () => { if (s.busy) return; if (scr === 'card' && s.pay === 'card') play('ins'); else set({ tip: '카드 꽂는 곳이에요. 결제할 때 노랗게 빛나면 카드를 꽂아요.' }); },
       scanTap: () => { if (s.busy) return; if (scr === 'card' && s.pay === 'phone') play('tap'); else set({ tip: '휴대폰 대는 곳이에요. 휴대폰으로 결제할 때 결제 앱 바코드를 여기에 대요.' }); },

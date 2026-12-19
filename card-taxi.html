@@ -200,13 +200,48 @@ button:focus-visible,a[href]:focus-visible{outline:3px solid #1D4ED8;outline-off
 class Component extends DCLogic {
   componentDidMount() {
     try { document.addEventListener('touchstart', function () {}, { passive: true }); } catch (e) {}
+    try { window.speechSynthesis.getVoices(); } catch (e) {}
   }
   componentWillUnmount() {
-    try { window.speechSynthesis.cancel(); } catch (e) {}
+    this._stopSay();
   }
   constructor(props) {
     super(props);
     this.state = { big: false, done: [], speaking: false, share: null, shareStatus: '', shareMode: 'link' };
+  }
+  _pickVoice() {
+    try {
+      const vs = window.speechSynthesis.getVoices().filter((v) => /^ko/i.test(v.lang));
+      const score = (v) => (/natural|neural|online/i.test(v.name) ? 100 : 0) + (/premium|enhanced|향상/i.test(v.name) ? 80 : 0) + (/google/i.test(v.name) ? 60 : 0) + (/yuna|sunhi|유나|선희/i.test(v.name) ? 20 : 0);
+      return vs.sort((a, b) => score(b) - score(a))[0] || null;
+    } catch (e) { return null; }
+  }
+  _stopSay() {
+    this._sayRun = (this._sayRun || 0) + 1;
+    clearTimeout(this._sayT);
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+  }
+  _say(queue, done) {
+    this._stopSay();
+    const run = this._sayRun;
+    const voice = this._pickVoice();
+    let i = 0;
+    const next = () => {
+      if (run !== this._sayRun) return;
+      if (i >= queue.length) { if (done) done(); return; }
+      const item = queue[i++];
+      const u = new window.SpeechSynthesisUtterance(item[0]);
+      u.lang = 'ko-KR';
+      u.rate = 0.92;
+      u.pitch = 1;
+      if (voice) u.voice = voice;
+      let fired = false;
+      const after = () => { if (fired) return; fired = true; this._sayT = setTimeout(next, item[1] || 0); };
+      u.onend = after;
+      u.onerror = after;
+      window.speechSynthesis.speak(u);
+    };
+    this._sayT = setTimeout(next, 80);
   }
   renderVals() {
     const s = this.state;
@@ -224,7 +259,8 @@ class Component extends DCLogic {
       };
     });
     const n = done.length;
-    const speakText = "택시 부르기" + '. ' + STEPS.map((x, i) => (i + 1) + '단계. ' + x[0] + ' ' + x[1]).join(' ');
+    const ORD = ['첫 번째', '두 번째', '세 번째', '네 번째', '다섯 번째', '여섯 번째', '일곱 번째', '여덟 번째', '아홉 번째', '열 번째'];
+    const speakQueue = [["택시 부르기" + '.', 900]].concat(...STEPS.map((x, i) => [[(ORD[i] || (i + 1) + ' 번째') + '.', 450], [x[0] + '.', 650], [x[1], 1100]]));
     return Object.assign(out, {
       titleSize: big ? 24 : 20,
       bodySize: big ? 20 : 17,
@@ -235,13 +271,8 @@ class Component extends DCLogic {
       speakLabel: s.speaking ? '멈추기' : '소리로 듣기',
       speak: () => {
         try {
-          if (s.speaking) { window.speechSynthesis.cancel(); this.setState({ speaking: false }); return; }
-          const u = new window.SpeechSynthesisUtterance(speakText);
-          u.lang = 'ko-KR';
-          u.rate = 0.9;
-          u.onend = () => this.setState({ speaking: false });
-          window.speechSynthesis.cancel();
-          window.speechSynthesis.speak(u);
+          if (s.speaking) { this._stopSay(); this.setState({ speaking: false }); return; }
+          this._say(speakQueue, () => this.setState({ speaking: false }));
           this.setState({ speaking: true });
         } catch (e) { this.setState({ speaking: false }); }
       },

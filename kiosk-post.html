@@ -182,10 +182,11 @@ button:focus-visible,a[href]:focus-visible{outline:3px solid #1D4ED8;outline-off
 class Component extends DCLogic {
   componentDidMount() {
     try { document.addEventListener('touchstart', function () {}, { passive: true }); } catch (e) {}
+    try { window.speechSynthesis.getVoices(); } catch (e) {}
   }
   componentWillUnmount() {
     clearTimeout(this._t);
-    try { window.speechSynthesis.cancel(); } catch (e) {}
+    this._stopSay();
   }
   constructor(props) {
     super(props);
@@ -426,6 +427,40 @@ class Component extends DCLogic {
  "okFg": "#FFFFFF"
 };
   }
+  _pickVoice() {
+    try {
+      const vs = window.speechSynthesis.getVoices().filter((v) => /^ko/i.test(v.lang));
+      const score = (v) => (/natural|neural|online/i.test(v.name) ? 100 : 0) + (/premium|enhanced|향상/i.test(v.name) ? 80 : 0) + (/google/i.test(v.name) ? 60 : 0) + (/yuna|sunhi|유나|선희/i.test(v.name) ? 20 : 0);
+      return vs.sort((a, b) => score(b) - score(a))[0] || null;
+    } catch (e) { return null; }
+  }
+  _stopSay() {
+    this._sayRun = (this._sayRun || 0) + 1;
+    clearTimeout(this._sayT);
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+  }
+  _say(queue, done) {
+    this._stopSay();
+    const run = this._sayRun;
+    const voice = this._pickVoice();
+    let i = 0;
+    const next = () => {
+      if (run !== this._sayRun) return;
+      if (i >= queue.length) { if (done) done(); return; }
+      const item = queue[i++];
+      const u = new window.SpeechSynthesisUtterance(item[0]);
+      u.lang = 'ko-KR';
+      u.rate = 0.92;
+      u.pitch = 1;
+      if (voice) u.voice = voice;
+      let fired = false;
+      const after = () => { if (fired) return; fired = true; this._sayT = setTimeout(next, item[1] || 0); };
+      u.onend = after;
+      u.onerror = after;
+      window.speechSynthesis.speak(u);
+    };
+    this._sayT = setTimeout(next, 80);
+  }
   renderVals() {
     const D = this.scn();
     const s = this.state;
@@ -595,13 +630,7 @@ class Component extends DCLogic {
       },
       restart: () => { clearTimeout(this._t); set({ cur: D.start, hist: [], vars: {}, typed: '', nudge: '', tip: '', cart: [], fx: null, busy: false, flash: 0 }); },
       speak: () => {
-        try {
-          const u = new window.SpeechSynthesisUtterance(hint);
-          u.lang = 'ko-KR';
-          u.rate = 0.9;
-          window.speechSynthesis.cancel();
-          window.speechSynthesis.speak(u);
-        } catch (e) { set({ tip: '이 기기에서는 소리로 듣기를 쓸 수 없어요.', nudge: '' }); }
+        try { this._say(String(hint).split(/(?<=[.!?])\s+/).filter(Boolean).map((t) => [t, 450])); } catch (e) { set({ tip: '이 기기에서는 소리로 듣기를 쓸 수 없어요.', nudge: '' }); }
       },
       openShare: () => set({ share: true, shareStatus: '' }),
       sheetOpen: !!s.share, shareStatus: s.shareStatus,
